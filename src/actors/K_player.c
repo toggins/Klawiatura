@@ -206,7 +206,7 @@ void player_starman(GameActor* actor, GameActor* from) {
 
 static void load_spawn() {
     if (gamecontext()->num_players > 1)
-        load_sprite("markers/no_respawns", AKL_NEVER);
+        load_localized_sprite("game.no_respawns", AKL_NEVER);
 
     load_actor(ACT_PLAYER);
 }
@@ -244,7 +244,7 @@ static void draw_spawn(const GameActor* actor) {
     batch_reset();
     const FVec2 pos = get_interp(actor);
     batch_pos(B_F3_XY(Fx2Int(pos.x), Fx2Int(pos.y)));
-    batch_sprite("markers/no_respawns");
+    batch_sprite(LFMT("game.no_respawns"));
 }
 
 const ActorTable TAB_PLAYER_SPAWN = {

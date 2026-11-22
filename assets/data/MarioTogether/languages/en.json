@@ -12,7 +12,7 @@
     "world.7": "World 7",
     "world.8": "World 8",
     "world.human_laboratory": "Human Laboratory",
-    "world.human_laboratory.description": "Formerly known as \"World WWW.GRY.o2.PL\". Introduced in \"Mario Forever 2.16\"",
+    "world.human_laboratory.description": "Formerly known as \"World www.gry.o2.pl\". Introduced in \"Mario Forever 2.16\"",
     "world.hardcore_1": "Hardcore World 1",
     "world.hardcore_1.description": "Introduced in \"Mario Forever 3.5\"",
     "world.hardcore_2": "Hardcore World 2",
@@ -148,6 +148,8 @@
     "map.player": "Player {0}",
     "map.scoreboard": "Scoreboard",
     "map.congrats": "ui/map/congrats/en",
+
+    "game.no_respawns": "markers/no_respawns/en",
 
     "hud.world": "World",
     "hud.world.koopa_the_devastator": "ui/world/en/koopa_the_devastator",
