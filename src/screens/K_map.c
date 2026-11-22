@@ -127,7 +127,7 @@ static void start(const void* secret, size_t secret_size) {
 
     Uint32 offset = 0;
     if (world->has_map) {
-        map_state->title = SDL_strdup(LFMT(fmt("map.world.%s", world->name)));
+        map_state->title = SDL_strdup(fmt("map.world.%s", world->name));
         EXPECT(map_state->title, "Failed to allocate map title");
 
         yyjson_val* jarray = yyjson_obj_get(jmap, "size");
@@ -232,7 +232,7 @@ static void start(const void* secret, size_t secret_size) {
     // ===========
 
     if (world->has_map) {
-        load_sprite(map_state->title, AKL_NEVER);
+        load_localized_sprite(map_state->title, AKL_NEVER);
         load_sprite("ui/map/logo", AKL_NEVER);
     } else {
         load_sprite("ui/backgrounds/score", AKL_NEVER);
@@ -708,9 +708,10 @@ static void draw_ui() {
 
     if (world->has_map) {
         batch_pos(B_F3_XY(HALF_SCREEN_WIDTH, (int)map_state->label.interp.y));
-        batch_sprite(map_state->title);
+        const char* ltitle = LFMT(map_state->title);
+        batch_sprite(ltitle);
         if (map_state->path == NULL) {
-            const Sprite* tspr = get_sprite(map_state->title);
+            const Sprite* tspr = get_sprite(ltitle);
             const float tb = (tspr == NULL) ? 0.f : (tspr->size[1] - tspr->offset[1]);
             batch_pos(B_F3_XY(HALF_SCREEN_WIDTH, (int)map_state->label.interp.y + tb));
             const int frames = SDL_atoi(LFMT("map.completed.frames"));
