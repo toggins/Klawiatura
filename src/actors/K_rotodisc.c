@@ -8,6 +8,12 @@ enum {
     VAL_ROTODISC_ANGLE,
     VAL_ROTODISC_SPEED,
     VAL_ROTODISC_OWNER,
+    VAL_ROTODISC_FLOWER_LENGTH,
+    VAL_ROTODISC_FLOWER_SPEED,
+    VAL_ROTODISC_X_SCALE,
+    VAL_ROTODISC_Y_SCALE,
+    VAL_ROTODISC_ANGLE_X_SCALE,
+    VAL_ROTODISC_ANGLE_Y_SCALE,
 };
 
 #define FLG_ROTODISC_FLOWER CUSTOM_FLAG(0)
@@ -24,6 +30,11 @@ static void load_ball() {
 
 static void create_ball(GameActor* actor) {
     actor->depth = 1310719;
+
+    VAL(actor, ROTODISC_FLOWER_LENGTH) = Int2Fx(200);
+    VAL(actor, ROTODISC_FLOWER_SPEED) = Int2Fx(5);
+    VAL(actor, ROTODISC_X_SCALE) = VAL(actor, ROTODISC_Y_SCALE) = VAL(actor, ROTODISC_ANGLE_X_SCALE)
+        = VAL(actor, ROTODISC_ANGLE_Y_SCALE) = Fx1;
 }
 
 static void tick_ball(GameActor* actor) {
@@ -38,6 +49,12 @@ static void tick_ball(GameActor* actor) {
     VAL(rotodisc, ROTODISC_LENGTH) = VAL(actor, ROTODISC_LENGTH);
     VAL(rotodisc, ROTODISC_ANGLE) = VAL(actor, ROTODISC_ANGLE);
     VAL(rotodisc, ROTODISC_SPEED) = VAL(actor, ROTODISC_SPEED);
+    VAL(rotodisc, ROTODISC_FLOWER_LENGTH) = VAL(actor, ROTODISC_FLOWER_LENGTH);
+    VAL(rotodisc, ROTODISC_FLOWER_SPEED) = VAL(actor, ROTODISC_FLOWER_SPEED);
+    VAL(rotodisc, ROTODISC_X_SCALE) = VAL(actor, ROTODISC_X_SCALE);
+    VAL(rotodisc, ROTODISC_Y_SCALE) = VAL(actor, ROTODISC_Y_SCALE);
+    VAL(rotodisc, ROTODISC_ANGLE_X_SCALE) = VAL(actor, ROTODISC_ANGLE_X_SCALE);
+    VAL(rotodisc, ROTODISC_ANGLE_Y_SCALE) = VAL(actor, ROTODISC_ANGLE_Y_SCALE);
     FLAG_ON(rotodisc, actor->flags & (FLG_ROTODISC_FLOWER | FLG_ROTODISC_FLOWER2));
 }
 
@@ -69,6 +86,10 @@ static void create(GameActor* actor) {
     VAL(actor, ROTODISC_LENGTH) = Int2Fx(150);
     VAL(actor, ROTODISC_SPEED) = 1144;
     VAL(actor, ROTODISC_OWNER) = NULL_ACTOR;
+    VAL(actor, ROTODISC_FLOWER_LENGTH) = Int2Fx(200);
+    VAL(actor, ROTODISC_FLOWER_SPEED) = Int2Fx(5);
+    VAL(actor, ROTODISC_X_SCALE) = VAL(actor, ROTODISC_Y_SCALE) = VAL(actor, ROTODISC_ANGLE_X_SCALE)
+        = VAL(actor, ROTODISC_ANGLE_Y_SCALE) = Fx1;
 }
 
 static void tick(GameActor* actor) {
@@ -78,18 +99,33 @@ static void tick(GameActor* actor) {
         return;
     }
 
-    move_actor(actor, Vadd(owner->pos, (FVec2){
-                                           Fmul(Fcos(VAL(actor, ROTODISC_ANGLE)), VAL(actor, ROTODISC_LENGTH)),
-                                           Fmul(-Fsin(VAL(actor, ROTODISC_ANGLE)), VAL(actor, ROTODISC_LENGTH)),
-                                       }));
-    VAL(actor, ROTODISC_ANGLE) = Fmod(VAL(actor, ROTODISC_ANGLE) + VAL(actor, ROTODISC_SPEED), Fx2Pi);
+    move_actor(actor,
+        Vadd(owner->pos, (FVec2){
+                             Fmul(Fmul(Fcos(Fmul(VAL(actor, ROTODISC_ANGLE), VAL(actor, ROTODISC_ANGLE_X_SCALE))),
+                                      VAL(actor, ROTODISC_LENGTH)),
+                                 VAL(actor, ROTODISC_X_SCALE)),
+                             Fmul(Fmul(-Fsin(Fmul(VAL(actor, ROTODISC_ANGLE), VAL(actor, ROTODISC_ANGLE_Y_SCALE))),
+                                      VAL(actor, ROTODISC_LENGTH)),
+                                 VAL(actor, ROTODISC_Y_SCALE)),
+                         }));
+
+    VAL(actor, ROTODISC_ANGLE) = Fmod(VAL(actor, ROTODISC_ANGLE) + VAL(actor, ROTODISC_SPEED),
+        Fdiv(Fx2Pi, Fmin(VAL(actor, ROTODISC_ANGLE_X_SCALE), VAL(actor, ROTODISC_ANGLE_Y_SCALE))));
 
     if (ANY_FLAG(actor, FLG_ROTODISC_FLOWER)) {
-        VAL(actor, ROTODISC_LENGTH) += ANY_FLAG(actor, FLG_ROTODISC_FLOWER2) ? Int2Fx(-5) : Int2Fx(5);
-        if (VAL(actor, ROTODISC_LENGTH) >= Int2Fx(200) && !ANY_FLAG(actor, FLG_ROTODISC_FLOWER2))
+        if (ANY_FLAG(actor, FLG_ROTODISC_FLOWER2))
+            VAL(actor, ROTODISC_LENGTH) -= VAL(actor, ROTODISC_FLOWER_SPEED);
+        else
+            VAL(actor, ROTODISC_LENGTH) += VAL(actor, ROTODISC_FLOWER_SPEED);
+
+        if (VAL(actor, ROTODISC_LENGTH) >= VAL(actor, ROTODISC_FLOWER_LENGTH) && !ANY_FLAG(actor, FLG_ROTODISC_FLOWER2))
+        {
+            VAL(actor, ROTODISC_LENGTH) = VAL(actor, ROTODISC_FLOWER_LENGTH);
             FLAG_ON(actor, FLG_ROTODISC_FLOWER2);
-        else if (VAL(actor, ROTODISC_LENGTH) <= Fx0 && ANY_FLAG(actor, FLG_ROTODISC_FLOWER2))
+        } else if (VAL(actor, ROTODISC_LENGTH) <= Fx0 && ANY_FLAG(actor, FLG_ROTODISC_FLOWER2)) {
+            VAL(actor, ROTODISC_LENGTH) = Fx0;
             FLAG_OFF(actor, FLG_ROTODISC_FLOWER2);
+        }
     }
 }
 

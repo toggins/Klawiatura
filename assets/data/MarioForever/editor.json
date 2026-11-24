@@ -2481,6 +2481,42 @@
                     "index": 2,
                     "default": 1144,
                     "type": "angle"
+                },
+                {
+                    "name": "Flower Length",
+                    "index": 4,
+                    "default": 13107200,
+                    "type": "fixed"
+                },
+                {
+                    "name": "Flower Speed",
+                    "index": 5,
+                    "default": 327680,
+                    "type": "fixed"
+                },
+                {
+                    "name": "X Scale",
+                    "index": 6,
+                    "default": 65536,
+                    "type": "fixed"
+                },
+                {
+                    "name": "Y Scale",
+                    "index": 7,
+                    "default": 65536,
+                    "type": "fixed"
+                },
+                {
+                    "name": "Angle X Scale",
+                    "index": 8,
+                    "default": 65536,
+                    "type": "fixed"
+                },
+                {
+                    "name": "Angle Y Scale",
+                    "index": 9,
+                    "default": 65536,
+                    "type": "fixed"
                 }
             ],
             "flags": [
