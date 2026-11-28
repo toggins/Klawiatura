@@ -47,12 +47,13 @@ typedef struct {
     const char *filename, *name, *version;
 } ReplayInfo;
 
-static const char* credits[8][2] = {
+static const char* credits[9][2] = {
     {"menu.credits.mario_forever",  "menu.credits.mario_forever.text" },
     {"menu.credits.graphics",       "menu.credits.graphics.text"      },
     {"menu.credits.audio",          "menu.credits.audio.text"         },
     {"menu.credits.programming",    "menu.credits.programming.text"   },
     {"menu.credits.levels",         "menu.credits.levels.text"        },
+    {"menu.credits.localization",   "menu.credits.localization.text"  },
     {"menu.credits.beta_testing",   "menu.credits.beta_testing.text"  },
     {"menu.credits.special_thanks", "menu.credits.special_thanks.text"},
     {"menu.credits.end",            "menu.credits.end.text"           },
