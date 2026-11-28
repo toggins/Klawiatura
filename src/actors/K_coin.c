@@ -2,16 +2,8 @@
 #include "K_string.h"
 #include "K_video.h"
 
+#include "actors/K_coin.h"
 #include "actors/K_points.h"
-
-enum {
-    VAL_COIN_FRAME,
-
-    VAL_COIN_POP_Y = 0,
-    VAL_COIN_POP_FRAME,
-};
-
-#define FLG_COIN_POP_START CUSTOM_FLAG(0)
 
 static void give_coin(GamePlayer* player) {
     if (player == NULL)
@@ -50,8 +42,10 @@ static void tick(GameActor* actor) {
 }
 
 static void draw(const GameActor* actor) {
-    batch_reset();
-    draw_actor(actor, fmt("items/coin/%i", (VAL(actor, COIN_FRAME) / 5) % 3), FALSE);
+    if (!ANY_FLAG(actor, FLG_COIN_HIDDEN) || ANY_FLAG(actor, FLG_COIN_REVEALED)) {
+        batch_reset();
+        draw_actor(actor, fmt("items/coin/%i", (VAL(actor, COIN_FRAME) / 5) % 3), FALSE);
+    }
 }
 
 static void collide(GameActor* actor, GameActor* other) {
@@ -60,21 +54,25 @@ static void collide(GameActor* actor, GameActor* other) {
         break;
 
     case ACT_PLAYER: {
-        give_coin(get_player(other->player));
-        FLAG_ON(actor, FLG_DESTROY);
+        if (!ANY_FLAG(actor, FLG_COIN_HIDDEN) || ANY_FLAG(actor, FLG_COIN_REVEALED)) {
+            give_coin(get_player(other->player));
+            FLAG_ON(actor, FLG_DESTROY);
 
-        play_state_sound("coin", PLAY_POS, A_ACTOR(actor));
+            play_state_sound("coin", PLAY_POS, A_ACTOR(actor));
+        }
 
         break;
     }
 
     case ACT_BLOCK_BUMP: {
-        GameActor* pop = create_actor(ACT_COIN_POP, Vadd(actor->pos, (FVec2){Int2Fx(15), Int2Fx(29)}));
-        if (pop == NULL)
-            break;
+        if (!ANY_FLAG(actor, FLG_COIN_HIDDEN) || ANY_FLAG(actor, FLG_COIN_REVEALED)) {
+            GameActor* pop = create_actor(ACT_COIN_POP, Vadd(actor->pos, (FVec2){Int2Fx(15), Int2Fx(29)}));
+            if (pop == NULL)
+                break;
 
-        pop->player = other->player;
-        FLAG_ON(actor, FLG_DESTROY);
+            pop->player = other->player;
+            FLAG_ON(actor, FLG_DESTROY);
+        }
 
         break;
     }

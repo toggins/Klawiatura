@@ -13,6 +13,7 @@
 
 #include "actors/K_blocks.h"
 #include "actors/K_checkpoint.h"
+#include "actors/K_coin.h"
 #include "actors/K_enemies.h"
 #include "actors/K_goal.h"
 #include "actors/K_lava.h"
@@ -948,16 +949,22 @@ static void tick_game_state(GameInput inputs[MAX_PLAYERS]) {
                     break;
                 }
 
-                case ACT_PSWITCH_BLOCK: {
+                case ACT_PSWITCH_BLOCK:
                     replace_actor(replacee, ACT_COIN);
                     break;
-                }
 
                 case ACT_PSWITCH_COIN: {
                     const ActorFlags flags = replacee->flags & FLG_BLOCK_GRAY;
                     replace_actor(replacee, ACT_BLOCK);
                     VAL(replacee, BLOCK_TYPE) = BLOCK_BRICK;
                     FLAG_ON(replacee, flags);
+
+                    break;
+                }
+
+                case ACT_COIN: {
+                    if (ANY_FLAG(replacee, FLG_COIN_REVEALED))
+                        FLAG_OFF(replacee, FLG_COIN_REVEALED);
 
                     break;
                 }

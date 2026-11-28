@@ -3,6 +3,7 @@
 #include "K_video.h"
 
 #include "actors/K_blocks.h"
+#include "actors/K_coin.h"
 #include "actors/K_player.h"
 #include "actors/K_pswitch.h"
 
@@ -62,8 +63,12 @@ static void collide(GameActor* actor, GameActor* from) {
         }
 
         case ACT_COIN: {
-            replace_actor(replacee, ACT_PSWITCH_BLOCK);
-            VAL(replacee, BLOCK_TYPE) = BLOCK_BRICK;
+            if (ANY_FLAG(replacee, FLG_COIN_HIDDEN)) {
+                FLAG_ON(replacee, FLG_COIN_REVEALED);
+            } else {
+                replace_actor(replacee, ACT_PSWITCH_BLOCK);
+                VAL(replacee, BLOCK_TYPE) = BLOCK_BRICK;
+            }
 
             break;
         }
