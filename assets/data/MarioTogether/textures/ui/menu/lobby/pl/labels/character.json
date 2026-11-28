@@ -1,0 +1,6 @@
+{
+    "texture": "ui/menu/lobby/pl",
+    "size": [70, 28],
+    "offset": [35, 9],
+    "uvs": [176, 1, 246, 29]
+}
