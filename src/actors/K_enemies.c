@@ -58,7 +58,7 @@ void move_enemy(GameActor* actor, FVec2 speed, Bool edge) {
                     {ex,       actor->pos.y + actor->box.start.y    },
                     {ex + Fx1, actor->pos.y + actor->box.end.y + Fx1}
         },
-                SOL_SOLID | SOL_SLOPE))
+                SOL_SOLID | SOL_SLOPE | SOL_TOP))
         {
             if (actor->vel.x < Fx0) {
                 actor->vel.x = speed.x;
