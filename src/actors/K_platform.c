@@ -125,6 +125,14 @@ void init_platform(GameActor* actor) {
 
         break;
     }
+
+    case PLAT_WOOD: {
+        actor->box.start.x = actor->box.start.y = Fx0;
+        actor->box.end.x = Int2Fx(95);
+        actor->box.end.y = Int2Fx(32);
+
+        break;
+    }
     }
 
     if (ANY_FLAG(actor, FLG_PLATFORM_RUN)) {
@@ -206,6 +214,9 @@ static void load_special(const GameActor* actor) {
         break;
     case PLAT_MARBLE:
         load_sprite("markers/platform/marble", AKL_NEVER);
+        break;
+    case PLAT_WOOD:
+        load_sprite("markers/platform/wood", AKL_NEVER);
         break;
     }
 }
@@ -350,6 +361,9 @@ static void draw(const GameActor* actor) {
         break;
     case PLAT_MARBLE:
         sprite = "markers/platform/marble";
+        break;
+    case PLAT_WOOD:
+        sprite = "markers/platform/wood";
         break;
     }
 

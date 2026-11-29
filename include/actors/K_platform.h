@@ -19,6 +19,7 @@ enum {
     PLAT_BIG,
     PLAT_CLOUD_BIG,
     PLAT_MARBLE,
+    PLAT_WOOD,
 };
 
 enum {
