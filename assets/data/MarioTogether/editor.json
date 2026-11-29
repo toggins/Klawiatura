@@ -7,6 +7,13 @@
             "max_scale": [32767, 247],
             "tile": [true, false]
         },
+        "MKF Hills Background": {
+            "type": "background",
+            "sprite": "backgrounds/mkf_hills",
+            "depth": 190,
+            "max_scale": [32767, 394],
+            "tile": [true, false]
+        },
         "Swamp Top Left": {
             "type": "tile",
             "sprite": "tiles/swamp/0",
@@ -218,6 +225,74 @@
             "sprite": "tiles/tree/marble/5",
             "depth": 34
         },
+        "MKF Grass Top Left": {
+            "type": "tile",
+            "sprite": "tiles/mkf_grass/0",
+            "depth": 20
+        },
+        "MKF Grass Top": {
+            "type": "tile",
+            "sprite": "tiles/mkf_grass/1",
+            "depth": 20
+        },
+        "MKF Grass Top Right": {
+            "type": "tile",
+            "sprite": "tiles/mkf_grass/2",
+            "depth": 20
+        },
+        "MKF Grass Left": {
+            "type": "tile",
+            "sprite": "tiles/mkf_grass/3",
+            "depth": 20
+        },
+        "MKF Grass Middle": {
+            "type": "tile",
+            "sprite": "tiles/mkf_grass/4",
+            "depth": 20
+        },
+        "MKF Grass Right": {
+            "type": "tile",
+            "sprite": "tiles/mkf_grass/5",
+            "depth": 20
+        },
+        "MKF Block": {
+            "type": "tile",
+            "sprite": "tiles/block/mkf",
+            "depth": 20
+        },
+        "Wood Block": {
+            "type": "tile",
+            "sprite": "tiles/block/wood",
+            "depth": 20
+        },
+        "MKF Mushroom Top Left": {
+            "type": "tile",
+            "sprite": "tiles/mkf_mushroom/0",
+            "depth": 20,
+            "solid": "top"
+        },
+        "MKF Mushroom Top": {
+            "type": "tile",
+            "sprite": "tiles/mkf_mushroom/1",
+            "depth": 20,
+            "solid": "top"
+        },
+        "MKF Mushroom Top Right": {
+            "type": "tile",
+            "sprite": "tiles/mkf_mushroom/2",
+            "depth": 20,
+            "solid": "top"
+        },
+        "MKF Mushroom Middle": {
+            "type": "background",
+            "sprite": "tiles/mkf_mushroom/3",
+            "depth": 34
+        },
+        "MKF Mushroom Bottom": {
+            "type": "background",
+            "sprite": "tiles/mkf_mushroom/4",
+            "depth": 34
+        },
         "Pipe Worn Top": {
             "type": "tile",
             "sprite": "tiles/pipe/worn/v0",
@@ -246,6 +321,21 @@
         "Pipe Marble Bottom": {
             "type": "tile",
             "sprite": "tiles/pipe/marble/v2",
+            "depth": 20
+        },
+        "Pipe MKF Top": {
+            "type": "tile",
+            "sprite": "tiles/pipe/mkf/v0",
+            "depth": 20
+        },
+        "Pipe MKF Middle": {
+            "type": "tile",
+            "sprite": "tiles/pipe/mkf/v1",
+            "depth": 20
+        },
+        "Pipe MKF Bottom": {
+            "type": "tile",
+            "sprite": "tiles/pipe/mkf/v2",
             "depth": 20
         },
         "Sweden Top": {
@@ -408,6 +498,31 @@
             "sprite": "scenery/tree/sweden/big",
             "depth": 33
         },
+        "MKF Hill Top": {
+            "type": "background",
+            "sprite": "scenery/mkf_hill/0",
+            "depth": 40
+        },
+        "MKF Hill Middle": {
+            "type": "background",
+            "sprite": "scenery/mkf_hill/1",
+            "depth": 40
+        },
+        "MKF Bush Left": {
+            "type": "background",
+            "sprite": "scenery/mkf_bush/0",
+            "depth": 38
+        },
+        "MKF Bush Middle": {
+            "type": "background",
+            "sprite": "scenery/mkf_bush/1",
+            "depth": 38
+        },
+        "MKF Bush Right": {
+            "type": "background",
+            "sprite": "scenery/mkf_bush/2",
+            "depth": 38
+        },
         "Heat Bubbles": {
             "type": "actor",
             "id": 159,
@@ -539,6 +654,22 @@
                 }
             ]
         },
+        "Shy Guy": {
+            "type": "actor",
+            "id": 145,
+            "sprite": "enemies/shyguy/0",
+            "flags": [
+                {
+                    "name": "Flip X",
+                    "index": 2,
+                    "default": true
+                },
+                {
+                    "name": "Blue",
+                    "index": 7
+                }
+            ]
+        },
         "Boo": {
             "type": "actor",
             "id": 146,
@@ -658,7 +789,7 @@
     "items": [
         {
             "name": "Backgrounds",
-            "items": ["Lake Background"]
+            "items": ["Lake Background", "MKF Hills Background"]
         },
         {
             "name": "Tiles",
@@ -738,6 +869,27 @@
                     "items": ["Sweden Top", "Sweden Middle"]
                 },
                 {
+                    "name": "MKF Grass",
+                    "items": [
+                        "MKF Grass Top Left",
+                        "MKF Grass Top",
+                        "MKF Grass Top Right",
+                        "MKF Grass Left",
+                        "MKF Grass Middle",
+                        "MKF Grass Right"
+                    ]
+                },
+                {
+                    "name": "MKF Mushroom",
+                    "items": [
+                        "MKF Mushroom Top Left",
+                        "MKF Mushroom Top",
+                        "MKF Mushroom Top Right",
+                        "MKF Mushroom Middle",
+                        "MKF Mushroom Bottom"
+                    ]
+                },
+                {
                     "name": "Pipes",
                     "items": [
                         {
@@ -747,6 +899,10 @@
                         {
                             "name": "Marble",
                             "items": ["Pipe Marble Top", "Pipe Marble Middle", "Pipe Marble Bottom"]
+                        },
+                        {
+                            "name": "MKF",
+                            "items": ["Pipe MKF Top", "Pipe MKF Middle", "Pipe MKF Bottom"]
                         }
                     ]
                 },
@@ -765,7 +921,9 @@
                         "Stage Block",
                         "Gray Block",
                         "Old Block",
-                        "Red Brick Block"
+                        "Red Brick Block",
+                        "MKF Block",
+                        "Wood Block"
                     ]
                 },
                 {
@@ -787,7 +945,13 @@
             "items": [
                 {
                     "name": "Hills",
-                    "items": ["Autumn Hill"]
+                    "items": [
+                        "Autumn Hill",
+                        {
+                            "name": "MKF Hill",
+                            "items": ["MKF Hill Top", "MKF Hill Middle"]
+                        }
+                    ]
                 },
                 {
                     "name": "Forests",
@@ -819,6 +983,10 @@
                             "items": ["Tree Trunk", "Tree Trunk Hole"]
                         }
                     ]
+                },
+                {
+                    "name": "MKF Bush",
+                    "items": ["MKF Bush Left", "MKF Bush Middle", "MKF Bush Right"]
                 },
                 "Flower",
                 "Rocks",
@@ -862,7 +1030,8 @@
                     "name": "Ghosts",
                     "items": ["Boo", "Eerie", "Big Boo"]
                 },
-                "Buzzy"
+                "Buzzy",
+                "Shy Guy"
             ]
         }
     ]

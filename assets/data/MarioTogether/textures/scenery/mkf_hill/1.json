@@ -1,0 +1,5 @@
+{
+    "texture": "scenery/mkf_hill",
+    "size": [63, 32],
+    "uvs": [0, 64, 63, 96]
+}
