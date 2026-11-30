@@ -3493,11 +3493,6 @@
             "pos": [320, 1344, 20]
         },
         {
-            "def": "Blue Spike",
-            "sprite": "tiles/spike/blue",
-            "pos": [480, 1376, 20]
-        },
-        {
             "def": "Blue Block",
             "sprite": "tiles/block/blue",
             "pos": [512, 1376, 20]
@@ -6031,6 +6026,11 @@
             "def": "Left Sign",
             "sprite": "scenery/sign/left",
             "pos": [4134, 337, 30]
+        },
+        {
+            "def": "Blue Block",
+            "sprite": "tiles/block/blue",
+            "pos": [480, 1376, 20]
         }
     ],
     "collisions": [
@@ -6673,7 +6673,6 @@
                 [9, 52, 128],
                 [10, 52, 128],
                 [11, 52, 128],
-                [16, 53, 128],
                 [17, 53, 1],
                 [17, 54, 1],
                 [16, 45, 1],
@@ -7027,7 +7026,8 @@
                 [5, 53, 128],
                 [7, 54, 1],
                 [6, 54, 1],
-                [5, 54, 1]
+                [5, 54, 1],
+                [16, 53, 1]
             ]
         },
         {
@@ -7345,7 +7345,14 @@
         {
             "def": "Player Spawn",
             "id": 1,
-            "pos": [73, 415]
+            "pos": [73, 415],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 0],
+                [3, 0],
+                [4, 1]
+            ]
         },
         {
             "def": "Coin",
@@ -8067,6 +8074,61 @@
             "def": "Paratroopa",
             "id": 84,
             "pos": [2925, 223]
+        },
+        {
+            "def": "Hidden Block",
+            "id": 24,
+            "once": true,
+            "pos": [2560, 1088],
+            "values": [
+                [0, 0],
+                [1, 21]
+            ],
+            "flags": 64
+        },
+        {
+            "def": "Hidden Block",
+            "id": 24,
+            "once": true,
+            "pos": [2592, 1088],
+            "values": [
+                [0, 0],
+                [1, 21]
+            ],
+            "flags": 64
+        },
+        {
+            "def": "Hidden Block",
+            "id": 24,
+            "once": true,
+            "pos": [2624, 1088],
+            "values": [
+                [0, 0],
+                [1, 30]
+            ],
+            "flags": 64
+        },
+        {
+            "def": "Hidden Block",
+            "id": 24,
+            "once": true,
+            "pos": [2656, 1088],
+            "values": [
+                [0, 0],
+                [1, 21]
+            ],
+            "flags": 64
+        },
+        {
+            "def": "Hidden Block",
+            "id": 24,
+            "once": true,
+            "pos": [2688, 1088],
+            "values": [
+                [0, 0],
+                [1, 21]
+            ],
+            "flags": 64
         }
     ]
 }
