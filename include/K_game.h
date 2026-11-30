@@ -253,6 +253,8 @@ enum {
     ACT_STONE_SHARD,
     ACT_PTOOIE_BALL,
     ACT_BIG_BOO_DEAD,
+    ACT_FUZZY,
+    ACT_FUZZY_SPAWNER,
 
     ACT_SIZE,
 };
@@ -386,6 +388,7 @@ typedef struct {
     PlayerPowerup powerup;
 
     Uint8 track;
+    Uint16 fuzzy;
     ActorID actor;
     Fixed xscroll, current_quake;
     FVec2 pos, quake;

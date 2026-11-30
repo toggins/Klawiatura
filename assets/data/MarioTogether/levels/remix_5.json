@@ -1,6 +1,7 @@
 {
     "label": "hud.world.remix_5",
     "tracks": [{ "track": "yi/flower_garden" }],
+    "warps": ["remix_secret_4"],
     "secrets": ["hud.secret.remix_secret_4"],
     "size": [10000, 480],
     "bounds": [0, 0, 10000, 480],
@@ -102,11 +103,6 @@
             "pos": [576, 416, 20]
         },
         {
-            "def": "Forest Top Right",
-            "sprite": "tiles/forest/2",
-            "pos": [608, 416, 20]
-        },
-        {
             "def": "Forest Left",
             "sprite": "tiles/forest/3",
             "pos": [0, 448, 20]
@@ -200,11 +196,6 @@
             "def": "Forest Middle",
             "sprite": "tiles/forest/4",
             "pos": [576, 448, 20]
-        },
-        {
-            "def": "Forest Right",
-            "sprite": "tiles/forest/5",
-            "pos": [608, 448, 20]
         },
         {
             "def": "Brown Block",
@@ -398,16 +389,6 @@
             "def": "Forest Right",
             "sprite": "tiles/forest/5",
             "pos": [1024, 448, 20]
-        },
-        {
-            "def": "Forest Right",
-            "sprite": "tiles/forest/5",
-            "pos": [608, 480, 20]
-        },
-        {
-            "def": "Forest Right",
-            "sprite": "tiles/forest/5",
-            "pos": [608, 512, 20]
         },
         {
             "def": "Forest Right",
@@ -650,35 +631,4051 @@
             "pos": [928, 512, 20]
         },
         {
+            "def": "Pipe Green Top",
+            "sprite": "tiles/pipe/green/v0",
+            "pos": [896, 352, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [608, 416, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [608, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [608, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [608, 512, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [672, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [640, 416, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [640, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [640, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [640, 512, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [672, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [672, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [672, 512, 20]
+        },
+        {
+            "def": "Fence Left",
+            "sprite": "scenery/fence/0",
+            "pos": [544, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [576, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [608, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [640, 384, 30]
+        },
+        {
+            "def": "Fence Right",
+            "sprite": "scenery/fence/2",
+            "pos": [672, 384, 30]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1216, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1216, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1216, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1216, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1216, 224, 20]
+        },
+        {
             "def": "Forest Top Left",
             "sprite": "tiles/forest/0",
+            "pos": [1408, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1472, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1408, 288, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [1440, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [1472, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [1504, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [1536, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [1568, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [1600, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [1632, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [1664, 416, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [1696, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [1408, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [1408, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [1408, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1440, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1440, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1440, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1472, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1504, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1536, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1568, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1600, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1632, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1664, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1664, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1664, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1632, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1600, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1568, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1536, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1504, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1472, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1472, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1504, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1536, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1568, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1600, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [1632, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [1696, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [1696, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [1696, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1440, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1472, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1472, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1472, 384, 20]
+        },
+        {
+            "def": "Tree Big",
+            "sprite": "scenery/tree/big",
+            "pos": [1664, 320, 32]
+        },
+        {
+            "def": "Tree Small",
+            "sprite": "scenery/tree/small",
+            "pos": [1440, 352, 32]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2016, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2240, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2240, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2240, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2240, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2240, 256, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [2240, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [2240, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [2240, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [2240, 512, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2272, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2304, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2336, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2368, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2400, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2432, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2464, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2496, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2528, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2560, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2592, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2624, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2656, 416, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2272, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2272, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2272, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2304, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2336, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2368, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2400, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2432, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2464, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2496, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2528, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2560, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2592, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2624, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2656, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2656, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2656, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2624, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2592, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2560, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2528, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2496, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2464, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2432, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2400, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2368, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2336, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2304, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2304, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2336, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2368, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2400, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2432, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2464, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2496, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2528, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2560, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2592, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2624, 480, 20]
+        },
+        {
+            "def": "Pipe Green Top",
+            "sprite": "tiles/pipe/green/v0",
+            "pos": [2656, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2912, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2880, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2944, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2976, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3008, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3200, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3232, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3264, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3296, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3328, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3424, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3424, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3424, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3424, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3424, 256, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [2720, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [2688, 416, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2688, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2688, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [2688, 512, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [2720, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [2720, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [2720, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, 32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, -320, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3488, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3520, 416, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [3904, 416, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3488, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3520, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3520, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3488, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3488, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3520, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [3904, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [3904, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [3904, 512, 20]
+        },
+        {
+            "def": "Pipe Green Top",
+            "sprite": "tiles/pipe/green/v0",
+            "pos": [3872, 352, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3552, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3584, 416, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3552, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3552, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3552, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3584, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3584, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3584, 448, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3552, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3328, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3328, 224, 20]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [2400, 352, 61]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [2880, 416, 61]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [3072, 384, 61]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [3904, 352, 61]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [1696, 352, 61]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [256, 288, 61]
+        },
+        {
+            "def": "Tree Small",
+            "sprite": "scenery/tree/small",
+            "pos": [1024, 352, 32]
+        },
+        {
+            "def": "Tree Small",
+            "sprite": "scenery/tree/small",
+            "pos": [2336, 352, 32]
+        },
+        {
+            "def": "Tree Small",
+            "sprite": "scenery/tree/small",
+            "pos": [3552, 352, 32]
+        },
+        {
+            "def": "Tree Big",
+            "sprite": "scenery/tree/big",
+            "pos": [3584, 320, 32]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [3328, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3360, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [3328, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [3328, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [3328, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3360, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3360, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3360, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3008, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [3040, 416, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [4096, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4128, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4160, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4192, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4224, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4256, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4288, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4320, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4352, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4384, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4416, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4448, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4480, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4512, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4544, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [4576, 416, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [4608, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [4096, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [4096, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [4096, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4128, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4160, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4352, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4192, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4224, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4256, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4288, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4320, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4352, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4320, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4288, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4256, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4224, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4192, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4192, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4224, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4256, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4288, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4320, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4352, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4384, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4416, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4448, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4480, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4512, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4544, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4576, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4576, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4576, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4544, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4512, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4480, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4448, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4128, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4128, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4160, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4160, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4384, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4416, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4416, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4384, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4448, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4480, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4512, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [4544, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [4608, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [4608, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [4608, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [4800, -320, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [4992, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5024, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5056, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5088, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5344, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5376, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5408, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5440, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [4992, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [4992, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [4992, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5024, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5024, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5024, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5056, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5088, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5344, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5344, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5088, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5056, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5056, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5088, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5344, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5376, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5408, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5440, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5440, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5440, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5408, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5376, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5376, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5408, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [5600, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [5600, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [5600, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5472, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5472, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5472, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5504, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5536, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5568, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5568, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5568, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5536, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5504, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5504, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [5536, 480, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5472, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5504, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5536, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [5568, 416, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [5600, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5120, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5152, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5184, 256, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [5120, 416, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [5120, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [5120, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [5120, 512, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [5312, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [5312, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [5312, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [5312, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5312, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5312, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5312, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5312, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5312, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1216, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1216, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2016, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1824, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [1824, 320, 20]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [4992, 352, 61]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [5664, 416, 61]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [3648, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [3648, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [3648, 512, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [3648, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3616, 416, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3616, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3616, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3616, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5760, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5952, 288, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6080, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6112, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6144, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6176, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6240, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6208, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5760, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5760, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5952, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5952, 352, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [6048, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [6048, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [6048, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [6048, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6080, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6080, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6080, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6112, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6144, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6176, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6208, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6240, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6240, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6240, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6208, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6176, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6144, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6112, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6112, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6144, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6176, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6208, 480, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6304, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6304, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6304, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6304, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6304, 352, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [6304, 416, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [6304, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [6304, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [6304, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6272, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6272, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6272, 512, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6272, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6304, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6432, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6464, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, 224, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [6432, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6464, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6496, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [6528, 416, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [6560, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [6432, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [6432, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [6432, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6464, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6464, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6464, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6496, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6528, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6528, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6528, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6496, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [6496, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [6560, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [6560, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [6560, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, -32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, 32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6496, 192, 20]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [4192, 288, 61]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [6048, 352, 61]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6752, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6752, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, 32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, -320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6912, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6880, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6848, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6816, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6784, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7104, 352, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [7104, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7136, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7168, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7200, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7232, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7264, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7296, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7328, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7360, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7392, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [7424, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [7104, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [7104, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [7104, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7136, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7136, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7136, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7168, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7200, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7232, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7264, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7296, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7328, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7360, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7392, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7424, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7424, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7424, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7392, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7360, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7328, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7296, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7264, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7232, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7200, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7168, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7168, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7200, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7232, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7264, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7296, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7328, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7360, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [7392, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [7456, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [7456, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [7456, 512, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [7456, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7456, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5760, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [5760, 192, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3392, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3424, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3456, 416, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3392, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3392, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3392, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3424, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3424, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3424, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3456, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3456, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3456, 512, 20]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [7104, 288, 61]
+        },
+        {
+            "def": "Fence Left",
+            "sprite": "scenery/fence/0",
+            "pos": [6464, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [6496, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [6528, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [6560, 384, 30]
+        },
+        {
+            "def": "Fence Right",
+            "sprite": "scenery/fence/2",
+            "pos": [6592, 384, 30]
+        },
+        {
+            "def": "Tree Big",
+            "sprite": "scenery/tree/big",
+            "pos": [5376, 320, 32]
+        },
+        {
+            "def": "Tree Small",
+            "sprite": "scenery/tree/small",
+            "pos": [5024, 352, 32]
+        },
+        {
+            "def": "Tree Small",
+            "sprite": "scenery/tree/small",
+            "pos": [4544, 352, 32]
+        },
+        {
+            "def": "Tree Big",
+            "sprite": "scenery/tree/big",
+            "pos": [7168, 320, 32]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7616, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7648, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7680, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7648, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7680, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7712, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7744, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7776, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7808, 32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, -320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7808, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7840, 480, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7872, 448, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7904, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7936, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [7968, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8000, 320, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [8160, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [8192, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [8224, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [8256, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [8288, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [8320, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [8352, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [8384, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8224, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8224, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8224, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8224, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8224, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8224, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8416, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8448, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8480, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8512, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8544, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8576, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8608, 32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8640, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8672, -320, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9472, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9504, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9536, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9568, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9600, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9632, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9664, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9696, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9728, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9760, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9792, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9824, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9856, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9888, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9920, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9952, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [9984, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [10016, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [10048, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [8160, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8192, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8224, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8256, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8288, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8320, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8352, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8384, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9472, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9504, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9536, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9568, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9600, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9632, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9664, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9696, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9728, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9760, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9792, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9824, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9856, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9888, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9920, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9952, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9984, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [10016, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [10048, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [8160, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [8160, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8192, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8192, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8224, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8256, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8288, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8320, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8352, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8384, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9472, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9504, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9536, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9568, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9600, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9632, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9664, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9696, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9728, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9760, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9792, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9824, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9856, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9888, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9920, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9952, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9984, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [10016, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [10048, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [10048, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [10016, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9984, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9952, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9920, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9888, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9856, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9824, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9792, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9760, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9728, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9696, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9664, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9632, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9600, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9568, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9536, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9504, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [9472, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8224, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8256, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8288, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8320, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8352, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [8384, 480, 20]
+        },
+        {
+            "def": "Goal",
+            "sprite": "markers/goal",
+            "pos": [9600, 128, 23]
+        },
+        {
+            "def": "Goal Mark",
+            "sprite": "markers/goal/mark",
+            "pos": [9444, 384, 23]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [10048, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8928, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [9008, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [9088, 64, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [8928, 416, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [8928, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [8928, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [8928, 512, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [9440, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [9440, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [9440, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [9440, 512, 20]
+        },
+        {
+            "def": "Pipe Green Top",
+            "sprite": "tiles/pipe/green/v0",
+            "pos": [8768, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8768, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [8800, 160, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [8896, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [8896, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [8896, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [8896, 512, 20]
+        },
+        {
+            "def": "Forest Top Right",
+            "sprite": "tiles/forest/2",
+            "pos": [8416, 416, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [8416, 448, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [8416, 480, 20]
+        },
+        {
+            "def": "Forest Right",
+            "sprite": "tiles/forest/5",
+            "pos": [8416, 512, 20]
+        },
+        {
+            "def": "Hill",
+            "sprite": "scenery/hill",
+            "pos": [9696, 288, 61]
+        },
+        {
+            "def": "Tree Small",
+            "sprite": "scenery/tree/small",
+            "pos": [8896, 352, 32]
+        },
+        {
+            "def": "Tree Big",
+            "sprite": "scenery/tree/big",
+            "pos": [8320, 320, 32]
+        },
+        {
+            "def": "Fence Left",
+            "sprite": "scenery/fence/0",
+            "pos": [8288, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [8320, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [8352, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [8384, 384, 30]
+        },
+        {
+            "def": "Fence Middle",
+            "sprite": "scenery/fence/1",
+            "pos": [8416, 384, 30]
+        },
+        {
+            "def": "Fence Right",
+            "sprite": "scenery/fence/2",
+            "pos": [8448, 384, 30]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6784, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6944, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [6976, 288, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [864, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
             "pos": [896, 416, 20]
         },
         {
             "def": "Forest Left",
             "sprite": "tiles/forest/3",
-            "pos": [896, 512, 20]
+            "pos": [864, 448, 20]
         },
         {
             "def": "Forest Left",
             "sprite": "tiles/forest/3",
-            "pos": [896, 480, 20]
+            "pos": [864, 480, 20]
         },
         {
             "def": "Forest Left",
             "sprite": "tiles/forest/3",
+            "pos": [864, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
             "pos": [896, 448, 20]
         },
         {
-            "def": "Pipe Green Top",
-            "sprite": "tiles/pipe/green/v0",
-            "pos": [896, 352, 20]
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [896, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [896, 512, 20]
+        },
+        {
+            "def": "Forest Top Left",
+            "sprite": "tiles/forest/0",
+            "pos": [3808, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3840, 416, 20]
+        },
+        {
+            "def": "Forest Top",
+            "sprite": "tiles/forest/1",
+            "pos": [3872, 416, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [3808, 448, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [3808, 480, 20]
+        },
+        {
+            "def": "Forest Left",
+            "sprite": "tiles/forest/3",
+            "pos": [3808, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3840, 448, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3840, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3840, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3872, 512, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3872, 480, 20]
+        },
+        {
+            "def": "Forest Middle",
+            "sprite": "tiles/forest/4",
+            "pos": [3872, 448, 20]
         }
     ],
     "collisions": [
         {
+            "pos": [9008, 224],
+            "size": [1, 1],
+            "cell_size": [32, 32],
+            "cells": [[0, 0, 1]]
+        },
+        {
             "pos": [-32, -320],
-            "size": [34, 27],
+            "size": [316, 27],
             "cell_size": [32, 32],
             "cells": [
                 [1, 23, 1],
@@ -700,7 +4697,6 @@
                 [17, 23, 1],
                 [18, 23, 1],
                 [19, 23, 1],
-                [20, 23, 1],
                 [1, 24, 1],
                 [2, 24, 1],
                 [3, 24, 1],
@@ -720,7 +4716,6 @@
                 [17, 24, 1],
                 [18, 24, 1],
                 [19, 24, 1],
-                [20, 24, 1],
                 [0, 24, 1],
                 [0, 23, 1],
                 [0, 22, 1],
@@ -754,8 +4749,6 @@
                 [31, 24, 1],
                 [32, 24, 1],
                 [33, 24, 1],
-                [20, 25, 1],
-                [20, 26, 1],
                 [33, 25, 1],
                 [33, 26, 1],
                 [1, 25, 1],
@@ -804,17 +4797,785 @@
                 [32, 26, 1],
                 [31, 26, 1],
                 [30, 26, 1],
+                [20, 23, 1],
+                [20, 24, 1],
+                [20, 25, 1],
+                [20, 26, 1],
+                [22, 23, 1],
+                [21, 23, 1],
+                [21, 24, 1],
+                [21, 25, 1],
+                [21, 26, 1],
+                [22, 24, 1],
+                [22, 25, 1],
+                [22, 26, 1],
+                [39, 21, 1],
+                [39, 20, 1],
+                [39, 19, 1],
+                [39, 18, 1],
+                [39, 17, 1],
+                [45, 23, 1],
+                [47, 21, 1],
+                [45, 19, 1],
+                [46, 23, 1],
+                [47, 23, 1],
+                [48, 23, 1],
+                [49, 23, 1],
+                [50, 23, 1],
+                [51, 23, 1],
+                [52, 23, 1],
+                [53, 23, 1],
+                [54, 23, 1],
+                [45, 24, 1],
+                [45, 25, 1],
+                [45, 26, 1],
+                [46, 24, 1],
+                [46, 25, 1],
+                [46, 26, 1],
+                [47, 26, 1],
+                [48, 26, 1],
+                [49, 26, 1],
+                [50, 26, 1],
+                [51, 26, 1],
+                [52, 26, 1],
+                [53, 26, 1],
+                [53, 25, 1],
+                [53, 24, 1],
+                [52, 24, 1],
+                [51, 24, 1],
+                [50, 24, 1],
+                [49, 24, 1],
+                [48, 24, 1],
+                [47, 24, 1],
+                [47, 25, 1],
+                [48, 25, 1],
+                [49, 25, 1],
+                [50, 25, 1],
+                [51, 25, 1],
+                [52, 25, 1],
+                [54, 24, 1],
+                [54, 25, 1],
+                [54, 26, 1],
+                [46, 19, 1],
+                [47, 20, 1],
+                [47, 19, 1],
+                [47, 22, 1],
+                [64, 18, 1],
+                [71, 22, 1],
+                [71, 21, 1],
+                [71, 20, 1],
+                [71, 19, 1],
+                [71, 18, 1],
+                [71, 23, 1],
+                [71, 24, 1],
+                [71, 25, 1],
+                [71, 26, 1],
+                [72, 23, 1],
+                [73, 23, 1],
+                [74, 23, 1],
+                [75, 23, 1],
+                [76, 23, 1],
+                [77, 23, 1],
+                [78, 23, 1],
+                [79, 23, 1],
+                [80, 23, 1],
+                [81, 23, 1],
+                [82, 23, 1],
+                [83, 23, 1],
+                [84, 23, 1],
+                [72, 24, 1],
+                [72, 25, 1],
+                [72, 26, 1],
+                [73, 26, 1],
+                [74, 26, 1],
+                [75, 26, 1],
+                [76, 26, 1],
+                [77, 26, 1],
+                [78, 26, 1],
+                [79, 26, 1],
+                [80, 26, 1],
+                [81, 26, 1],
+                [82, 26, 1],
+                [83, 26, 1],
+                [84, 26, 1],
+                [84, 25, 1],
+                [84, 24, 1],
+                [83, 24, 1],
+                [82, 24, 1],
+                [81, 24, 1],
+                [80, 24, 1],
+                [79, 24, 1],
+                [78, 24, 1],
+                [77, 24, 1],
+                [76, 24, 1],
+                [75, 24, 1],
+                [74, 24, 1],
+                [73, 24, 1],
+                [73, 25, 1],
+                [74, 25, 1],
+                [75, 25, 1],
+                [76, 25, 1],
+                [77, 25, 1],
+                [78, 25, 1],
+                [79, 25, 1],
+                [80, 25, 1],
+                [81, 25, 1],
+                [82, 25, 1],
+                [83, 25, 1],
+                [92, 16, 1],
+                [91, 16, 1],
+                [93, 16, 1],
+                [94, 16, 1],
+                [95, 16, 1],
+                [101, 16, 1],
+                [102, 16, 1],
+                [103, 16, 1],
+                [104, 16, 1],
+                [105, 16, 1],
+                [108, 22, 1],
+                [108, 21, 1],
+                [108, 20, 1],
+                [108, 19, 1],
+                [108, 18, 1],
+                [86, 23, 1],
+                [85, 23, 1],
+                [85, 24, 1],
+                [85, 25, 1],
+                [85, 26, 1],
+                [86, 24, 1],
+                [86, 25, 1],
+                [86, 26, 1],
+                [112, 16, 1],
+                [112, 15, 1],
+                [112, 14, 1],
+                [112, 13, 1],
+                [112, 12, 1],
+                [112, 11, 1],
+                [112, 10, 1],
+                [112, 9, 1],
+                [112, 8, 1],
+                [112, 7, 1],
+                [112, 6, 1],
+                [112, 5, 1],
+                [112, 4, 1],
+                [112, 3, 1],
+                [112, 2, 1],
+                [112, 1, 1],
+                [112, 0, 1],
+                [110, 23, 1],
+                [111, 23, 1],
+                [123, 23, 1],
+                [110, 26, 1],
+                [111, 26, 1],
+                [111, 24, 1],
+                [110, 24, 1],
+                [110, 25, 1],
+                [111, 25, 1],
+                [123, 24, 1],
+                [123, 25, 1],
+                [123, 26, 1],
+                [112, 23, 1],
+                [113, 23, 1],
+                [112, 24, 1],
+                [112, 25, 1],
+                [112, 26, 1],
+                [113, 26, 1],
+                [113, 25, 1],
+                [113, 24, 1],
+                [112, 17, 1],
+                [105, 18, 1],
+                [105, 17, 1],
+                [105, 23, 1],
+                [106, 23, 1],
+                [105, 24, 1],
+                [105, 25, 1],
+                [105, 26, 1],
+                [106, 24, 1],
+                [106, 25, 1],
+                [106, 26, 1],
+                [95, 23, 1],
+                [96, 23, 1],
+                [129, 23, 1],
+                [130, 23, 1],
+                [131, 23, 1],
+                [132, 23, 1],
+                [133, 23, 1],
+                [134, 23, 1],
+                [135, 23, 1],
+                [136, 23, 1],
+                [137, 23, 1],
+                [138, 23, 1],
+                [139, 23, 1],
+                [140, 23, 1],
+                [141, 23, 1],
+                [142, 23, 1],
+                [143, 23, 1],
+                [144, 23, 1],
+                [145, 23, 1],
+                [129, 24, 1],
+                [129, 25, 1],
+                [129, 26, 1],
+                [130, 26, 1],
+                [131, 26, 1],
+                [137, 26, 1],
+                [132, 26, 1],
+                [133, 26, 1],
+                [134, 26, 1],
+                [135, 26, 1],
+                [136, 26, 1],
+                [137, 25, 1],
+                [136, 25, 1],
+                [135, 25, 1],
+                [134, 25, 1],
+                [133, 25, 1],
+                [132, 25, 1],
+                [132, 24, 1],
+                [133, 24, 1],
+                [134, 24, 1],
+                [135, 24, 1],
+                [136, 24, 1],
+                [137, 24, 1],
+                [138, 24, 1],
+                [139, 24, 1],
+                [140, 24, 1],
+                [141, 24, 1],
+                [142, 24, 1],
+                [143, 24, 1],
+                [144, 24, 1],
+                [144, 25, 1],
+                [144, 26, 1],
+                [143, 26, 1],
+                [142, 26, 1],
+                [141, 26, 1],
+                [140, 26, 1],
+                [130, 24, 1],
+                [130, 25, 1],
+                [131, 25, 1],
+                [131, 24, 1],
+                [138, 26, 1],
+                [139, 26, 1],
+                [139, 25, 1],
+                [138, 25, 1],
+                [140, 25, 1],
+                [141, 25, 1],
+                [142, 25, 1],
+                [143, 25, 1],
+                [145, 24, 1],
+                [145, 25, 1],
+                [145, 26, 1],
+                [151, 20, 1],
+                [151, 19, 1],
+                [151, 18, 1],
+                [151, 17, 1],
+                [151, 16, 1],
+                [151, 15, 1],
+                [151, 14, 1],
+                [151, 13, 1],
+                [151, 12, 1],
+                [151, 11, 1],
+                [151, 10, 1],
+                [151, 9, 1],
+                [151, 8, 1],
+                [151, 7, 1],
+                [151, 6, 1],
+                [151, 5, 1],
+                [151, 4, 1],
+                [151, 3, 1],
+                [151, 2, 1],
+                [151, 1, 1],
+                [151, 0, 1],
+                [157, 23, 1],
+                [158, 23, 1],
+                [159, 23, 1],
+                [160, 23, 1],
+                [168, 23, 1],
+                [169, 23, 1],
+                [170, 23, 1],
+                [171, 23, 1],
+                [157, 24, 1],
+                [157, 25, 1],
+                [157, 26, 1],
+                [158, 24, 1],
+                [158, 25, 1],
+                [158, 26, 1],
+                [159, 26, 1],
+                [160, 26, 1],
+                [168, 26, 1],
+                [168, 25, 1],
+                [160, 24, 1],
+                [159, 24, 1],
+                [159, 25, 1],
+                [160, 25, 1],
+                [168, 24, 1],
+                [169, 24, 1],
+                [170, 24, 1],
+                [171, 24, 1],
+                [171, 25, 1],
+                [171, 26, 1],
+                [170, 26, 1],
+                [169, 26, 1],
+                [169, 25, 1],
+                [170, 25, 1],
+                [176, 24, 1],
+                [176, 25, 1],
+                [176, 26, 1],
+                [172, 24, 1],
+                [172, 25, 1],
+                [172, 26, 1],
+                [173, 26, 1],
+                [174, 26, 1],
+                [175, 26, 1],
+                [175, 25, 1],
+                [175, 24, 1],
+                [174, 24, 1],
+                [173, 24, 1],
+                [173, 25, 1],
+                [174, 25, 1],
+                [172, 23, 1],
+                [173, 23, 1],
+                [174, 23, 1],
+                [175, 23, 1],
+                [176, 23, 1],
+                [161, 18, 1],
+                [162, 18, 1],
+                [163, 18, 1],
+                [161, 23, 1],
+                [161, 24, 1],
+                [161, 25, 1],
+                [161, 26, 1],
+                [167, 23, 1],
+                [167, 24, 1],
+                [167, 25, 1],
+                [167, 26, 1],
+                [167, 22, 1],
+                [167, 21, 1],
+                [167, 20, 1],
+                [167, 19, 1],
+                [167, 18, 1],
+                [39, 16, 1],
+                [39, 15, 1],
+                [64, 17, 1],
+                [58, 19, 1],
+                [58, 20, 1],
+                [115, 24, 1],
+                [115, 25, 1],
+                [115, 26, 1],
+                [115, 23, 1],
+                [114, 23, 1],
+                [114, 24, 1],
+                [114, 25, 1],
+                [114, 26, 1],
+                [181, 19, 1],
+                [187, 19, 1],
+                [191, 23, 1],
+                [192, 23, 1],
+                [193, 23, 1],
+                [194, 23, 1],
+                [196, 23, 1],
+                [195, 23, 1],
+                [181, 18, 1],
+                [181, 17, 1],
+                [187, 20, 1],
+                [187, 21, 1],
+                [190, 23, 1],
+                [190, 24, 1],
+                [190, 25, 1],
+                [190, 26, 1],
+                [191, 24, 1],
+                [191, 25, 1],
+                [191, 26, 1],
+                [192, 26, 1],
+                [193, 26, 1],
+                [194, 26, 1],
+                [195, 26, 1],
+                [196, 26, 1],
+                [196, 25, 1],
+                [196, 24, 1],
+                [195, 24, 1],
+                [194, 24, 1],
+                [193, 24, 1],
+                [192, 24, 1],
+                [192, 25, 1],
+                [193, 25, 1],
+                [194, 25, 1],
+                [195, 25, 1],
+                [198, 17, 1],
+                [198, 18, 1],
+                [198, 19, 1],
+                [198, 20, 1],
+                [198, 21, 1],
+                [198, 23, 1],
+                [198, 24, 1],
+                [198, 25, 1],
+                [198, 26, 1],
+                [197, 24, 1],
+                [197, 25, 1],
+                [197, 26, 1],
+                [197, 23, 1],
+                [198, 22, 1],
+                [202, 17, 1],
+                [203, 17, 1],
+                [204, 17, 1],
+                [202, 23, 1],
+                [203, 23, 1],
+                [204, 23, 1],
+                [205, 23, 1],
+                [206, 23, 1],
+                [202, 24, 1],
+                [202, 25, 1],
+                [202, 26, 1],
+                [203, 24, 1],
+                [203, 25, 1],
+                [203, 26, 1],
+                [204, 26, 1],
+                [205, 26, 1],
+                [205, 25, 1],
+                [205, 24, 1],
+                [204, 24, 1],
+                [204, 25, 1],
+                [206, 24, 1],
+                [206, 25, 1],
+                [206, 26, 1],
+                [204, 0, 1],
+                [204, 1, 1],
+                [204, 2, 1],
+                [204, 3, 1],
+                [204, 4, 1],
+                [204, 5, 1],
+                [204, 6, 1],
+                [204, 7, 1],
+                [204, 8, 1],
+                [204, 9, 1],
+                [204, 10, 1],
+                [204, 11, 1],
+                [204, 12, 1],
+                [204, 13, 1],
+                [204, 14, 1],
+                [204, 15, 1],
+                [204, 16, 1],
+                [212, 20, 1],
+                [212, 21, 1],
+                [223, 16, 1],
+                [223, 15, 1],
+                [223, 14, 1],
+                [223, 13, 1],
+                [223, 12, 1],
+                [223, 11, 1],
+                [223, 10, 1],
+                [223, 9, 1],
+                [223, 8, 1],
+                [223, 7, 1],
+                [223, 6, 1],
+                [223, 5, 1],
+                [223, 4, 1],
+                [223, 3, 1],
+                [223, 2, 1],
+                [223, 1, 1],
+                [223, 0, 1],
+                [223, 22, 1],
+                [217, 19, 1],
+                [216, 19, 1],
+                [215, 19, 1],
+                [214, 19, 1],
+                [213, 19, 1],
+                [223, 21, 1],
+                [223, 23, 1],
+                [224, 23, 1],
+                [225, 23, 1],
+                [226, 23, 1],
+                [227, 23, 1],
+                [228, 23, 1],
+                [229, 23, 1],
+                [230, 23, 1],
+                [231, 23, 1],
+                [232, 23, 1],
+                [233, 23, 1],
+                [223, 24, 1],
+                [223, 25, 1],
+                [223, 26, 1],
+                [224, 24, 1],
+                [224, 25, 1],
+                [224, 26, 1],
+                [225, 26, 1],
+                [226, 26, 1],
+                [227, 26, 1],
+                [228, 26, 1],
+                [229, 26, 1],
+                [230, 26, 1],
+                [231, 26, 1],
+                [232, 26, 1],
+                [233, 26, 1],
+                [233, 25, 1],
+                [233, 24, 1],
+                [232, 24, 1],
+                [231, 24, 1],
+                [230, 24, 1],
+                [229, 24, 1],
+                [228, 24, 1],
+                [227, 24, 1],
+                [226, 24, 1],
+                [225, 24, 1],
+                [225, 25, 1],
+                [226, 25, 1],
+                [227, 25, 1],
+                [228, 25, 1],
+                [229, 25, 1],
+                [230, 25, 1],
+                [231, 25, 1],
+                [232, 25, 1],
+                [234, 24, 1],
+                [234, 25, 1],
+                [234, 26, 1],
+                [234, 23, 1],
+                [234, 17, 1],
+                [181, 20, 1],
+                [181, 16, 1],
+                [107, 23, 1],
+                [108, 23, 1],
+                [109, 23, 1],
+                [107, 24, 1],
+                [107, 25, 1],
+                [107, 26, 1],
+                [108, 26, 1],
+                [108, 25, 1],
+                [108, 24, 1],
+                [109, 24, 1],
+                [109, 25, 1],
+                [109, 26, 1],
+                [239, 23, 1],
+                [240, 23, 1],
+                [241, 23, 1],
+                [240, 16, 1],
+                [241, 15, 1],
+                [242, 14, 1],
+                [243, 13, 1],
+                [244, 12, 1],
+                [245, 11, 1],
+                [246, 10, 1],
+                [246, 9, 1],
+                [246, 8, 1],
+                [246, 7, 1],
+                [246, 6, 1],
+                [246, 5, 1],
+                [246, 4, 1],
+                [246, 3, 1],
+                [246, 2, 1],
+                [246, 1, 1],
+                [246, 0, 1],
+                [245, 26, 1],
+                [246, 25, 1],
+                [247, 24, 1],
+                [248, 23, 1],
+                [249, 22, 1],
+                [250, 21, 1],
+                [251, 20, 1],
+                [256, 23, 1],
+                [257, 23, 1],
+                [258, 23, 1],
+                [259, 23, 1],
+                [260, 23, 1],
+                [261, 23, 1],
+                [262, 23, 1],
+                [263, 23, 1],
+                [258, 22, 1],
+                [258, 21, 1],
+                [258, 20, 1],
+                [258, 19, 1],
+                [258, 18, 1],
+                [258, 17, 1],
+                [264, 17, 1],
+                [265, 16, 1],
+                [266, 15, 1],
+                [267, 14, 1],
+                [268, 13, 1],
+                [269, 12, 1],
+                [270, 11, 1],
+                [271, 10, 1],
+                [272, 9, 1],
+                [272, 8, 1],
+                [272, 7, 1],
+                [272, 6, 1],
+                [272, 5, 1],
+                [272, 4, 1],
+                [272, 3, 1],
+                [272, 2, 1],
+                [272, 1, 1],
+                [272, 0, 1],
+                [297, 23, 1],
+                [298, 23, 1],
+                [299, 23, 1],
+                [300, 23, 1],
+                [301, 23, 1],
+                [302, 23, 1],
+                [303, 23, 1],
+                [304, 23, 1],
+                [305, 23, 1],
+                [306, 23, 1],
+                [307, 23, 1],
+                [308, 23, 1],
+                [309, 23, 1],
+                [310, 23, 1],
+                [311, 23, 1],
+                [312, 23, 1],
+                [313, 23, 1],
+                [314, 23, 1],
+                [315, 23, 1],
+                [256, 24, 1],
+                [257, 24, 1],
+                [258, 24, 1],
+                [259, 24, 1],
+                [260, 24, 1],
+                [261, 24, 1],
+                [262, 24, 1],
+                [263, 24, 1],
+                [297, 24, 1],
+                [298, 24, 1],
+                [299, 24, 1],
+                [300, 24, 1],
+                [301, 24, 1],
+                [302, 24, 1],
+                [303, 24, 1],
+                [304, 24, 1],
+                [305, 24, 1],
+                [306, 24, 1],
+                [307, 24, 1],
+                [308, 24, 1],
+                [309, 24, 1],
+                [310, 24, 1],
+                [311, 24, 1],
+                [312, 24, 1],
+                [313, 24, 1],
+                [314, 24, 1],
+                [315, 24, 1],
+                [256, 25, 1],
+                [256, 26, 1],
+                [257, 25, 1],
+                [257, 26, 1],
+                [258, 26, 1],
+                [259, 26, 1],
+                [260, 26, 1],
+                [261, 26, 1],
+                [262, 26, 1],
+                [263, 26, 1],
+                [297, 26, 1],
+                [298, 26, 1],
+                [299, 26, 1],
+                [300, 26, 1],
+                [301, 26, 1],
+                [302, 26, 1],
+                [303, 26, 1],
+                [304, 26, 1],
+                [305, 26, 1],
+                [306, 26, 1],
+                [307, 26, 1],
+                [308, 26, 1],
+                [309, 26, 1],
+                [310, 26, 1],
+                [311, 26, 1],
+                [312, 26, 1],
+                [313, 26, 1],
+                [314, 26, 1],
+                [315, 26, 1],
+                [315, 25, 1],
+                [314, 25, 1],
+                [313, 25, 1],
+                [312, 25, 1],
+                [311, 25, 1],
+                [310, 25, 1],
+                [309, 25, 1],
+                [308, 25, 1],
+                [307, 25, 1],
+                [306, 25, 1],
+                [305, 25, 1],
+                [304, 25, 1],
+                [303, 25, 1],
+                [302, 25, 1],
+                [301, 25, 1],
+                [300, 25, 1],
+                [299, 25, 1],
+                [298, 25, 1],
+                [297, 25, 1],
+                [258, 25, 1],
+                [259, 25, 1],
+                [260, 25, 1],
+                [261, 25, 1],
+                [262, 25, 1],
+                [263, 25, 1],
+                [315, 22, 1],
+                [315, 21, 1],
+                [315, 20, 1],
+                [315, 19, 1],
+                [315, 18, 1],
+                [315, 17, 1],
+                [315, 16, 1],
+                [315, 15, 1],
+                [315, 14, 1],
+                [315, 13, 1],
+                [315, 12, 1],
+                [315, 11, 1],
+                [315, 10, 1],
+                [280, 22, 1],
+                [285, 12, 1],
+                [280, 23, 1],
+                [280, 24, 1],
+                [280, 25, 1],
+                [280, 26, 1],
+                [296, 23, 1],
+                [296, 24, 1],
+                [296, 25, 1],
+                [296, 26, 1],
+                [275, 15, 1],
+                [276, 15, 1],
+                [279, 23, 1],
+                [279, 24, 1],
+                [279, 25, 1],
+                [279, 26, 1],
+                [264, 23, 1],
+                [264, 24, 1],
+                [264, 25, 1],
+                [264, 26, 1],
+                [213, 20, 1],
+                [218, 19, 1],
+                [219, 19, 1],
+                [28, 23, 1],
                 [29, 23, 1],
-                [29, 26, 1],
+                [28, 24, 1],
+                [28, 25, 1],
+                [28, 26, 1],
+                [29, 24, 1],
                 [29, 25, 1],
-                [29, 24, 1]
+                [29, 26, 1],
+                [120, 23, 1],
+                [121, 23, 1],
+                [122, 23, 1],
+                [120, 24, 1],
+                [120, 25, 1],
+                [120, 26, 1],
+                [121, 24, 1],
+                [121, 25, 1],
+                [121, 26, 1],
+                [122, 26, 1],
+                [122, 25, 1],
+                [122, 24, 1]
             ]
         },
         {
-            "pos": [896, 352],
-            "size": [1, 1],
+            "pos": [896, 96],
+            "size": [124, 5],
             "cell_size": [64, 64],
-            "cells": [[0, 0, 1]]
+            "cells": [
+                [0, 4, 1],
+                [123, 0, 1]
+            ]
+        },
+        {
+            "pos": [2656, 352],
+            "size": [20, 1],
+            "cell_size": [64, 64],
+            "cells": [
+                [0, 0, 1],
+                [19, 0, 1]
+            ]
         }
     ],
     "actors": [
@@ -847,7 +5608,13 @@
             "def": "Player Spawn",
             "id": 1,
             "pos": [128, 415],
-            "values": [[4, 1]]
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 0],
+                [3, 0],
+                [4, 1]
+            ]
         },
         {
             "def": "Bush",
@@ -857,7 +5624,7 @@
         {
             "def": "Water",
             "id": 13,
-            "pos": [2, 449]
+            "pos": [2, 448]
         },
         {
             "def": "Flower",
@@ -874,6 +5641,1168 @@
             "id": 41,
             "pos": [928, 352],
             "flags": 1024
+        },
+        {
+            "def": "Fuzzy Spawner",
+            "id": 171,
+            "pos": [640, 0],
+            "values": [
+                [0, 100],
+                [1, 41943040],
+                [2, 0],
+                [3, 557056000],
+                [4, 0]
+            ]
+        },
+        {
+            "def": "Cheep Blue",
+            "id": 62,
+            "pos": [1335, 471],
+            "flags": 4
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [1232, 273],
+            "values": [
+                [0, 9830400],
+                [1, 0],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 32768],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [1217, 291]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [1500, 368]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [1637, 424]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [1698, 451]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [1504, 288],
+            "values": [[1, 32]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [1536, 288],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [1568, 288],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [2272, 256],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [2304, 256],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [2336, 256],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Koopa",
+            "id": 39,
+            "pos": [2605, 415],
+            "flags": 132
+        },
+        {
+            "def": "Koopa",
+            "id": 39,
+            "pos": [2541, 415],
+            "flags": 132
+        },
+        {
+            "def": "Piranha Plant",
+            "id": 41,
+            "pos": [2688, 352],
+            "flags": 1024
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [2286, 415]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [2240, 320]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [2714, 415]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [2624, 447]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [2432, 415]
+        },
+        {
+            "def": "Paratroopa",
+            "id": 84,
+            "pos": [2413, 173]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [2912, 96]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [2944, 96]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [2976, 96]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [3264, 96]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [3296, 96]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [3232, 96]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [3424, 192]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [3424, 160]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [3424, 128]
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [2960, 209],
+            "values": [
+                [0, 9830400],
+                [1, 102944],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 65536],
+                [7, 32768],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [3280, 209],
+            "values": [
+                [0, 9830400],
+                [1, 0],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 65536],
+                [7, 32768],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [3568, 240],
+            "values": [
+                [0, 9830400],
+                [1, 102944],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 32768],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Piranha Plant",
+            "id": 41,
+            "pos": [3904, 352],
+            "flags": 1280
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [3328, 287]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [3552, 160]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [3455, 353]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [3639, 427]
+        },
+        {
+            "def": "Bush",
+            "id": 17,
+            "pos": [3456, 388]
+        },
+        {
+            "def": "Cheep Blue",
+            "id": 62,
+            "pos": [2926, 469],
+            "flags": 4
+        },
+        {
+            "def": "Cheep Blue",
+            "id": 62,
+            "pos": [3215, 467],
+            "flags": 4
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [3360, 256],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [3392, 256],
+            "values": [[1, 32]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [2368, 256],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [2400, 256],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Paratroopa",
+            "id": 84,
+            "pos": [1933, 333]
+        },
+        {
+            "def": "Paratroopa",
+            "id": 84,
+            "pos": [2093, 205]
+        },
+        {
+            "def": "Paratroopa",
+            "id": 84,
+            "pos": [1773, 141]
+        },
+        {
+            "def": "Koopa",
+            "id": 39,
+            "pos": [1709, 415],
+            "flags": 132
+        },
+        {
+            "def": "Bro",
+            "id": 64,
+            "pos": [4512, 399],
+            "values": [
+                [0, 66],
+                [1, 30]
+            ]
+        },
+        {
+            "def": "Bro",
+            "id": 64,
+            "pos": [4352, 399],
+            "values": [
+                [0, 66],
+                [1, 30]
+            ]
+        },
+        {
+            "def": "Bro Layer",
+            "id": 65,
+            "pos": [4128, 384],
+            "scale": [466033, 58254]
+        },
+        {
+            "def": "Bro Layer",
+            "id": 65,
+            "pos": [4384, 384],
+            "scale": [466033, 58254]
+        },
+        {
+            "def": "Cheep Blue",
+            "id": 62,
+            "pos": [4853, 466],
+            "flags": 4
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [4816, 337],
+            "values": [
+                [0, 9830400],
+                [1, 0],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 65536],
+                [7, 32768],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Bro",
+            "id": 64,
+            "pos": [5536, 399],
+            "values": [
+                [0, 66],
+                [1, 30]
+            ]
+        },
+        {
+            "def": "Bro Layer",
+            "id": 65,
+            "pos": [5376, 384],
+            "scale": [466033, 58254]
+        },
+        {
+            "def": "Checkpoint",
+            "id": 7,
+            "pos": [5115, 137],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 0],
+                [3, 0],
+                [4, 0],
+                [5, 0],
+                [6, 0]
+            ]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [5024, 416]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [5119, 446]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [5312, 385]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [5333, 298]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [5536, 447]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [5629, 419]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [4633, 417]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [4192, 445]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [4128, 418]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [4831, 226]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [4800, 122]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [5312, 192]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [5312, 160]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [5312, 128]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [6016, 288],
+            "values": [[1, 32]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [5984, 288],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [6208, 224],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [6240, 224],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [6272, 224],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Koopa",
+            "id": 39,
+            "pos": [6253, 415],
+            "flags": 132
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [5776, 273],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 1144],
+                [4, 13107200],
+                [5, 327680],
+                [6, 65536],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ],
+            "flags": 32
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [5968, 304],
+            "values": [
+                [0, 9830400],
+                [1, 0],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 32768],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [6448, 240],
+            "values": [
+                [0, 9830400],
+                [1, 0],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 32768],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [6511, 177],
+            "values": [
+                [0, 9830400],
+                [1, 0],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 65536],
+                [7, 32768],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Cheep Blue",
+            "id": 62,
+            "pos": [5839, 467],
+            "flags": 4
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [6800, 337],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 1144],
+                [4, 13107200],
+                [5, 327680],
+                [6, 65536],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ],
+            "flags": 32
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [7120, 208],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 1144],
+                [4, 13107200],
+                [5, 327680],
+                [6, 65536],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ],
+            "flags": 32
+        },
+        {
+            "def": "Paratroopa",
+            "id": 84,
+            "pos": [7309, 269]
+        },
+        {
+            "def": "Koopa",
+            "id": 39,
+            "pos": [7469, 415],
+            "flags": 132
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [7424, 224],
+            "values": [[1, 32]]
+        },
+        {
+            "def": "Item Block",
+            "id": 24,
+            "pos": [7488, 224],
+            "values": [[1, 21]]
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [7472, 240],
+            "values": [
+                [0, 9830400],
+                [1, 0],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 32768],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [6304, 288]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [6144, 448]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [6048, 416]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [6527, 255]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [6591, 420]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [6434, 449]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [6916, 322]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [7104, 416]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [7247, 434]
+        },
+        {
+            "def": "Bush",
+            "id": 17,
+            "pos": [6435, 388]
+        },
+        {
+            "def": "Bush",
+            "id": 17,
+            "pos": [7424, 388]
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [7664, 209],
+            "values": [
+                [0, 9830400],
+                [1, 102944],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 32768],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Paratroopa",
+            "id": 84,
+            "pos": [7853, 281]
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [8016, 336],
+            "values": [
+                [0, 9830400],
+                [1, 0],
+                [2, 3431],
+                [4, 13107200],
+                [5, 327680],
+                [6, 32768],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ]
+        },
+        {
+            "def": "Roto-Disc",
+            "id": 51,
+            "pos": [8431, 240],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 1144],
+                [4, 13107200],
+                [5, 327680],
+                [6, 65536],
+                [7, 65536],
+                [8, 65536],
+                [9, 65536]
+            ],
+            "flags": 32
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [8256, 320]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [7456, 96]
+        },
+        {
+            "def": "Hidden Block",
+            "id": 24,
+            "pos": [7456, 64],
+            "values": [
+                [0, 0],
+                [1, 33]
+            ],
+            "flags": 64
+        },
+        {
+            "def": "Hidden Block",
+            "id": 24,
+            "pos": [8256, 288],
+            "values": [
+                [0, 0],
+                [1, 33]
+            ],
+            "flags": 64
+        },
+        {
+            "def": "Goal Bar",
+            "id": 9,
+            "pos": [9643, 142]
+        },
+        {
+            "def": "Goal Line",
+            "id": 10,
+            "pos": [9474, 384],
+            "scale": [524288, 65536]
+        },
+        {
+            "def": "Goal Line",
+            "id": 10,
+            "pos": [9730, 384],
+            "scale": [524288, 65536]
+        },
+        {
+            "def": "Goal Line",
+            "id": 10,
+            "pos": [9986, 384],
+            "scale": [524288, 65536]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [9088, 32]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [9008, 192]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [8928, 352]
+        },
+        {
+            "def": "Brick Block",
+            "id": 24,
+            "pos": [8768, 64],
+            "values": [
+                [0, 1],
+                [1, 0]
+            ]
+        },
+        {
+            "def": "Brick Block",
+            "id": 24,
+            "pos": [8800, 64],
+            "values": [
+                [0, 1],
+                [1, 0]
+            ]
+        },
+        {
+            "def": "Cheep Blue",
+            "id": 62,
+            "pos": [8774, 467],
+            "flags": 4
+        },
+        {
+            "def": "Cheep Blue",
+            "id": 62,
+            "pos": [8594, 465],
+            "flags": 4
+        },
+        {
+            "def": "Cheep Blue",
+            "id": 62,
+            "pos": [9205, 466],
+            "flags": 4
+        },
+        {
+            "def": "Warp",
+            "id": 6,
+            "pos": [8800, 95],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 3],
+                [3, 1],
+                [4, 0],
+                [5, 0],
+                [6, 0],
+                [7, 0],
+                [8, 0],
+                [9, 0],
+                [10, 0]
+            ],
+            "flags": 320
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [160, 96],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [576, 128],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [416, 160],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [1024, 128],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [1440, 64],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [1568, 128],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [2112, 96],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [2528, 128],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [2784, 96],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [3072, 288],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [3680, 96],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [4000, 192],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [4288, 96],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [4512, 160],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [4928, 192],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [5440, 96],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [5568, 192],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [5984, 160],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [6272, 64],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [6720, 160],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [6912, 96],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [7744, 224],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [7328, 128],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [8032, 160],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [8352, 96],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [8736, 256],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [9152, 128],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [9344, 160],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [9760, 128],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Save",
+            "id": 18,
+            "pos": [9888, 192],
+            "flags": 64
+        },
+        {
+            "def": "Bush",
+            "id": 17,
+            "pos": [9536, 387]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [7785, 73]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [8164, 419]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [9745, 416]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [9850, 434]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [9914, 416]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [8255, 443]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [8423, 416]
+        },
+        {
+            "def": "Flower",
+            "id": 156,
+            "pos": [7132, 124]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [6816, 192]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [6848, 192]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [6880, 192]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [6912, 192]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [6912, 160]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [6880, 160]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [6848, 160]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [6816, 160]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [8928, 320]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [9008, 160]
+        },
+        {
+            "def": "Coin",
+            "id": 20,
+            "pos": [9088, 0]
         }
     ]
 }

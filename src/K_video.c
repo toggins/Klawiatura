@@ -93,6 +93,7 @@ static Bool vsync = FALSE;
 static Shader SHADERS[SH_SIZE] = {
     SHD(SH_MAIN, "main"),
     SHD(SH_REDUCE, "reduce"),
+    SHD(SH_FUZZY, "fuzzy"),
 };
 #undef SHD
 static Shader* current_shader = NULL;
@@ -268,6 +269,7 @@ bypass:
         GET_UNIFORM(UNI_MVP, "u_mvp");
         GET_UNIFORM(UNI_TEXTURE, "u_texture");
         GET_UNIFORM(UNI_ALPHA_TEST, "u_alpha_test");
+        GET_UNIFORM(UNI_FUZZY, "u_fuzzy");
 #undef GET_UNIFORM
     }
 

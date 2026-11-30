@@ -368,7 +368,7 @@ static Uint32 game_hash = 0;
 
 static PlayerID local_player = NULL_PLAYER, view_player = NULL_PLAYER;
 
-static Surface* game_surface = NULL;
+static Surface *game_world_surface = NULL, *game_surface = NULL;
 
 static GekkoSession* game_session = NULL;
 static Uint8 game_session_sync[MAX_PEERS][2] = {0};
@@ -821,6 +821,7 @@ void start_game(const GameContext* ctx) {
     local_player = populate_game(game_session, game_context.num_players);
 
     // Surface
+    game_world_surface = create_surface(SCREEN_WIDTH, SCREEN_HEIGHT, TRUE, FALSE);
     game_surface = create_surface(SCREEN_WIDTH, SCREEN_HEIGHT, TRUE, FALSE);
 
     // Initial game state
@@ -928,6 +929,9 @@ static void tick_game_state(GameInput inputs[MAX_PLAYERS]) {
         } else {
             player->current_quake = Fx0;
         }
+
+        if (player->fuzzy > 0)
+            --player->fuzzy;
     }
 
     if (game_state->pswitch > 0) {
@@ -1271,8 +1275,9 @@ void nuke_game() {
     nuke_video_state();
     gekko_destroy(&game_session);
     game_session = NULL;
+    destroy_surface(game_world_surface);
     destroy_surface(game_surface);
-    game_surface = NULL;
+    game_world_surface = game_surface = NULL;
     SDL_free(interp_state);
     interp_state = NULL;
     local_player = view_player = NULL_PLAYER;
@@ -1763,6 +1768,7 @@ static void draw_hud() {
 static void draw_game_state() {
     static mat4 oview = GLM_MAT4_IDENTITY_INIT, view = GLM_MAT4_IDENTITY_INIT;
 
+    push_surface(game_world_surface);
     get_view_matrix(oview);
 
     batch_filter(FALSE);
@@ -1840,6 +1846,20 @@ static void draw_game_state() {
 
     set_view_matrix(oview);
     apply_matrices();
+    pop_surface();
+
+    batch_reset();
+
+    const GamePlayer* player = get_player(view_player);
+    if (player != NULL && player->fuzzy > 0) {
+        set_shader(SH_FUZZY);
+        set_vec2_uniform(UNI_FUZZY,
+            (float[2]){screenticks() / (float)DEFAULT_TICKRATE, (float)SDL_min(player->fuzzy, 320) / 2000.f});
+        batch_surface(game_world_surface);
+        set_shader(SH_MAIN);
+    } else {
+        batch_surface(game_world_surface);
+    }
 
     if (CLIENT.show_hud)
         draw_hud();
@@ -2115,6 +2135,8 @@ GameActor* respawn_player(GamePlayer* player) {
     player->actor = pawn->id;
     player->xscroll = Fx0;
     player->pos = pawn->pos;
+
+    player->fuzzy = 0;
 
     /// !!! CLIENT-SIDE !!!
     InterpPlayer* iplayer = &interp_state->players[player->id];

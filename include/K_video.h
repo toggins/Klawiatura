@@ -83,6 +83,7 @@ typedef Uint8 ShaderType;
 enum {
     SH_MAIN,
     SH_REDUCE,
+    SH_FUZZY,
     SH_SIZE,
 };
 
@@ -91,6 +92,7 @@ enum {
     UNI_MVP,
     UNI_TEXTURE,
     UNI_ALPHA_TEST,
+    UNI_FUZZY,
     UNI_SIZE,
 };
 

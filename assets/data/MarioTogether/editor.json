@@ -783,6 +783,38 @@
             "type": "actor",
             "id": 166,
             "sprite": "enemies/piranha/ptooie/1"
+        },
+        "Fuzzy Spawner": {
+            "type": "actor",
+            "id": 171,
+            "sprite": "enemies/fuzzy/0",
+            "values": [
+                {
+                    "name": "Spawn Time",
+                    "index": 0,
+                    "default": 100
+                },
+                {
+                    "name": "Start X",
+                    "index": 1,
+                    "type": "fixed"
+                },
+                {
+                    "name": "Start Y",
+                    "index": 2,
+                    "type": "fixed"
+                },
+                {
+                    "name": "End X",
+                    "index": 3,
+                    "type": "fixed"
+                },
+                {
+                    "name": "End Y",
+                    "index": 4,
+                    "type": "fixed"
+                }
+            ]
         }
     },
 

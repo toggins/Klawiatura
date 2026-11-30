@@ -1,0 +1,6 @@
+{
+    "texture": "enemies/fuzzy",
+    "size": [63, 60],
+    "offset": [31, 30],
+    "uvs": [68, 1, 131, 61]
+}
