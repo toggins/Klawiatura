@@ -44,7 +44,7 @@ jobs:
             name: HTML5
 
     env:
-      CACHE_BUST: 10
+      CACHE_BUST: 11
       SCCACHE_GHA_ENABLED: true
       OUTNAME: Klawiatura-${{ github.ref_name == 'master' && 'dev' || github.ref_name }}-${{ matrix.name }}
 
@@ -64,7 +64,7 @@ jobs:
         uses: awalsh128/cache-apt-pkgs-action@latest
         if: matrix.os == 'ubuntu-latest'
         with:
-          version: 2.3
+          version: 2.4
           packages: ${{ env.CRAZY_AHH_DEPS }}
 
       - name: Source pasture-raised gluten-free emsdk
