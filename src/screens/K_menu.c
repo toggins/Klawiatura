@@ -628,6 +628,7 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
     SDL_ReadS8(io, &replay.num_players);
 
 bad_replay:
+    SDL_CloseIO(io);
     replays = TinyDPush((replays == NULL) ? MakeTinyDPro(1, sizeof(ReplayInfo)) : replays, &replay);
 }
 
