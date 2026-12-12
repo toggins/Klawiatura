@@ -174,6 +174,20 @@ static const char* get_net_game_id() {
     return fmt(GAME_NAME " " GAME_VERSION " %X", get_game_hash());
 }
 
+static void net_game_logger(GekkoLogLevel level, const char* message) {
+    switch (level) {
+    default:
+        INFO("%s", message);
+        break;
+    case GekkoLogWarning:
+        WARN("%s", message);
+        break;
+    case GekkoLogError:
+        WTF("%s", message);
+        break;
+    }
+}
+
 void net_init() {
     NutBlast_SetLogger(net_logger);
 
@@ -190,6 +204,8 @@ void net_init() {
     NutBlast_OnMasterChanged(on_master_changed);
     NutBlast_OnLobbyMetadataChanged(on_lobby_data_changed);
     NutBlast_OnPlayerMetadataChanged(on_peer_data_changed);
+
+    gekko_set_log_callback(net_game_logger);
 
     clear_player_peer_tables();
 
