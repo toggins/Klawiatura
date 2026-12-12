@@ -254,13 +254,17 @@ if(KLAW_DISCORD_FR)
 endif()
 
 set(RUNTIME_DLLS "$<TARGET_RUNTIME_DLLS:${PROJECT_NAME}>" CACHE INTERNAL "")
+
 function(append_dll TARGET)
     set(DLL "$<TARGET_PROPERTY:${TARGET},IMPORTED_LOCATION>")
     set(RUNTIME_DLLS "$<LIST:APPEND,${RUNTIME_DLLS},${DLL}>" CACHE INTERNAL "")
 endfunction()
 
 if(LINUX)
-    target_link_options(${PROJECT_NAME} PRIVATE -Wl,-rpath,./)
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+        INSTALL_RPATH "$ORIGIN"
+        BUILD_WITH_INSTALL_RPATH ON)
+
     if(KLAW_DISCORD_FR)
         append_dll(discord)
     endif()
@@ -268,18 +272,13 @@ endif()
 
 if(EMSCRIPTEN)
     target_link_options(${PROJECT_NAME} PRIVATE
-        "SHELL:-sEXPORTED_RUNTIME_METHODS=FS,HEAPU8,HEAPU32,HEAPF32"
-        "SHELL:-sALLOW_MEMORY_GROWTH=1"
+        "SHELL:-sEXPORTED_RUNTIME_METHODS=FS"
 
         "SHELL:-sMIN_WEBGL_VERSION=2"
         "SHELL:-sMAX_WEBGL_VERSION=2"
 
         "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/assets@"
-        "SHELL:--preload-file ${CONTROLLER_DB}@gamecontrollerdb.txt"
-
-        "SHELL:-g"
-        "SHELL:-sASSERTIONS=2"
-        "SHELL:-sNO_DISABLE_EXCEPTION_CATCHING")
+        "SHELL:--preload-file ${CONTROLLER_DB}@gamecontrollerdb.txt")
 else()
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy -t $<TARGET_FILE_DIR:${PROJECT_NAME}>
