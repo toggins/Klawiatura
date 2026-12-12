@@ -15,9 +15,7 @@ set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 set(BUILD_SHARED_LIBS OFF)
 
-if(MSVC)
-    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-elseif(EMSCRIPTEN)
+if(EMSCRIPTEN)
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -pthread")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread")
 
@@ -103,7 +101,7 @@ list(APPEND LIBS SDL3_mixer::SDL3_mixer-static)
 # SDL_GameControllerDB
 FetchContent_Declare(SDL_GameControllerDB
     GIT_REPOSITORY https://github.com/mdqinc/SDL_GameControllerDB.git
-    GIT_TAG e0e7f132d331019eea12ca1a9c4172f15de2fc22
+    GIT_TAG 7593c5fe37f730b9a0dba7f60e1cb2d22ee6e4de
     EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(SDL_GameControllerDB)
@@ -170,8 +168,8 @@ list(APPEND LIBS S_tructures)
 
 # NutBlast
 FetchContent_Declare(NutBlast
-	GIT_REPOSITORY https://github.com/Schwungus/NutBlast.git
-	GIT_TAG d5a5dee3976efc150e155f653c8b46fb09379e59
+    GIT_REPOSITORY https://github.com/Schwungus/NutBlast.git
+    GIT_TAG b4fb36a011a657dceac8b786c963b0cd8b8b0c58
 	EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(NutBlast)
@@ -183,7 +181,7 @@ set(NO_ASIO_BUILD ON CACHE INTERNAL "")
 
 FetchContent_Declare(GekkoNet
     GIT_REPOSITORY https://github.com/HeatXD/GekkoNet.git
-    GIT_TAG v20261124214105-2c7c5b4
+    GIT_TAG v20261212175503-14cbd83
     EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(GekkoNet)
