@@ -61,10 +61,10 @@ jobs:
           git -C external/discord pull https://${{ secrets.EXTERNAL_TOKEN }}@github.com/${{ secrets.EXTERNAL_USER }}/discord.git master
 
       - name: Install dependencies (Linux)
-        uses: awalsh128/cache-apt-pkgs-action@latest
+        uses: awalsh128/cache-apt-pkgs-action@v2
         if: matrix.os == 'ubuntu-latest'
         with:
-          version: 2.4
+          version: 2.5
           packages: ${{ env.CRAZY_AHH_DEPS }}
 
       - name: Source pasture-raised gluten-free emsdk
