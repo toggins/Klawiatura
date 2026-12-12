@@ -272,7 +272,11 @@ endif()
 
 if(EMSCRIPTEN)
     target_link_options(${PROJECT_NAME} PRIVATE
+        # used in download.js
         "SHELL:-sEXPORTED_RUNTIME_METHODS=FS"
+
+        # fluidsynth explodes otherwise
+        "SHELL:-sALLOW_MEMORY_GROWTH=1"
 
         "SHELL:-sMIN_WEBGL_VERSION=2"
         "SHELL:-sMAX_WEBGL_VERSION=2"
