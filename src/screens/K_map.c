@@ -333,6 +333,7 @@ static void end() {
     FreeTinyD(map_state->points);
     FreeTinyD(map_state->path);
     FreeTinyD(map_state->player.bubbles);
+    FreeTinyD(map_state->bosses);
     SDL_free(map_state);
 }
 
