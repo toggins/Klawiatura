@@ -1,5 +1,5 @@
 #include "K_audio.h"
-#include "K_net.h"
+#include "K_replay.h"
 #include "K_string.h"
 #include "K_video.h"
 
@@ -1053,7 +1053,7 @@ static void draw_name(const GameActor* actor) {
     if (player == NULL || player->id == viewplayer())
         return;
 
-    const char* name = get_peer_name(player_to_peer(player->id));
+    const char* name = get_player_name(player->id);
     if (name == NULL)
         return;
 
@@ -1063,6 +1063,12 @@ static void draw_name(const GameActor* actor) {
     batch_filter(TRUE);
     batch_string("main", 16.f, name);
     batch_filter(FALSE);
+}
+
+static Bool is_opaque(const GamePlayer* player) {
+    return (player == NULL)
+               ? FALSE
+               : (player->id == localplayer() || (get_replay_state() == RPS_PLAYING && player->id == viewplayer()));
 }
 
 static void draw(const GameActor* actor) {
@@ -1082,7 +1088,7 @@ static void draw(const GameActor* actor) {
     }
 
     batch_reset();
-    batch_color(B_U4_ALPHA((player->id == localplayer()) ? 255 : 192));
+    batch_color(B_U4_ALPHA(is_opaque(player) ? 255 : 192));
     if ((VAL(actor, PLAYER_FLASH) <= 0 && VAL(actor, PLAYER_STARMAN) <= 0) || (gamestate()->time % 2) > 0) {
         draw_actor(actor,
             get_character_sprite(
@@ -1231,7 +1237,7 @@ static void tick_effect(GameActor* actor) {
 static void draw_effect(const GameActor* actor) {
     batch_reset();
     batch_color(
-        B_U4_ALPHA(Fx2Float(VAL(actor, PLAYER_EFFECT_ALPHA)) * ((actor->player == localplayer()) ? 255.f : 192.f)));
+        B_U4_ALPHA(Fx2Float(VAL(actor, PLAYER_EFFECT_ALPHA)) * (is_opaque(get_player(actor->player)) ? 255.f : 192.f)));
     draw_actor(actor,
         get_character_sprite(
             VAL(actor, PLAYER_EFFECT_CHARACTER), VAL(actor, PLAYER_EFFECT_POWERUP), VAL(actor, PLAYER_EFFECT_FRAME)),
@@ -1381,6 +1387,7 @@ static void draw_dead(const GameActor* actor) {
         antijitter = TRUE;
 
     batch_reset();
+    batch_color(B_U4_ALPHA(is_opaque(player) ? 255 : 192));
     draw_actor(
         actor, get_character_sprite(gamecontext()->players[player->id].character, POW_NONE, PF_DEAD), antijitter);
     draw_name(actor);

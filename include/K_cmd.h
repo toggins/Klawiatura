@@ -30,7 +30,7 @@ typedef struct {
     PlayerCharacter character;
     PlayerPowerup powerup;
     Bool xscroll, seen_xscroll_notice;
-    Bool record_replay;
+    Bool record_replay, record_names, record_chat;
 
     Bool seen_online_notice;
     char server[256];

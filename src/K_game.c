@@ -1744,13 +1744,15 @@ static void draw_hud() {
         }
     }
 
-    if (view_player != local_player && get_replay_state() != RPS_PLAYING) {
-        const char* name = get_peer_name(player_to_peer(view_player));
-        if (name != NULL) {
-            batch_pos(B_F3_XY(32.f, 64.f));
-            batch_align(B_ALIGN_TOP_LEFT);
-            batch_string("main", 24.f, fmt("%s: %s", LFMT("hud.spectating"), name));
-        }
+    if (view_player != local_player) {
+        const char* name = get_player_name(view_player);
+        if (name == NULL)
+            name = LFMT("game.player", 'i', view_player + 1);
+
+        batch_pos(B_F3_XY(32.f, 64.f));
+        batch_align(B_ALIGN_TOP_LEFT);
+        batch_string(
+            "main", 24.f, (get_replay_state() == RPS_PLAYING) ? name : fmt("%s: %s", LFMT("hud.spectating"), name));
     }
 
     const GameSequence* sequence = get_sequence();
@@ -2016,6 +2018,10 @@ void set_view_player(const GamePlayer* player) {
         videostate()->camera.pos = Vclamp(Vadd(player->pos, (FVec2){player->xscroll + player->current_quake, Fx0}),
             Vadd(player->bounds.start, F_HALF_SCREEN), Vsub(player->bounds.end, F_HALF_SCREEN));
     }
+}
+
+const char* get_player_name(PlayerID pid) {
+    return (get_replay_state() == RPS_PLAYING) ? get_replay_player_name(pid) : get_peer_name(player_to_peer(pid));
 }
 /// !!! CLIENT-SIDE !!!
 

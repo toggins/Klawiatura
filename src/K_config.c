@@ -87,6 +87,8 @@ CVAR(texture_filter, Bool)
 CVAR(extra_effects, Bool)
 CVAR(reduce_colors, Bool)
 CVAR(audio_in_background, Bool)
+CVAR(record_names, Bool)
+CVAR(record_chat, Bool)
 
 #undef CVAR
 // clang-format off
@@ -116,6 +118,8 @@ static const ConfigOption OPTIONS[] = {
     CVAR(show_user_messages, bool),
     CVAR(server, string),
     CVAR(seen_online_notice, bool),
+    CVAR(record_names, bool),
+    CVAR(record_chat, bool),
 };
 #undef CVAR
 

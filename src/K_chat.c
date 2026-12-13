@@ -4,16 +4,16 @@
 #include "K_input.h"
 #include "K_interface.h"
 #include "K_net.h"
+#include "K_replay.h"
 #include "K_string.h"
 #include "K_tick.h"
 #include "K_video.h"
 
-#define MAX_PROMPT 100
 #define MAX_LINES 5
 
 #define CHAT_SIZE 24
 
-static char prompt[MAX_PROMPT] = {0};
+static char prompt[CHAT_STRING_MAX] = {0};
 static struct {
     Uint8 color[4];
     Uint16 time;
@@ -38,6 +38,9 @@ static void submit_chat_message(Bool confirmed) {
     spread_reliable_packet(PCH_LOBBY, buffer.data, buffer_tell(buffer));
 
     chat_message(fmt("%s: %s", CLIENT.name, prompt), B_U4_WHITE);
+
+    if (CLIENT.record_chat && get_replay_state() == RPS_RECORDING)
+        write_replay_chat(localplayer(), prompt, len);
 }
 
 void chat_update() {
@@ -80,7 +83,7 @@ void chat_message(const char* str, const Uint8 color[4]) {
     lines[0].time = 6 * get_tickrate();
     lines[0].str = SDL_strdup(str);
 
-    if (SDL_memcmp(color, B_U4_WHITE, 4) == 0)
+    if (color[0] >= 255 && color[1] >= 255 && color[2] >= 255)
         play_generic_sound("ui/chat", PLAY_SYSTEM);
 
     INFO("%s", lines[0].str);

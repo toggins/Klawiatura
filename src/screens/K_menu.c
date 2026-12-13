@@ -36,13 +36,22 @@ enum {
     RIS_BAD_HEADER,
     RIS_BAD_VERSION,
     RIS_BAD_CHECKSUM,
+    RIS_BAD_LEVEL,
+    RIS_BAD_PLAYERS,
 };
+
+typedef struct {
+    PlayerCharacter character;
+    const char* name;
+} ReplayPlayerInfo;
 
 typedef struct {
     ReplayInfoStatus status;
     PlayerID num_players;
     Uint32 checksum;
     TinyHash level;
+
+    ReplayPlayerInfo players[MAX_PLAYERS];
 
     const char *filename, *name, *version;
 } ReplayInfo;
@@ -616,16 +625,65 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
         goto bad_replay;
     }
 
+    // TODO: Read used mods
+    Uint64 num_mods = 0;
+    SDL_ReadU64LE(io, &num_mods);
+    for (Uint64 i = 0; i < num_mods;) {
+        Sint8 byte = '\0';
+        SDL_ReadS8(io, &byte);
+        if (byte == '\0')
+            ++i;
+    }
+
     SDL_ReadU32LE(io, &replay.checksum);
     if (replay.checksum != get_game_hash()) {
         replay.status = RIS_BAD_CHECKSUM;
         goto bad_replay;
     }
 
-    SDL_SeekIO(io, sizeof(Sint8), SDL_IO_SEEK_CUR);
+    // TODO: Read player names
+    PlayerID num_names = 0;
+    SDL_ReadS8(io, &num_names);
+    for (PlayerID i = 0; i < num_names; i++) {
+        char name[sizeof(CLIENT.name)] = "";
+        size_t pos = 0;
+
+        while (TRUE) {
+            Sint8 byte = '\0';
+            SDL_ReadS8(io, &byte);
+            if (byte == '\0')
+                break;
+
+            if (pos < (sizeof(name) - 1))
+                name[pos++] = byte;
+        }
+
+        if (i < SDL_arraysize(replay.players) && name[0] != '\0')
+            replay.players[i].name = SDL_strndup(name, sizeof(name));
+    }
+
+    Sint64 chunk_size = 0;
+    SDL_ReadS64LE(io, &chunk_size);
+
+    SDL_SeekIO(io, chunk_size + (Sint64)(sizeof(Sint64) + sizeof(Sint8)), SDL_IO_SEEK_CUR);
     SDL_ReadU64LE(io, &replay.level);
-    SDL_SeekIO(io, (sizeof(Uint64) * 2) + sizeof(Uint16) + sizeof(Sint16), SDL_IO_SEEK_CUR);
+    if (get_level_key(replay.level) == NULL) {
+        replay.status = RIS_BAD_LEVEL;
+        goto bad_replay;
+    }
+
+    SDL_SeekIO(io, sizeof(Uint64) + sizeof(Uint16) + sizeof(Sint16), SDL_IO_SEEK_CUR);
     SDL_ReadS8(io, &replay.num_players);
+    if (replay.num_players <= 0 || replay.num_players > MAX_PLAYERS) {
+        replay.status = RIS_BAD_PLAYERS;
+        goto bad_replay;
+    }
+
+    for (PlayerID i = 0; i < replay.num_players; i++) {
+        SDL_SeekIO(io, sizeof(Uint8), SDL_IO_SEEK_CUR);
+        SDL_ReadU8(io, &replay.players[i].character);
+        SDL_SeekIO(io, (2 * sizeof(Uint8)) + sizeof(Sint32) + sizeof(Uint32), SDL_IO_SEEK_CUR);
+    }
 
 bad_replay:
     SDL_CloseIO(io);
@@ -650,6 +708,9 @@ static void leave_replays_menu(MenuType to) {
         SDL_free((void*)replays[i].filename);
         SDL_free((void*)replays[i].name);
         SDL_free((void*)replays[i].version);
+
+        for (size_t j = 0; j < SDL_arraysize(replays[i].players); j++)
+            SDL_free((void*)replays[i].players[j].name);
     }
 
     FreeTinyD(replays);
@@ -751,11 +812,33 @@ static Bool draw_replays_menu() {
         switch (replay->status) {
         default: {
             const Level* level = get_level_key(replay->level);
-            batch_string_wrap("footer", 16.f,
-                fmt("%s\n%s", (level == NULL) ? "(null)" : LFMT(fmt("level.%s", level->name)),
-                    (replay->num_players <= 1) ? LFMT("menu.replays.singleplayer")
-                                               : LFMT("menu.replays.n_players", 'i', replay->num_players)),
-                208.f);
+            const char* lstr = (level == NULL) ? "(null)" : LFMT(fmt("level.%s", level->name));
+            batch_string_wrap("footer", 16.f, lstr, 208.f);
+
+            y += string_height_wrap("footer", 16.f, lstr, 208.f) + 8.f;
+            lstr = LFMT((replay->num_players > 1) ? "menu.replays.multiplayer" : "menu.replays.singleplayer");
+            batch_pos(B_F3_XY(16.f, y));
+            batch_color(B_U4_ALPHA(192));
+            batch_string_wrap("footer", 12.f, lstr, 208.f);
+
+            y += string_height_wrap("footer", 12.f, lstr, 208.f);
+            batch_color(B_U4_WHITE);
+            if (replay->num_players <= 1) {
+                const ReplayPlayerInfo* player = &replay->players[0];
+
+                batch_pos(B_F3_XY(16.f, y));
+                batch_string_wrap(
+                    "footer", 16.f, fmt("%s (%s)", player->name, get_character_name(player->character)), 208.f);
+            } else {
+                for (PlayerID i = 0; i < replay->num_players; i++) {
+                    const ReplayPlayerInfo* player = &replay->players[i];
+
+                    lstr = fmt("%i. %s (%s)", i + 1, player->name, get_character_name(player->character));
+                    batch_pos(B_F3_XY(16.f, y));
+                    batch_string_wrap("footer", 16.f, lstr, 208.f);
+                    y += string_height_wrap("footer", 16.f, lstr, 208.f);
+                }
+            }
 
             break;
         }
@@ -763,16 +846,29 @@ static Bool draw_replays_menu() {
         case RIS_BAD_HEADER:
             batch_string_wrap("footer", 16.f, LFMT("menu.replays.bad_header"), 208.f);
             break;
+
         case RIS_BAD_VERSION:
             batch_string_wrap("footer", 16.f,
                 fmt("%s\n\n%s: %s\n%s: %s", LFMT("menu.replays.bad_version"), LFMT("menu.replays.replay_version"),
                     replay->version, LFMT("menu.replays.your_version"), GAME_VERSION),
                 208.f);
             break;
+
         case RIS_BAD_CHECKSUM:
             batch_string_wrap("footer", 16.f,
                 fmt("%s\n\n%s: %u\n%s: %u", LFMT("menu.replays.bad_checksum"), LFMT("menu.replays.replay_checksum"),
                     replay->checksum, LFMT("menu.replays.your_checksum"), get_game_hash()),
+                208.f);
+            break;
+
+        case RIS_BAD_LEVEL:
+            batch_string_wrap("footer", 16.f, LFMT("menu.replays.bad_level"), 208.f);
+            break;
+
+        case RIS_BAD_PLAYERS:
+            batch_string_wrap("footer", 16.f,
+                fmt("%s\n\n%s: %i\n%s: %i-%i", LFMT("menu.replays.bad_players"), LFMT("menu.replays.replay_players"),
+                    replay->num_players, LFMT("menu.replays.your_players"), 1, MAX_PLAYERS),
                 208.f);
             break;
         }

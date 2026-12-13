@@ -785,7 +785,7 @@ static void draw_ui() {
                 const PlayerID pid = gamers[i];
                 const char* name = get_peer_name(player_to_peer(pid));
                 if (name == NULL)
-                    name = LFMT("map.player", 'i', pid + 1);
+                    name = LFMT("game.player", 'i', pid + 1);
 
                 const WorldPlayerContext* wplayer = &wctx->players[pid];
                 const char* str = fmt("%i. %s x%i, %u pts", i + 1, name, SDL_max(wplayer->lives, 0), wplayer->score);
@@ -808,7 +808,7 @@ static void draw_ui() {
                 const PlayerID pid = gamers[i];
                 const char* name = get_peer_name(player_to_peer(pid));
                 if (name == NULL)
-                    name = LFMT("map.player", 'i', pid + 1);
+                    name = LFMT("game.player", 'i', pid + 1);
 
                 const WorldPlayerContext* wplayer = &wctx->players[pid];
                 const char* str = fmt("%i. %s x%i, %u pts", i + 1, name, SDL_max(wplayer->lives, 0), wplayer->score);

@@ -567,6 +567,7 @@ const char* get_game_secret(Uint8);
 
 PlayerID localplayer(), viewplayer();
 void set_view_player(const GamePlayer*);
+const char* get_player_name(PlayerID);
 
 Bool game_in_starman_coop();
 

@@ -21,6 +21,7 @@ enum {
     MEN_VIDEO,
     MEN_AUDIO,
     MEN_NETWORK,
+    MEN_REPLAYS,
 
     MEN_SIZE,
 };
@@ -32,14 +33,14 @@ static const char *fmt_language(size_t), *fmt_name(size_t), *fmt_server(size_t),
     *fmt_device(size_t), *fmt_up(size_t), *fmt_left(size_t), *fmt_down(size_t), *fmt_right(size_t), *fmt_jump(size_t),
     *fmt_run(size_t), *fmt_fire(size_t), *fmt_chat(size_t), *fmt_record_replay(size_t), *fmt_framerate(size_t),
     *fmt_texture_filter(size_t), *fmt_extra_effects(size_t), *fmt_reduce_colors(size_t), *fmt_xscroll(size_t),
-    *fmt_tickrate(size_t), *fmt_always_run(size_t);
+    *fmt_tickrate(size_t), *fmt_always_run(size_t), *fmt_record_names(size_t), *fmt_record_chat(size_t);
 static void submit_name(Bool), language_cycle(Sint8), submit_server(Bool), show_user_messages_cycle(Sint8),
     resolution_cycle(Sint8), fullscreen_cycle(Sint8), master_volume_cycle(Sint8), sound_volume_cycle(Sint8),
     music_volume_cycle(Sint8), audio_in_background_cycle(Sint8), vsync_cycle(Sint8), input_delay_cycle(Sint8),
     up_option(), left_option(), down_option(), right_option(), jump_option(), run_option(), fire_option(),
     chat_option(), record_replay_option(), framerate_cycle(Sint8), texture_filter_cycle(Sint8),
     extra_effects_cycle(Sint8), reduce_colors_cycle(Sint8), xscroll_cycle(Sint8), tickrate_cycle(Sint8),
-    always_run_cycle(Sint8);
+    always_run_cycle(Sint8), record_names_cycle(Sint8), record_chat_cycle(Sint8);
 
 static Catalog CATALOG = {
 	.current = MEN_MAIN,
@@ -51,6 +52,7 @@ static Catalog CATALOG = {
 		[MEN_VIDEO] = {.name = "option.video"},
 		[MEN_AUDIO] = {.name = "option.audio"},
         [MEN_NETWORK] = {.name = "option.network"},
+        [MEN_REPLAYS] = {.name = "option.replays"},
 	},
 
 	.options = {
@@ -63,6 +65,7 @@ static Catalog CATALOG = {
 			{.name = "option.video", .menu = MEN_VIDEO},
 			{.name = "option.audio", .menu = MEN_AUDIO},
             {.name = "option.network", .menu = MEN_NETWORK},
+            {.name = "option.replays", .menu = MEN_REPLAYS},
 #ifndef SDL_PLATFORM_EMSCRIPTEN
             {},
             {.name = "option.open_user_folder", .callback = open_user_folder},
@@ -115,6 +118,11 @@ static Catalog CATALOG = {
             {.fmt = fmt_show_user_messages, .cycle = show_user_messages_cycle},
             {},
             {.fmt = fmt_server, OPTION_PROMPT(CLIENT.server), .submit = submit_server},
+        },
+
+        [MEN_REPLAYS] = {
+            {.fmt = fmt_record_names, .cycle = record_names_cycle},
+            {.fmt = fmt_record_chat, .cycle = record_chat_cycle},
         }
 	}
 };
@@ -462,6 +470,30 @@ static void reduce_colors_cycle(Sint8 cycle) {
     (void)cycle;
 
     CLIENT.reduce_colors = !CLIENT.reduce_colors;
+}
+
+static const char* fmt_record_names(size_t idx) {
+    (void)idx;
+
+    return fmt("%s: %s", LFMT("option.record_names"), LFMT(CLIENT.record_names ? "value.yes" : "value.no"));
+}
+
+static void record_names_cycle(Sint8 cycle) {
+    (void)cycle;
+
+    CLIENT.record_names = !CLIENT.record_names;
+}
+
+static const char* fmt_record_chat(size_t idx) {
+    (void)idx;
+
+    return fmt("%s: %s", LFMT("option.record_chat"), LFMT(CLIENT.record_chat ? "value.yes" : "value.no"));
+}
+
+static void record_chat_cycle(Sint8 cycle) {
+    (void)cycle;
+
+    CLIENT.record_chat = !CLIENT.record_chat;
 }
 
 // ==

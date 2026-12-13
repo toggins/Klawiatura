@@ -49,6 +49,7 @@ CmdArg CMDLINE[] = {
 ClientInfo CLIENT = {
     .name = DEFAULT_NAME,
     .language = DEFAULT_LANGUAGE,
+    .record_names = TRUE,
     .show_user_messages = TRUE,
     .server = "",
     .lobby_limit = MAX_PEERS,

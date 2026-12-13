@@ -246,8 +246,21 @@ void net_update() {
             break;
 
         case PT_CHAT: {
-            if (mbuf.size > 0 && CLIENT.show_user_messages)
+            if (mbuf.size <= 0 || mbuf.size > CHAT_STRING_MAX)
+                break;
+
+            if (CLIENT.show_user_messages)
                 chat_message(fmt("%s: %.*s", get_peer_name(msg.from), mbuf.size, mbuf.data), B_U4_WHITE);
+
+            if (CLIENT.record_chat && get_replay_state() == RPS_RECORDING) {
+                PlayerID pid = NULL_PLAYER;
+                for (PlayerID i = 0; i < (PlayerID)SDL_arraysize(player_peers); i++)
+                    if (player_peers[i] == msg.from)
+                        pid = i;
+
+                write_replay_chat(pid, (const char*)mbuf.data, mbuf.size);
+            }
+
             break;
         }
 

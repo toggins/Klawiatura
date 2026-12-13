@@ -2,6 +2,8 @@
 
 #include "K_misc.h"
 
+#define CHAT_STRING_MAX 100
+
 void chat_init(), chat_update(), chat_teardown();
 
 Bool typing_in_chat();
