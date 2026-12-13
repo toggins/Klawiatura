@@ -22,8 +22,10 @@
         integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
+    {% if __prod %}
     <script defer src="https://umami.schwung.us/script.js"
         data-website-id="a1f4d4d5-effb-4d9f-887e-254badfe403a"></script>
+    {% endif %}
 </head>
 
 <body>
