@@ -53,7 +53,7 @@ ClientInfo CLIENT = {
     .show_user_messages = TRUE,
     .server = "",
     .lobby_limit = MAX_PEERS,
-    .input_delay = 2,
+    .input_delay = 1,
     .texture_filter = TRUE,
     .show_hud = TRUE,
 };
