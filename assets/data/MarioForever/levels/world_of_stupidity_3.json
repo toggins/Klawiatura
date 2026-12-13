@@ -2783,6 +2783,7 @@
         {
             "def": "Stupid Cloud",
             "id": 139,
+            "singleplayer": true,
             "pos": [375, 352],
             "scale": [55705, 65536],
             "flags": 64
