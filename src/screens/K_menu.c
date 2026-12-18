@@ -615,7 +615,7 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
     }
 
     size_t tell = buffer_tell(buff);
-    yyjson_doc* json = read_json(buffer + tell, SDL_strnlen(buffer + tell, size - tell), NULL);
+    yyjson_doc* json = read_json((char*)buffer + tell, SDL_strnlen((char*)buffer + tell, size - tell), NULL);
     if (json == NULL) {
         replay.status = RIS_BAD_HEADER;
         goto bad_replay;

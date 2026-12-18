@@ -447,7 +447,7 @@ static void tick() {
 
         if (player->swimming) {
             if (player->bubbles == NULL)
-                player->bubbles = MakeTinyDPro(8, sizeof(*player->bubbles));
+                player->bubbles = MakeTinyDPro(1, sizeof(*player->bubbles));
 
             MapBubble bubble = {0};
             bubble.pos[0] = bubble.interp.from[0] = bubble.interp.to[0] = bubble.interp.pos[0] = player->pos[0] - 1.f;
