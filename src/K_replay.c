@@ -47,7 +47,7 @@ void load_replay(const char* file) {
 
     size_t tell = buffer_tell(buffer);
     const char* error = NULL;
-    yyjson_doc* json = read_json(bdata + tell, SDL_strnlen(bdata + tell, bsize - tell), &error);
+    yyjson_doc* json = read_json((char*)bdata + tell, SDL_strnlen((char*)bdata + tell, bsize - tell), &error);
     if (json == NULL) {
         WTF("Failed to read JSON chunk: %s", error);
         SDL_free(bdata);
