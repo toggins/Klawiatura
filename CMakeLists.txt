@@ -91,7 +91,7 @@ endif()
 
 FetchContent_Declare(SDL3_mixer
     GIT_REPOSITORY https://github.com/libsdl-org/SDL_mixer.git
-    GIT_TAG f145a77a7a8384cbc445354b8480bc3f97b33f25
+    GIT_TAG 77e8f0f9e588bd8ad56132dc604a66719d7caba4
     EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(SDL3_mixer)
@@ -101,7 +101,7 @@ list(APPEND LIBS SDL3_mixer::SDL3_mixer-static)
 # SDL_GameControllerDB
 FetchContent_Declare(SDL_GameControllerDB
     GIT_REPOSITORY https://github.com/mdqinc/SDL_GameControllerDB.git
-    GIT_TAG 7593c5fe37f730b9a0dba7f60e1cb2d22ee6e4de
+    GIT_TAG 3fcd764d7663159540146fc2840e044938581c1e
     EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(SDL_GameControllerDB)
@@ -169,7 +169,7 @@ list(APPEND LIBS S_tructures)
 # NutBlast
 FetchContent_Declare(NutBlast
     GIT_REPOSITORY https://github.com/Schwungus/NutBlast.git
-    GIT_TAG b4fb36a011a657dceac8b786c963b0cd8b8b0c58
+    GIT_TAG 6a5d543cbfe3336b103a2d236de2337b0086e8cf
 	EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(NutBlast)
