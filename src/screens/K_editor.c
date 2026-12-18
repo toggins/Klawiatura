@@ -873,7 +873,7 @@ static void save_level(const char* filename) {
 
     const char* error = NULL;
     size_t size = 0;
-    char* buffer = write_json(json, &size, &error);
+    char* buffer = write_json(json, TRUE, &size, &error);
     yyjson_mut_doc_free(json);
 
     if (buffer == NULL) {

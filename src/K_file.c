@@ -228,9 +228,10 @@ yyjson_mut_doc* create_json() {
     return yyjson_mut_doc_new(json_allocator);
 }
 
-char* write_json(const yyjson_mut_doc* json, size_t* size, const char** err) {
+char* write_json(const yyjson_mut_doc* json, Bool pretty, size_t* size, const char** err) {
     yyjson_write_err error = {0};
-    char* buffer = yyjson_mut_write_opts(json, JSON_WRITE_FLAGS, json_allocator, size, &error);
+    char* buffer = yyjson_mut_write_opts(
+        json, YYJSON_WRITE_NEWLINE_AT_END | (pretty * YYJSON_WRITE_PRETTY), json_allocator, size, &error);
     if (buffer == NULL) {
         if (err != NULL)
             *err = error.msg;

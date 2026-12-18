@@ -15,7 +15,7 @@ void rediscover_mods();
 
 yyjson_doc* read_json(const char*, size_t, const char**);
 yyjson_mut_doc* create_json();
-char* write_json(const yyjson_mut_doc*, size_t*, const char**);
+char* write_json(const yyjson_mut_doc*, Bool, size_t*, const char**);
 
 const char* get_base_path();
 

@@ -104,7 +104,7 @@ void update_discord_status() {
         yyjson_mut_obj_add(root, yyjson_mut_strcpy(json, "lobby"), yyjson_mut_uint(json, lobby_id));
 
         size_t len = 0;
-        char* buffer = write_json(json, &len, NULL);
+        char* buffer = write_json(json, FALSE, &len, NULL);
         yyjson_mut_doc_free(json);
 
         if (buffer != NULL) {

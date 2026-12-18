@@ -269,7 +269,7 @@ void save_config() {
     save_kb(json, root, "controls", kb_serialize_key);
 
     size_t size = 0;
-    char* buffer = write_json(json, &size, NULL);
+    char* buffer = write_json(json, TRUE, &size, NULL);
     yyjson_mut_doc_free(json);
 
     if (buffer == NULL) {

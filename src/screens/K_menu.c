@@ -592,7 +592,7 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
     ReplayInfo replay = {0};
 
     char* afname = SDL_strdup(filename);
-    EXPECT(afname, "Failed to allocate replay \"%s\" file name", filename);
+    ASSUME(afname, "Failed to allocate replay \"%s\" file name", filename);
 
     char* backslash = SDL_strchr(afname, '\\');
     while (backslash != NULL) {
@@ -605,88 +605,95 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
     replay.name = SDL_strdup(filename_no_ext(file_basename(filename)));
     EXPECT(replay.name, "Failed to allocate replay \"%s\" name", filename);
 
-    SDL_IOStream* io = SDL_IOFromConstMem(buffer, size);
-    EXPECT(io, "Failed to stream replay \"%s\"", filename);
+    Buffer buff = buffer_from((void*)buffer, size);
 
     char header[sizeof(REPLAY_HEADER)] = "";
-    SDL_ReadIO(io, header, sizeof(header));
+    read_buffer_string(&buff, header, sizeof(header));
     if (SDL_strcmp(header, REPLAY_HEADER) != 0) {
         replay.status = RIS_BAD_HEADER;
         goto bad_replay;
     }
 
-    const Sint64 tell = SDL_TellIO(io);
-    replay.version = SDL_strndup((const char*)buffer + tell, size - tell);
-    EXPECT(replay.version, "Failed to allocate replay \"%s\" version", filename);
-    SDL_SeekIO(io, (Sint64)SDL_strlen(replay.version) + 1, SDL_IO_SEEK_CUR);
+    size_t tell = buffer_tell(buff);
+    yyjson_doc* json = read_json(buffer + tell, SDL_strnlen(buffer + tell, size - tell), NULL);
+    if (json == NULL) {
+        replay.status = RIS_BAD_HEADER;
+        goto bad_replay;
+    }
 
-    if (SDL_strcmp(replay.version, GAME_VERSION) != 0) {
+    char dummy = '\0';
+    read_buffer_string(&buff, &dummy, sizeof(dummy));
+
+    yyjson_val* root = yyjson_doc_get_root(json);
+
+    const char* version = yyjson_get_str(yyjson_obj_get(root, "version"));
+    if (version == NULL) {
+        yyjson_doc_free(json);
+        replay.status = RIS_BAD_HEADER;
+        goto bad_replay;
+    }
+
+    replay.version = SDL_strdup(version);
+    if (replay.version == NULL || SDL_strcmp(replay.version, GAME_VERSION) != 0) {
+        yyjson_doc_free(json);
         replay.status = RIS_BAD_VERSION;
         goto bad_replay;
     }
 
     // TODO: Read used mods
-    Uint64 num_mods = 0;
-    SDL_ReadU64LE(io, &num_mods);
-    for (Uint64 i = 0; i < num_mods;) {
-        Sint8 byte = '\0';
-        SDL_ReadS8(io, &byte);
-        if (byte == '\0')
-            ++i;
-    }
 
-    SDL_ReadU32LE(io, &replay.checksum);
+    replay.checksum = yyjson_get_uint(yyjson_obj_get(root, "checksum"));
     if (replay.checksum != get_game_hash()) {
+        yyjson_doc_free(json);
         replay.status = RIS_BAD_CHECKSUM;
         goto bad_replay;
     }
 
-    // TODO: Read player names
-    PlayerID num_names = 0;
-    SDL_ReadS8(io, &num_names);
-    for (PlayerID i = 0; i < num_names; i++) {
-        char name[sizeof(CLIENT.name)] = "";
-        size_t pos = 0;
-
-        while (TRUE) {
-            Sint8 byte = '\0';
-            SDL_ReadS8(io, &byte);
-            if (byte == '\0')
-                break;
-
-            if (pos < (sizeof(name) - 1))
-                name[pos++] = byte;
+    yyjson_val* jval = yyjson_obj_get(root, "names");
+    size_t jnum = yyjson_arr_size(jval);
+    jnum = SDL_min(jnum, SDL_arraysize(replay.players));
+    for (size_t i = 0; i < jnum; i++) {
+        const char* name = yyjson_get_str(yyjson_arr_get(jval, i));
+        if (name != NULL && name[0] != '\0') {
+            replay.players[i].name = SDL_strndup(name, sizeof(CLIENT.name) - 1);
+            EXPECT(replay.players[i].name, "Failed to allocate player %zu name", i + 1);
         }
-
-        if (i < SDL_arraysize(replay.players) && name[0] != '\0')
-            replay.players[i].name = SDL_strndup(name, sizeof(name));
     }
 
-    Sint64 chunk_size = 0;
-    SDL_ReadS64LE(io, &chunk_size);
+    yyjson_doc_free(json);
 
-    SDL_SeekIO(io, chunk_size + (Sint64)(sizeof(Sint64) + sizeof(Sint8)), SDL_IO_SEEK_CUR);
-    SDL_ReadU64LE(io, &replay.level);
+    Uint8 dummy8 = 0;
+    read_buffer8(&buff, &dummy8);
+
+    read_buffer64(&buff, &replay.level);
     if (get_level_key(replay.level) == NULL) {
         replay.status = RIS_BAD_LEVEL;
         goto bad_replay;
     }
 
-    SDL_SeekIO(io, sizeof(Uint64) + sizeof(Uint16) + sizeof(Sint16), SDL_IO_SEEK_CUR);
-    SDL_ReadS8(io, &replay.num_players);
+    Uint16 dummy16 = 0;
+    Uint64 dummy64 = 0;
+    read_buffer64(&buff, &dummy64);
+    read_buffer16(&buff, &dummy16);
+    read_buffer16(&buff, &dummy16);
+
+    read_buffer8(&buff, (Uint8*)&replay.num_players);
     if (replay.num_players <= 0 || replay.num_players > MAX_PLAYERS) {
         replay.status = RIS_BAD_PLAYERS;
         goto bad_replay;
     }
 
+    Uint32 dummy32 = 0;
     for (PlayerID i = 0; i < replay.num_players; i++) {
-        SDL_SeekIO(io, sizeof(Uint8), SDL_IO_SEEK_CUR);
-        SDL_ReadU8(io, &replay.players[i].character);
-        SDL_SeekIO(io, (2 * sizeof(Uint8)) + sizeof(Sint32) + sizeof(Uint32), SDL_IO_SEEK_CUR);
+        read_buffer8(&buff, &dummy8);
+        read_buffer8(&buff, &replay.players[i].character);
+        read_buffer8(&buff, &dummy8);
+        read_buffer8(&buff, &dummy8);
+        read_buffer32(&buff, &dummy32);
+        read_buffer32(&buff, &dummy32);
     }
 
 bad_replay:
-    SDL_CloseIO(io);
     replays = TinyDPush((replays == NULL) ? MakeTinyDPro(1, sizeof(ReplayInfo)) : replays, &replay);
 }
 

@@ -8,168 +8,161 @@
 #include "K_replay.h"
 #include "K_video.h"
 
+typedef struct {
+    PlayerID from;
+    Sint64 frame;
+    const char* message;
+} ReplayChatMessage;
+
 static ReplayState replay_state = RPS_NONE;
 
 static const char* replay_names[MAX_PLAYERS] = {NULL};
-static SDL_IOStream *chat_chunk = NULL, *game_chunk = NULL;
-static Sint64 game_chunk_offset = 0;
+
+static ReplayChatMessage* replay_chat = NULL;
+static size_t replay_chat_offset = 0;
+
+static SDL_IOStream* replay_game = NULL;
+static Sint64 replay_game_offset = 0;
 
 static GameInput last_input[MAX_PLAYERS] = {0};
 static Uint32 last_checksum = 0;
-
-static SDL_IOStream* chunk_to_stream(SDL_IOStream* from) {
-    if (from == NULL)
-        return NULL;
-
-    Sint64 tell = 0;
-    SDL_ReadS64LE(from, &tell);
-    if (tell <= 0)
-        return NULL;
-
-    SDL_IOStream* io = SDL_IOFromDynamicMem();
-    if (io == NULL)
-        return NULL;
-
-    Uint8 byte = 0;
-    while (tell-- > 0) {
-        SDL_ReadU8(from, &byte);
-        SDL_WriteU8(io, byte);
-    }
-
-    SDL_SeekIO(io, 0, SDL_IO_SEEK_SET);
-    return io;
-}
-
-static void stream_to_chunk(SDL_IOStream* from, SDL_IOStream* to) {
-    if (to == NULL)
-        return;
-
-    if (from == NULL) {
-        SDL_WriteS64LE(to, 0);
-        return;
-    }
-
-    Sint64 tell = SDL_TellIO(from);
-    SDL_WriteS64LE(to, tell);
-    if (tell <= 0)
-        return;
-
-    SDL_SeekIO(from, 0, SDL_IO_SEEK_SET);
-
-    Uint8 byte = 0;
-    while (tell-- > 0) {
-        SDL_ReadU8(from, &byte);
-        SDL_WriteU8(to, byte);
-    }
-}
 
 void load_replay(const char* file) {
     end_replay();
 
     size_t bsize = 0;
-    void* buffer = load_user_file(file, &bsize);
-    if (buffer == NULL)
+    void* bdata = load_user_file(file, &bsize);
+    if (bdata == NULL)
         return;
 
-    SDL_IOStream* io = SDL_IOFromConstMem(buffer, bsize);
-    if (io == NULL) {
-        SDL_free(buffer);
+    Buffer buffer = buffer_from(bdata, bsize);
+
+    char header[sizeof(REPLAY_HEADER)] = "";
+    read_buffer_string(&buffer, header, sizeof(header));
+    if (SDL_strncmp(header, REPLAY_HEADER, sizeof(header)) != 0) {
+        WTF("Invalid header");
+        SDL_free(bdata);
         return;
     }
 
-    SDL_PropertiesID props = SDL_GetIOProperties(io);
+    size_t tell = buffer_tell(buffer);
+    const char* error = NULL;
+    yyjson_doc* json = read_json(bdata + tell, SDL_strnlen(bdata + tell, bsize - tell), &error);
+    if (json == NULL) {
+        WTF("Failed to read JSON chunk: %s", error);
+        SDL_free(bdata);
+        return;
+    }
+
+    char dummy = '\0';
+    read_buffer_string(&buffer, &dummy, sizeof(dummy));
+
+    yyjson_val* root = yyjson_doc_get_root(json);
+    const char* version = yyjson_get_str(yyjson_obj_get(root, "version"));
+    if (version == NULL || SDL_strcmp(version, GAME_VERSION) != 0) {
+        WTF("Invalid version (%s =/= " GAME_VERSION ")", version);
+
+        SDL_free(bdata);
+        yyjson_doc_free(json);
+
+        return;
+    }
+
+    const Uint32 checksum = yyjson_get_uint(yyjson_obj_get(root, "checksum"));
+    if (checksum != get_game_hash()) {
+        WTF("Invalid checksum (%u =/= %u)", checksum, get_game_hash());
+
+        SDL_free(bdata);
+        yyjson_doc_free(json);
+
+        return;
+    }
+
+    yyjson_val* jval = yyjson_obj_get(root, "names");
+    size_t jnum = yyjson_arr_size(jval);
+    jnum = SDL_min(jnum, SDL_arraysize(replay_names));
+    for (size_t i = 0; i < jnum; i++) {
+        const char* name = yyjson_get_str(yyjson_arr_get(jval, i));
+        if (name != NULL && name[0] != '\0') {
+            replay_names[i] = SDL_strndup(name, sizeof(CLIENT.name) - 1);
+            EXPECT(replay_names[i], "Failed to allocate player %zu name", i + 1);
+        }
+    }
+
+    jval = yyjson_obj_get(root, "chat");
+    jnum = yyjson_arr_size(jval);
+    for (size_t i = 0; i < jnum; i++) {
+        yyjson_val* jchat = yyjson_arr_get(jval, i);
+
+        const char* message = yyjson_get_str(yyjson_arr_get(jchat, 2));
+        if (message == NULL || message[0] == '\0')
+            continue;
+
+        ReplayChatMessage chat = {0};
+        chat.from = (PlayerID)yyjson_get_sint(yyjson_arr_get(jchat, 0));
+        chat.frame = yyjson_get_sint(yyjson_arr_get(jchat, 1));
+        chat.message = SDL_strndup(message, CHAT_STRING_MAX - 1);
+
+        if (chat.message == NULL) {
+            WTF("Failed to allocate chat message at frame %" SDL_PRIs64, chat.frame);
+            continue;
+        }
+
+        if (replay_chat == NULL)
+            replay_chat = MakeTinyDPro(1, sizeof(ReplayChatMessage));
+        replay_chat = TinyDPush(replay_chat, &chat);
+    }
+
+    yyjson_doc_free(json);
+
+    replay_game = SDL_IOFromConstMem(bdata, bsize);
+    if (replay_game == NULL) {
+        WTF("Failed to stream game chunk: %s", SDL_GetError());
+
+        SDL_free(bdata);
+        end_replay();
+
+        return;
+    }
+
+    const SDL_PropertiesID props = SDL_GetIOProperties(replay_game);
     if (props <= 0) {
-        SDL_CloseIO(io);
-        SDL_free(buffer);
+        WTF("Failed to stream game chunk: %s", SDL_GetError());
+
+        SDL_free(bdata);
+        end_replay();
+
         return;
     }
 
     SDL_SetPointerProperty(props, SDL_PROP_IOSTREAM_MEMORY_FREE_FUNC_POINTER, SDL_free);
-
-    char header[sizeof(REPLAY_HEADER)] = "";
-    SDL_ReadIO(io, header, sizeof(header));
-    if (SDL_strncmp(header, REPLAY_HEADER, sizeof(header)) != 0) {
-        SDL_CloseIO(io);
-        return;
-    }
-
-    char version[sizeof(GAME_VERSION)] = "";
-    SDL_ReadIO(io, version, sizeof(version));
-    if (SDL_strncmp(version, GAME_VERSION, sizeof(version)) != 0) {
-        SDL_CloseIO(io);
-        return;
-    }
-
-    Uint64 num_mods = 0;
-    SDL_ReadU64LE(io, &num_mods);
-    for (Uint64 i = 0; i < num_mods;) {
-        Sint8 byte = '\0';
-        SDL_ReadS8(io, &byte);
-        if (byte == '\0')
-            ++i;
-    }
-
-    Uint32 hash = 0;
-    SDL_ReadU32LE(io, &hash);
-    if (hash != get_game_hash()) {
-        SDL_CloseIO(io);
-        return;
-    }
-
-    PlayerID num_names = 0;
-    SDL_ReadS8(io, &num_names);
-    for (PlayerID i = 0; i < num_names; i++) {
-        char name[sizeof(CLIENT.name)] = "";
-        size_t pos = 0;
-
-        while (TRUE) {
-            Sint8 byte = '\0';
-            SDL_ReadS8(io, &byte);
-            if (byte == '\0')
-                break;
-
-            if (pos < (sizeof(name) - 1))
-                name[pos++] = byte;
-        };
-
-        if (name[0] != '\0' && i < SDL_arraysize(replay_names))
-            replay_names[i] = SDL_strndup(name, sizeof(name));
-    }
-
-    chat_chunk = chunk_to_stream(io);
-
-    game_chunk = chunk_to_stream(io);
-    if (game_chunk == NULL) {
-        end_replay();
-        SDL_CloseIO(io);
-        return;
-    }
+    SDL_SeekIO(replay_game, (Sint64)buffer_tell(buffer), SDL_IO_SEEK_SET);
 
     // TODO: Assign view player
     PlayerID view_player = NULL_PLAYER;
-    SDL_ReadS8(game_chunk, &view_player);
+    SDL_ReadS8(replay_game, &view_player);
 
     GameContext ctx = empty_game_context();
-    SDL_ReadU64LE(game_chunk, &ctx.level);
-    SDL_ReadU64LE(game_chunk, &ctx.seed);
-    SDL_ReadU16LE(game_chunk, &ctx.flags);
-    SDL_ReadS16LE(game_chunk, &ctx.checkpoint);
-    SDL_ReadS8(game_chunk, &ctx.num_players);
+    SDL_ReadU64LE(replay_game, &ctx.level);
+    SDL_ReadU64LE(replay_game, &ctx.seed);
+    SDL_ReadU16LE(replay_game, &ctx.flags);
+    SDL_ReadS16LE(replay_game, &ctx.checkpoint);
+    SDL_ReadS8(replay_game, &ctx.num_players);
     for (PlayerID i = 0; i < ctx.num_players; i++) {
-        SDL_ReadU8(game_chunk, &ctx.players[i].xscroll);
-        SDL_ReadU8(game_chunk, &ctx.players[i].character);
-        SDL_ReadU8(game_chunk, &ctx.players[i].powerup);
-        SDL_ReadS32LE(game_chunk, &ctx.players[i].lives);
-        SDL_ReadU8(game_chunk, &ctx.players[i].coins);
-        SDL_ReadU32LE(game_chunk, &ctx.players[i].score);
+        SDL_ReadU8(replay_game, &ctx.players[i].xscroll);
+        SDL_ReadU8(replay_game, &ctx.players[i].character);
+        SDL_ReadU8(replay_game, &ctx.players[i].powerup);
+        SDL_ReadS32LE(replay_game, &ctx.players[i].lives);
+        SDL_ReadU8(replay_game, &ctx.players[i].coins);
+        SDL_ReadU32LE(replay_game, &ctx.players[i].score);
     }
 
-    SDL_CloseIO(io);
-
     INFO("Starting replay: %s", file);
+
+    replay_chat_offset = 0;
     replay_state = RPS_PLAYING;
+
     jump_to_game(&ctx, TRUE);
-    return;
 }
 
 void start_replay() {
@@ -178,51 +171,42 @@ void start_replay() {
 
     end_replay();
 
-    chat_chunk = SDL_IOFromDynamicMem();
-    game_chunk = SDL_IOFromDynamicMem();
-    if (chat_chunk == NULL || game_chunk == NULL) {
-        SDL_CloseIO(chat_chunk);
-        chat_chunk = NULL;
-        SDL_CloseIO(game_chunk);
-        game_chunk = NULL;
-
-        WTF("Failed to allocate replay chunks");
-        return;
-    }
+    replay_game = SDL_IOFromDynamicMem();
+    ASSUME(replay_game, "Failed to allocate game chunk");
 
     const GameContext* ctx = gamecontext();
     if (CLIENT.record_names) {
         if (is_connected()) {
             for (PlayerID i = 0; i < ctx->num_players; i++) {
                 const char* name = get_peer_name(player_to_peer(i));
-                replay_names[i] = SDL_strdup((name == NULL) ? fmt("P%i", i + 1) : name);
+                replay_names[i] = SDL_strndup((name == NULL) ? fmt("P%i", i + 1) : name, sizeof(CLIENT.name) - 1);
             }
         } else {
             for (PlayerID i = 0; i < ctx->num_players; i++)
-                replay_names[i] = SDL_strndup(CLIENT.name, sizeof(CLIENT.name));
+                replay_names[i] = SDL_strndup(CLIENT.name, sizeof(CLIENT.name) - 1);
         }
     } else {
         for (PlayerID i = 0; i < ctx->num_players; i++)
-            replay_names[i] = SDL_strdup(fmt("P%i", i + 1));
+            replay_names[i] = SDL_strndup(fmt("P%i", i + 1), sizeof(CLIENT.name) - 1);
     }
 
-    SDL_WriteS8(game_chunk, viewplayer());
+    SDL_WriteS8(replay_game, viewplayer());
 
-    SDL_WriteU64LE(game_chunk, ctx->level);
-    SDL_WriteU64LE(game_chunk, ctx->seed);
-    SDL_WriteU16LE(game_chunk, ctx->flags);
-    SDL_WriteS16LE(game_chunk, ctx->checkpoint);
-    SDL_WriteS8(game_chunk, ctx->num_players);
+    SDL_WriteU64LE(replay_game, ctx->level);
+    SDL_WriteU64LE(replay_game, ctx->seed);
+    SDL_WriteU16LE(replay_game, ctx->flags);
+    SDL_WriteS16LE(replay_game, ctx->checkpoint);
+    SDL_WriteS8(replay_game, ctx->num_players);
     for (PlayerID i = 0; i < ctx->num_players; i++) {
-        SDL_WriteU8(game_chunk, ctx->players[i].xscroll);
-        SDL_WriteU8(game_chunk, ctx->players[i].character);
-        SDL_WriteU8(game_chunk, ctx->players[i].powerup);
-        SDL_WriteS32LE(game_chunk, ctx->players[i].lives);
-        SDL_WriteU8(game_chunk, ctx->players[i].coins);
-        SDL_WriteU32LE(game_chunk, ctx->players[i].score);
+        SDL_WriteU8(replay_game, ctx->players[i].xscroll);
+        SDL_WriteU8(replay_game, ctx->players[i].character);
+        SDL_WriteU8(replay_game, ctx->players[i].powerup);
+        SDL_WriteS32LE(replay_game, ctx->players[i].lives);
+        SDL_WriteU8(replay_game, ctx->players[i].coins);
+        SDL_WriteU32LE(replay_game, ctx->players[i].score);
     }
 
-    game_chunk_offset = SDL_TellIO(game_chunk);
+    replay_game_offset = SDL_TellIO(replay_game);
 
     replay_state = RPS_RECORDING;
     chat_message(fmt("%s (names %s, chat %s)", LFMT("chat.recording"), CLIENT.record_names ? "ON" : "OFF",
@@ -248,23 +232,54 @@ void end_replay() {
         }
 
         SDL_WriteIO(io, REPLAY_HEADER, sizeof(REPLAY_HEADER));
-        SDL_WriteIO(io, GAME_VERSION, sizeof(GAME_VERSION));
 
-        // TODO: Write used mods
-        SDL_WriteU64LE(io, 0);
-
-        SDL_WriteU32LE(io, get_game_hash());
-
-        const PlayerID num_players = gamecontext()->num_players;
-        SDL_WriteS8(io, num_players);
-        for (PlayerID i = 0; i < num_players; i++) {
-            if (replay_names[i] != NULL)
-                SDL_WriteIO(io, replay_names[i], SDL_strlen(replay_names[i]));
-            SDL_WriteS8(io, '\0');
+        yyjson_mut_doc* json = create_json();
+        if (json == NULL) {
+            SDL_CloseIO(io);
+            chat_message(LFMT("chat.replay_save_failed"), B_U4_RED);
+            break;
         }
 
-        stream_to_chunk(chat_chunk, io);
-        stream_to_chunk(game_chunk, io);
+        yyjson_mut_val* root = yyjson_mut_obj(json);
+        yyjson_mut_doc_set_root(json, root);
+
+        yyjson_mut_obj_add_strcpy(json, root, "version", GAME_VERSION);
+        // TODO: Write used mods
+        yyjson_mut_obj_add_uint(json, root, "checksum", get_game_hash());
+
+        yyjson_mut_val* jval = yyjson_mut_obj_add_arr(json, root, "names");
+        for (PlayerID i = 0, n = gamecontext()->num_players; i < n; i++)
+            yyjson_mut_arr_add_strcpy(json, jval, (replay_names[i] == NULL) ? "" : replay_names[i]);
+
+        jval = yyjson_mut_obj_add_arr(json, root, "chat");
+        for (size_t i = 0, n = TinyDLength(replay_chat); i < n; i++) {
+            yyjson_mut_val* jchat = yyjson_mut_arr_add_arr(json, jval);
+            yyjson_mut_arr_add_sint(json, jchat, replay_chat[i].from);
+            yyjson_mut_arr_add_sint(json, jchat, replay_chat[i].frame);
+            yyjson_mut_arr_add_strcpy(json, jchat, replay_chat[i].message);
+        }
+
+        size_t jsize = 0;
+        const char* jstr = write_json(json, FALSE, &jsize, NULL);
+        yyjson_mut_doc_free(json);
+        if (jstr == NULL) {
+            SDL_CloseIO(io);
+
+            chat_message(LFMT("chat.replay_save_failed"), B_U4_RED);
+            break;
+        }
+
+        SDL_WriteIO(io, jstr, jsize);
+        SDL_WriteS8(io, '\0');
+        SDL_free((void*)jstr);
+
+        Sint64 tell = SDL_TellIO(replay_game);
+        SDL_SeekIO(replay_game, 0, SDL_IO_SEEK_SET);
+        Uint8 byte = 0;
+        while (tell-- > 0) {
+            SDL_ReadU8(replay_game, &byte);
+            SDL_WriteU8(io, byte);
+        }
 
         if (!save_user_folder("replays")) {
             SDL_CloseIO(io);
@@ -297,10 +312,13 @@ void end_replay() {
         replay_names[i] = NULL;
     }
 
-    SDL_CloseIO(chat_chunk);
-    chat_chunk = NULL;
-    SDL_CloseIO(game_chunk);
-    game_chunk = NULL;
+    for (size_t i = 0, n = TinyDLength(replay_chat); i < n; i++)
+        SDL_free((void*)replay_chat[i].message);
+    FreeTinyD(replay_chat);
+    replay_chat = NULL;
+
+    SDL_CloseIO(replay_game);
+    replay_game = NULL;
 
     replay_state = RPS_NONE;
 
@@ -309,42 +327,26 @@ void end_replay() {
 }
 
 const GameInput* read_replay() {
-    if (!CLIENT.show_user_messages || chat_chunk == NULL || SDL_TellIO(chat_chunk) >= SDL_GetIOSize(chat_chunk))
+    if (!CLIENT.show_user_messages || replay_chat_offset >= TinyDLength(replay_chat))
         goto skip_chat;
 
-    Sint64 chat_frame = 0;
-    while (SDL_ReadS64LE(chat_chunk, &chat_frame)) {
-        if (gamestate()->time < chat_frame) {
-            SDL_SeekIO(chat_chunk, -(Sint64)sizeof(Sint64), SDL_IO_SEEK_CUR);
+    while (TRUE) {
+        const ReplayChatMessage* chat = &replay_chat[replay_chat_offset];
+        if (gamestate()->time < chat->frame)
             break;
-        }
 
-        PlayerID pid = NULL_PLAYER;
-        SDL_ReadS8(chat_chunk, &pid);
-
-        char message[CHAT_STRING_MAX] = "";
-        size_t pos = 0;
-        while (TRUE) {
-            Sint8 byte = '\0';
-            SDL_ReadS8(chat_chunk, &byte);
-            if (pos < (sizeof(message) - 1))
-                message[pos++] = byte;
-
-            if (byte == '\0')
-                break;
-        }
-
-        if (pid >= 0 && pid < gamecontext()->num_players && message[0] != '\0')
-            chat_message(fmt("%s: %.*s", get_player_name(pid), sizeof(message), message), B_U4_RGB(200, 200, 255));
+        if (chat->from >= 0 && chat->from < gamecontext()->num_players)
+            chat_message(fmt("%s: %s", get_player_name(chat->from), chat->message), B_U4_RGB(200, 200, 255));
+        ++replay_chat_offset;
     }
 
 skip_chat:
-    if (SDL_TellIO(game_chunk) >= SDL_GetIOSize(game_chunk))
+    if (SDL_TellIO(replay_game) >= SDL_GetIOSize(replay_game))
         return NULL;
 
     for (PlayerID i = 0, n = gamecontext()->num_players; i < n; i++)
-        SDL_ReadU8(game_chunk, &last_input[i]);
-    SDL_ReadU32LE(game_chunk, &last_checksum);
+        SDL_ReadU8(replay_game, &last_input[i]);
+    SDL_ReadU32LE(replay_game, &last_checksum);
 
     return last_input;
 }
@@ -355,23 +357,29 @@ void write_replay(Sint64 frame, const GameInput* inputs, Uint32 checksum) {
 
     const PlayerID num_players = gamecontext()->num_players;
 
-    SDL_SeekIO(game_chunk,
-        game_chunk_offset + (frame * ((num_players * (Sint64)sizeof(GameInput)) + (Sint64)sizeof(Uint32))),
+    SDL_SeekIO(replay_game,
+        replay_game_offset + (frame * ((num_players * (Sint64)sizeof(GameInput)) + (Sint64)sizeof(Uint32))),
         SDL_IO_SEEK_SET);
 
     for (PlayerID i = 0; i < num_players; i++)
-        SDL_WriteU8(game_chunk, inputs[i]);
-    SDL_WriteU32LE(game_chunk, checksum);
+        SDL_WriteU8(replay_game, inputs[i]);
+    SDL_WriteU32LE(replay_game, checksum);
 }
 
 void write_replay_chat(PlayerID pid, const char* str, size_t len) {
     if (pid < 0 || pid >= gamecontext()->num_players || str == NULL || len <= 0)
         return;
 
-    SDL_WriteS64LE(chat_chunk, (Sint64)gamestate()->time);
-    SDL_WriteS8(chat_chunk, pid);
-    SDL_WriteIO(chat_chunk, str, SDL_strnlen(str, len));
-    SDL_WriteS8(chat_chunk, '\0');
+    if (replay_chat == NULL)
+        replay_chat = MakeTinyDPro(1, sizeof(ReplayChatMessage));
+
+    ReplayChatMessage chat = {0};
+    chat.from = pid;
+    chat.frame = (Sint64)gamestate()->time;
+    chat.message = SDL_strndup(str, len);
+
+    if (chat.message != NULL)
+        replay_chat = TinyDPush(replay_chat, &chat);
 }
 
 ReplayState get_replay_state() {

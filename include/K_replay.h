@@ -2,7 +2,7 @@
 
 #include "K_game.h"
 
-#define REPLAY_HEADER "krpl1"
+#define REPLAY_HEADER "krpl2"
 
 typedef Uint8 ReplayState;
 enum {
