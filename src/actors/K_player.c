@@ -1322,8 +1322,8 @@ static void tick_dead(GameActor* actor) {
             if (hazard != NULL && !ANY_FLAG(hazard, FLG_SCROLL_BOWSER)
                 && touching_solid(
                     (FRect){
-                        {hazard->pos.x + F_HALF_SCREEN_WIDTH - Int2Fx(64), hazard->pos.y + Int2Fx(64) },
-                        {hazard->pos.x + F_HALF_SCREEN_WIDTH + Int2Fx(64), hazard->pos.y + Int2Fx(160)}
+                        {hazard->pos.x + F_HALF_SCREEN_WIDTH - Int2Fx(96), hazard->pos.y + Int2Fx(64) },
+                        {hazard->pos.x + F_HALF_SCREEN_WIDTH + Int2Fx(96), hazard->pos.y + Int2Fx(160)}
             },
                     SOL_SOLID | SOL_HAZARD))
             {
