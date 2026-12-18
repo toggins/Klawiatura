@@ -461,6 +461,11 @@
             "sprite": "scenery/sign/bass",
             "depth": 30
         },
+        "World 2.2 Sign": {
+            "type": "background",
+            "sprite": "scenery/sign/remix_secret_2",
+            "depth": 30
+        },
         "Shotgun Up Sign": {
             "type": "background",
             "sprite": "scenery/sign/shotgun_up",
@@ -1001,7 +1006,7 @@
                 },
                 {
                     "name": "Signs",
-                    "items": ["Left Sign", "Bass Sign", "Shotgun Up Sign", "Jump Sign"]
+                    "items": ["Left Sign", "Bass Sign", "World 2.2 Sign", "Shotgun Up Sign", "Jump Sign"]
                 },
                 {
                     "name": "Trees",

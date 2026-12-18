@@ -2530,6 +2530,10 @@
                 {
                     "name": "Flower",
                     "index": 5
+                },
+                {
+                    "name": "Attach to Actor",
+                    "index": 7
                 }
             ]
         },

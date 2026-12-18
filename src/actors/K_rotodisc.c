@@ -18,6 +18,7 @@ enum {
 
 #define FLG_ROTODISC_FLOWER CUSTOM_FLAG(0)
 #define FLG_ROTODISC_FLOWER2 CUSTOM_FLAG(1)
+#define FLG_ROTODISC_ATTACH CUSTOM_FLAG(2)
 
 /* ==============
    ROTO-DISC BALL
@@ -45,7 +46,6 @@ static void tick_ball(GameActor* actor) {
     if (rotodisc == NULL)
         return;
 
-    VAL(rotodisc, ROTODISC_OWNER) = actor->id;
     VAL(rotodisc, ROTODISC_LENGTH) = VAL(actor, ROTODISC_LENGTH);
     VAL(rotodisc, ROTODISC_ANGLE) = VAL(actor, ROTODISC_ANGLE);
     VAL(rotodisc, ROTODISC_SPEED) = VAL(actor, ROTODISC_SPEED);
@@ -56,6 +56,13 @@ static void tick_ball(GameActor* actor) {
     VAL(rotodisc, ROTODISC_ANGLE_X_SCALE) = VAL(actor, ROTODISC_ANGLE_X_SCALE);
     VAL(rotodisc, ROTODISC_ANGLE_Y_SCALE) = VAL(actor, ROTODISC_ANGLE_Y_SCALE);
     FLAG_ON(rotodisc, actor->flags & (FLG_ROTODISC_FLOWER | FLG_ROTODISC_FLOWER2));
+
+    if (ANY_FLAG(actor, FLG_ROTODISC_ATTACH)) {
+        FLAG_ON(rotodisc, FLG_ROTODISC_ATTACH);
+        FLAG_ON(actor, FLG_DESTROY);
+    } else {
+        VAL(rotodisc, ROTODISC_OWNER) = actor->id;
+    }
 }
 
 static void draw_ball(const GameActor* actor) {
@@ -95,19 +102,37 @@ static void create(GameActor* actor) {
 static void tick(GameActor* actor) {
     const GameActor* owner = get_actor(VAL(actor, ROTODISC_OWNER));
     if (owner == NULL) {
-        FLAG_ON(actor, FLG_DESTROY);
-        return;
+        if (ANY_FLAG(actor, FLG_ROTODISC_ATTACH)) {
+            const FRect abox = Radd(actor->box, actor->pos);
+            for (const GameActor* neighbor = get_actor(gamestate()->grid[actor->cell]); neighbor != NULL;
+                neighbor = get_actor(neighbor->previous_cell))
+            {
+                if (neighbor->id != actor->id && Rcollide(abox, Radd(neighbor->box, neighbor->pos))) {
+                    VAL(actor, ROTODISC_OWNER) = neighbor->id;
+                    owner = neighbor;
+
+                    break;
+                }
+            }
+
+            FLAG_OFF(actor, FLG_ROTODISC_ATTACH);
+        }
+
+        if (owner == NULL) {
+            FLAG_ON(actor, FLG_DESTROY);
+            return;
+        }
     }
 
-    move_actor(actor,
-        Vadd(owner->pos, (FVec2){
-                             Fmul(Fmul(Fcos(Fmul(VAL(actor, ROTODISC_ANGLE), VAL(actor, ROTODISC_ANGLE_X_SCALE))),
-                                      VAL(actor, ROTODISC_LENGTH)),
-                                 VAL(actor, ROTODISC_X_SCALE)),
-                             Fmul(Fmul(-Fsin(Fmul(VAL(actor, ROTODISC_ANGLE), VAL(actor, ROTODISC_ANGLE_Y_SCALE))),
-                                      VAL(actor, ROTODISC_LENGTH)),
-                                 VAL(actor, ROTODISC_Y_SCALE)),
-                         }));
+    move_actor(actor, Vadd(Rcenter(Radd(owner->box, owner->pos)),
+                          (FVec2){
+                              Fmul(Fmul(Fcos(Fmul(VAL(actor, ROTODISC_ANGLE), VAL(actor, ROTODISC_ANGLE_X_SCALE))),
+                                       VAL(actor, ROTODISC_LENGTH)),
+                                  VAL(actor, ROTODISC_X_SCALE)),
+                              Fmul(Fmul(-Fsin(Fmul(VAL(actor, ROTODISC_ANGLE), VAL(actor, ROTODISC_ANGLE_Y_SCALE))),
+                                       VAL(actor, ROTODISC_LENGTH)),
+                                  VAL(actor, ROTODISC_Y_SCALE)),
+                          }));
 
     VAL(actor, ROTODISC_ANGLE) = Fmod(VAL(actor, ROTODISC_ANGLE) + VAL(actor, ROTODISC_SPEED),
         Fdiv(Fx2Pi, Fmin(VAL(actor, ROTODISC_ANGLE_X_SCALE), VAL(actor, ROTODISC_ANGLE_Y_SCALE))));
