@@ -89,8 +89,11 @@ static void pre_tick_autoscroll(GameActor* actor) {
             continue;
 
         set_player_track(oplayer, VAL(autoscroll, SCROLL_TRACK));
-        if (oplayer->id != player->id && !in_player_view(oplayer, oplayer->pos, Int2Fx(-32), VEF_IGNORE_TOP))
+        if (autoscroll->id == actor->id && oplayer->id != player->id
+            && !in_player_view(oplayer, oplayer->pos, Int2Fx(-32), VEF_IGNORE_TOP))
+        {
             respawn_player(oplayer);
+        }
     }
 }
 
