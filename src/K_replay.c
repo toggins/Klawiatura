@@ -109,7 +109,7 @@ void load_replay(const char* file) {
         }
 
         if (replay_chat == NULL)
-            replay_chat = MakeTinyDPro(1, sizeof(ReplayChatMessage));
+            replay_chat = MakeTinyDPro(1, sizeof(*replay_chat));
         replay_chat = TinyDPush(replay_chat, &chat);
     }
 
@@ -327,20 +327,18 @@ void end_replay() {
 }
 
 const GameInput* read_replay() {
-    if (!CLIENT.show_user_messages || replay_chat_offset >= TinyDLength(replay_chat))
-        goto skip_chat;
+    if (replay_chat_offset < TinyDLength(replay_chat)) {
+        while (TRUE) {
+            const ReplayChatMessage* chat = &replay_chat[replay_chat_offset];
+            if (gamestate()->time < chat->frame)
+                break;
 
-    while (TRUE) {
-        const ReplayChatMessage* chat = &replay_chat[replay_chat_offset];
-        if (gamestate()->time < chat->frame)
-            break;
-
-        if (chat->from >= 0 && chat->from < gamecontext()->num_players)
-            chat_message(fmt("%s: %s", get_player_name(chat->from), chat->message), B_U4_RGB(200, 200, 255));
-        ++replay_chat_offset;
+            if (CLIENT.show_user_messages && chat->from >= 0 && chat->from < gamecontext()->num_players)
+                chat_message(fmt("%s: %s", get_player_name(chat->from), chat->message), B_U4_RGB(200, 200, 255));
+            ++replay_chat_offset;
+        }
     }
 
-skip_chat:
     if (SDL_TellIO(replay_game) >= SDL_GetIOSize(replay_game))
         return NULL;
 
@@ -371,7 +369,7 @@ void write_replay_chat(PlayerID pid, const char* str, size_t len) {
         return;
 
     if (replay_chat == NULL)
-        replay_chat = MakeTinyDPro(1, sizeof(ReplayChatMessage));
+        replay_chat = MakeTinyDPro(1, sizeof(*replay_chat));
 
     ReplayChatMessage chat = {0};
     chat.from = pid;

@@ -190,7 +190,7 @@ bypass:
     glGenVertexArrays(1, &batch.vao);
     glGenBuffers(1, &batch.vbo);
 
-    batch.vertices = MakeTinyDPro(3, sizeof(Vertex));
+    batch.vertices = MakeTinyDPro(3, sizeof(*batch.vertices));
     EXPECT(batch.vertices, "Failed to allocate batch vertices");
 
     glBindVertexArray(batch.vao);
@@ -1999,7 +1999,7 @@ static void tilemap_layer_sprite(TileMapLayer* tilemap_layer, const Sprite* spri
     tile_batch = &(TileBatch){0};
     tile_batch->texture_key = (sprite == NULL) ? key : sprite->texture_key;
 
-    tile_batch->vertices = MakeTinyDPro(6, sizeof(Vertex));
+    tile_batch->vertices = MakeTinyDPro(6, sizeof(*tile_batch->vertices));
     glGenVertexArrays(1, &tile_batch->vao);
     glGenBuffers(1, &tile_batch->vbo);
 

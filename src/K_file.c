@@ -59,7 +59,7 @@ static void rediscover_mods_pro() {
             EXPECT(mod.path, "Failed to allocate mod \"%s\" path", file);
 
             if (mods == NULL)
-                mods = MakeTinyDPro(1, sizeof(Mod));
+                mods = MakeTinyDPro(1, sizeof(*mods));
             mods = TinyDPush(mods, &mod);
 
             INFO("%i. %s", i + 1, file);

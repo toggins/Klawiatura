@@ -694,7 +694,9 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
     }
 
 bad_replay:
-    replays = TinyDPush((replays == NULL) ? MakeTinyDPro(1, sizeof(ReplayInfo)) : replays, &replay);
+    if (replays == NULL)
+        replays = MakeTinyDPro(1, sizeof(*replays));
+    replays = TinyDPush(replays, &replay);
 }
 
 static void enter_replays_menu(MenuType from) {
