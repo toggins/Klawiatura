@@ -650,8 +650,11 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
         } else {
             for (size_t i = 0; i < replay.num_mods; i++) {
                 const char* mod = yyjson_get_str(yyjson_arr_get(jval, i));
-                if (mod != NULL)
+                if (mod != NULL) {
                     replay.mods[i] = SDL_strdup(mod);
+                    if (replay.mods[i] == NULL)
+                        WTF("Failed to allocate mod \"%s\" name in \"%s\"", mod, replay.name);
+                }
             }
         }
     }
@@ -673,7 +676,7 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
 
         replay.players[i].name = SDL_strndup(name, sizeof(CLIENT.name) - 1);
         if (replay.players[i].name == NULL)
-            WTF("Failed to allocate player %zu name", i + 1);
+            WTF("Failed to allocate player %zu name in \"%s\"", i + 1, replay.name);
     }
 
     yyjson_doc_free(json);
