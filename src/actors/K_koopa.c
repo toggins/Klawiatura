@@ -59,7 +59,7 @@ static void load() {
     load_actor(ACT_POINTS);
 
     if (gamestate()->flags & GF_LIBERATION) {
-        load_sprite("enemies/koopa/sign", AKL_NEVER);
+        load_localized_sprite("game.koopa_sign", AKL_NEVER);
         load_actor(ACT_KOOPA_SIGN);
     }
 }
@@ -97,7 +97,7 @@ static void draw(const GameActor* actor) {
     if (gamestate()->flags & GF_LIBERATION) {
         const FVec2 pos = get_interp(actor);
         batch_pos(B_F3(Fx2Int(pos.x) + 6.f, Fx2Int(pos.y) - 20.f, Fx2Float(actor->depth)));
-        batch_sprite("enemies/koopa/sign");
+        batch_sprite(LFMT("game.koopa_sign"));
     }
 
     draw_actor(actor,
@@ -772,7 +772,7 @@ const ActorTable TAB_CODER_CLONE_KEYBOARD = {
    ========== */
 
 static void load_sign() {
-    load_sprite("enemies/koopa/sign", AKL_NEVER);
+    load_localized_sprite("game.koopa_sign", AKL_NEVER);
 }
 
 static void create_sign(GameActor* actor) {
@@ -789,7 +789,7 @@ static void tick_sign(GameActor* actor) {
 
 static void draw_sign(const GameActor* actor) {
     batch_reset();
-    draw_actor(actor, "enemies/koopa/sign", FALSE);
+    draw_actor(actor, LFMT("game.koopa_sign"), FALSE);
 }
 
 const ActorTable TAB_KOOPA_SIGN = {

@@ -118,6 +118,7 @@
     "map.waiting_for_leader": "Oczekiwanie na lidera",
     "map.congrats": "ui/map/congrats/pl",
 
+    "game.koopa_sign": "enemies/koopa/sign/pl",
     "game.no_respawns": "markers/no_respawns/pl",
     "game.player": "Gracz {0}",
 

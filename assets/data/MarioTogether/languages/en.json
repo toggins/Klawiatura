@@ -148,6 +148,7 @@
     "map.scoreboard": "Scoreboard",
     "map.congrats": "ui/map/congrats/en",
 
+    "game.koopa_sign": "enemies/koopa/sign/en",
     "game.no_respawns": "markers/no_respawns/en",
     "game.player": "Player {0}",
 

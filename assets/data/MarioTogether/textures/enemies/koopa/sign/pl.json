@@ -1,0 +1,6 @@
+{
+    "texture": "enemies/koopa/ext",
+    "size": [52, 65],
+    "offset": [26, 63],
+    "uvs": [67, 1, 119, 66]
+}
