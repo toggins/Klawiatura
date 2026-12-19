@@ -826,8 +826,6 @@ void start_game(const GameContext* ctx) {
 
     // Initial game state
     game_state->seed = game_context.seed;
-    INFO("Game seed is %" SDL_PRIu64, game_state->seed);
-
     game_state->flags |= game_context.flags & ~GF_RESTARTED;
 
     for (PlayerID i = 0; i < game_context.num_players; i++) {
