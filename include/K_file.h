@@ -12,6 +12,8 @@
 void file_init(const char*), file_teardown();
 
 void rediscover_mods();
+size_t get_num_mods();
+const char* get_mod(size_t);
 
 yyjson_doc* read_json(const char*, size_t, const char**);
 yyjson_mut_doc* create_json();

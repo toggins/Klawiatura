@@ -99,6 +99,14 @@ void rediscover_mods() {
     update_net_game_id();
 }
 
+size_t get_num_mods() {
+    return TinyDLength(mods);
+}
+
+const char* get_mod(size_t idx) {
+    return (idx < 0 || idx >= get_num_mods()) ? NULL : mods[idx].name;
+}
+
 void open_data_folder() {
 #ifdef SDL_PLATFORM_EMSCRIPTEN
     WARN("Not implemented for Emscripten");

@@ -53,7 +53,8 @@ typedef struct {
 
     ReplayPlayerInfo players[MAX_PLAYERS];
 
-    const char *filename, *name, *version;
+    const char *filename, *name, *version, **mods;
+    size_t num_mods;
 } ReplayInfo;
 
 static const char* credits[9][2] = {
@@ -640,7 +641,20 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
         goto bad_replay;
     }
 
-    // TODO: Read used mods
+    yyjson_val* jval = yyjson_obj_get(root, "mods");
+    replay.num_mods = yyjson_arr_size(jval);
+    if (replay.num_mods > 0) {
+        replay.mods = (const char**)SDL_calloc(replay.num_mods, sizeof(*replay.mods));
+        if (replay.mods == NULL) {
+            replay.num_mods = 0;
+        } else {
+            for (size_t i = 0; i < replay.num_mods; i++) {
+                const char* mod = yyjson_get_str(yyjson_arr_get(jval, i));
+                if (mod != NULL)
+                    replay.mods[i] = SDL_strdup(mod);
+            }
+        }
+    }
 
     replay.checksum = yyjson_get_uint(yyjson_obj_get(root, "checksum"));
     if (replay.checksum != get_game_hash()) {
@@ -649,15 +663,17 @@ static void iterate_replay_file(const char* filename, const void* buffer, size_t
         goto bad_replay;
     }
 
-    yyjson_val* jval = yyjson_obj_get(root, "names");
+    jval = yyjson_obj_get(root, "names");
     size_t jnum = yyjson_arr_size(jval);
     jnum = SDL_min(jnum, SDL_arraysize(replay.players));
     for (size_t i = 0; i < jnum; i++) {
         const char* name = yyjson_get_str(yyjson_arr_get(jval, i));
-        if (name != NULL && name[0] != '\0') {
-            replay.players[i].name = SDL_strndup(name, sizeof(CLIENT.name) - 1);
-            EXPECT(replay.players[i].name, "Failed to allocate player %zu name", i + 1);
-        }
+        if (name == NULL || name[0] == '\0')
+            continue;
+
+        replay.players[i].name = SDL_strndup(name, sizeof(CLIENT.name) - 1);
+        if (replay.players[i].name == NULL)
+            WTF("Failed to allocate player %zu name", i + 1);
     }
 
     yyjson_doc_free(json);
@@ -717,6 +733,10 @@ static void leave_replays_menu(MenuType to) {
         SDL_free((void*)replays[i].filename);
         SDL_free((void*)replays[i].name);
         SDL_free((void*)replays[i].version);
+
+        for (size_t j = 0; j < replays[i].num_mods; j++)
+            SDL_free((void*)replays[i].mods[j]);
+        SDL_free((void*)replays[i].mods);
 
         for (size_t j = 0; j < SDL_arraysize(replays[i].players); j++)
             SDL_free((void*)replays[i].players[j].name);
@@ -780,7 +800,7 @@ static Bool draw_replays_menu() {
         const ReplayInfo* replay = &replays[i];
 
         batch_pos(B_F3_XY(256.f, 17.f - replay_page + (i * 18.f)));
-        batch_color((replay->status == RIS_OK) ? B_U4_WHITE : B_U4_RED);
+        batch_color((replay->status == RIS_OK) ? B_U4_WHITE : B_U4_RGB(255, 128, 128));
         batch_string("footer", 16.f, replay->name);
     }
 
@@ -852,34 +872,110 @@ static Bool draw_replays_menu() {
             break;
         }
 
-        case RIS_BAD_HEADER:
+        case RIS_BAD_HEADER: {
+            batch_color(B_U4_RGB(255, 128, 128));
             batch_string_wrap("footer", 16.f, LFMT("menu.replays.bad_header"), 208.f);
-            break;
+            batch_color(B_U4_WHITE);
 
-        case RIS_BAD_VERSION:
-            batch_string_wrap("footer", 16.f,
-                fmt("%s\n\n%s: %s\n%s: %s", LFMT("menu.replays.bad_version"), LFMT("menu.replays.replay_version"),
-                    replay->version, LFMT("menu.replays.your_version"), GAME_VERSION),
-                208.f);
             break;
+        }
 
-        case RIS_BAD_CHECKSUM:
-            batch_string_wrap("footer", 16.f,
-                fmt("%s\n\n%s: %u\n%s: %u", LFMT("menu.replays.bad_checksum"), LFMT("menu.replays.replay_checksum"),
-                    replay->checksum, LFMT("menu.replays.your_checksum"), get_game_hash()),
-                208.f);
+        case RIS_BAD_VERSION: {
+            const char* lstr = LFMT("menu.replays.bad_version");
+            batch_color(B_U4_RGB(255, 128, 128));
+            batch_string_wrap("footer", 16.f, lstr, 208.f);
+            batch_color(B_U4_WHITE);
+            y += string_height_wrap("footer", 16.f, lstr, 208.f) + 8.f;
+
+            lstr = LFMT("menu.replays.your_version");
+            batch_pos(B_F3_XY(16.f, y));
+            batch_color(B_U4_ALPHA(192));
+            batch_string_wrap("footer", 12.f, lstr, 208.f);
+            batch_color(B_U4_WHITE);
+            y += string_height_wrap("footer", 12.f, lstr, 208.f);
+            batch_pos(B_F3_XY(16.f, y));
+            batch_string_wrap("footer", 16.f, GAME_VERSION, 208.f);
+            y += string_height_wrap("footer", 16.f, GAME_VERSION, 208.f) + 8.f;
+
+            lstr = LFMT("menu.replays.replay_version");
+            batch_pos(B_F3_XY(16.f, y));
+            batch_color(B_U4_ALPHA(192));
+            batch_string_wrap("footer", 12.f, lstr, 208.f);
+            batch_color(B_U4_WHITE);
+            y += string_height_wrap("footer", 12.f, lstr, 208.f);
+            batch_pos(B_F3_XY(16.f, y));
+            batch_color(B_U4_RGB(255, 128, 128));
+            batch_string_wrap("footer", 16.f, replay->version, 208.f);
+            batch_color(B_U4_WHITE);
+
             break;
+        }
 
-        case RIS_BAD_LEVEL:
+        case RIS_BAD_CHECKSUM: {
+            const char* lstr = LFMT("menu.replays.bad_checksum");
+            batch_color(B_U4_RGB(255, 128, 128));
+            batch_string_wrap("footer", 16.f, lstr, 208.f);
+            batch_color(B_U4_WHITE);
+            y += string_height_wrap("footer", 16.f, lstr, 208.f) + 8.f;
+
+            lstr = LFMT("menu.replays.your_checksum");
+            batch_pos(B_F3_XY(16.f, y));
+            batch_color(B_U4_ALPHA(192));
+            batch_string_wrap("footer", 12.f, lstr, 208.f);
+            batch_color(B_U4_WHITE);
+            y += string_height_wrap("footer", 12.f, lstr, 208.f);
+            lstr = fmt("%u", get_game_hash());
+            batch_pos(B_F3_XY(16.f, y));
+            batch_string_wrap("footer", 16.f, lstr, 208.f);
+            y += string_height_wrap("footer", 16.f, lstr, 208.f) + 8.f;
+
+            lstr = LFMT("menu.replays.replay_checksum");
+            batch_pos(B_F3_XY(16.f, y));
+            batch_color(B_U4_ALPHA(192));
+            batch_string_wrap("footer", 12.f, lstr, 208.f);
+            batch_color(B_U4_WHITE);
+            y += string_height_wrap("footer", 12.f, lstr, 208.f);
+            lstr = fmt("%u", replay->checksum);
+            batch_pos(B_F3_XY(16.f, y));
+            batch_color(B_U4_RGB(255, 128, 128));
+            batch_string_wrap("footer", 16.f, lstr, 208.f);
+            batch_color(B_U4_WHITE);
+            y += string_height_wrap("footer", 16.f, lstr, 208.f) + 8.f;
+
+            if (replay->num_mods <= 0)
+                break;
+
+            lstr = LFMT("menu.replays.replay_mods");
+            batch_pos(B_F3_XY(16.f, y));
+            batch_color(B_U4_ALPHA(192));
+            batch_string_wrap("footer", 12.f, lstr, 208.f);
+            batch_color(B_U4_WHITE);
+            y += string_height_wrap("footer", 12.f, lstr, 208.f);
+            for (size_t i = 0; i < replay->num_mods; i++) {
+                lstr = fmt("- %s", replay->mods[i]);
+                batch_pos(B_F3_XY(16.f, y));
+                batch_string_wrap("footer", 16.f, lstr, 208.f);
+                y += string_height_wrap("footer", 16.f, lstr, 208.f);
+            }
+
+            break;
+        }
+
+        case RIS_BAD_LEVEL: {
+            batch_color(B_U4_RGB(255, 128, 128));
             batch_string_wrap("footer", 16.f, LFMT("menu.replays.bad_level"), 208.f);
-            break;
+            batch_color(B_U4_WHITE);
 
-        case RIS_BAD_PLAYERS:
-            batch_string_wrap("footer", 16.f,
-                fmt("%s\n\n%s: %i\n%s: %i-%i", LFMT("menu.replays.bad_players"), LFMT("menu.replays.replay_players"),
-                    replay->num_players, LFMT("menu.replays.your_players"), 1, MAX_PLAYERS),
-                208.f);
             break;
+        }
+
+        case RIS_BAD_PLAYERS: {
+            batch_color(B_U4_RGB(255, 128, 128));
+            batch_string_wrap("footer", 16.f, LFMT("menu.replays.bad_players"), 208.f);
+            batch_color(B_U4_WHITE);
+
+            break;
+        }
         }
     }
 

@@ -244,10 +244,13 @@ void end_replay() {
         yyjson_mut_doc_set_root(json, root);
 
         yyjson_mut_obj_add_strcpy(json, root, "version", GAME_VERSION);
-        // TODO: Write used mods
         yyjson_mut_obj_add_uint(json, root, "checksum", get_game_hash());
 
-        yyjson_mut_val* jval = yyjson_mut_obj_add_arr(json, root, "names");
+        yyjson_mut_val* jval = yyjson_mut_obj_add_arr(json, root, "mods");
+        for (size_t i = 0, n = get_num_mods(); i < n; i++)
+            yyjson_mut_arr_add_strcpy(json, jval, get_mod(i));
+
+        jval = yyjson_mut_obj_add_arr(json, root, "names");
         for (PlayerID i = 0, n = gamecontext()->num_players; i < n; i++)
             yyjson_mut_arr_add_strcpy(json, jval, (replay_names[i] == NULL) ? "" : replay_names[i]);
 
