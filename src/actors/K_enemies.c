@@ -489,7 +489,14 @@ static void tick_dead(GameActor* actor) {
     move_actor(actor, Vadd(actor->pos, actor->vel));
     actor->vel.y += 13107;
 
-    if (VAL(actor, DEAD_TYPE) == ACT_LAKITU) {
+    switch (VAL(actor, DEAD_TYPE)) {
+    default: {
+        if (below_nearest_view(actor->pos, Int2Fx(128)))
+            FLAG_ON(actor, FLG_DESTROY);
+        break;
+    }
+
+    case ACT_LAKITU: {
         if (below_nearest_view(actor->pos, Int2Fx(50))) {
             FLAG_OFF(actor, FLG_VISIBLE);
             actor->vel.y = Fx0;
@@ -530,8 +537,41 @@ static void tick_dead(GameActor* actor) {
 
             FLAG_ON(actor, FLG_DESTROY);
         }
-    } else if (below_nearest_view(actor->pos, Int2Fx(128))) {
-        FLAG_ON(actor, FLG_DESTROY);
+
+        break;
+    }
+
+    case ACT_BOSS_BASS: {
+        if (below_nearest_view(actor->pos, Int2Fx(50))) {
+            FLAG_OFF(actor, FLG_VISIBLE);
+            actor->vel.y = Fx0;
+            ++VAL(actor, DEAD_RESPAWN);
+        }
+
+        if (VAL(actor, DEAD_RESPAWN) > 300) {
+            const GamePlayer* nearest = NULL;
+            for (PlayerID i = 0, n = gamecontext()->num_players; i < n; i++) {
+                const GamePlayer* player = get_player(i);
+                if (player != NULL && (nearest == NULL || nearest->pos.x < player->pos.x))
+                    nearest = player;
+            }
+
+            if (nearest != NULL) {
+                FVec2 lpos = get_player_view(nearest);
+                lpos.x += F_SCREEN_WIDTH + Int2Fx(200);
+
+                const GameActor* water = get_actor(gamestate()->water);
+                if (water != NULL)
+                    lpos.y = water->pos.y;
+
+                create_actor(ACT_BOSS_BASS, lpos);
+            }
+
+            FLAG_ON(actor, FLG_DESTROY);
+        }
+
+        break;
+    }
     }
 }
 

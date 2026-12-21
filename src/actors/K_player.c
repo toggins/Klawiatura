@@ -71,13 +71,13 @@ Bool hit_player(GameActor* actor) {
     return TRUE;
 }
 
-void kill_player(GameActor* actor) {
+GameActor* kill_player(GameActor* actor) {
     if (actor == NULL || actor->type != ACT_PLAYER)
-        return;
+        return NULL;
 
     GameActor* dead = create_actor(ACT_PLAYER_DEAD, actor->pos);
     if (dead == NULL)
-        return;
+        return NULL;
     dead->player = actor->player;
     align_interp(dead, actor);
 
@@ -121,6 +121,8 @@ void kill_player(GameActor* actor) {
         set_sequence(GS_LOSE, player, 0);
     else
         play_state_sound((player == NULL || player->lives >= 0) ? "lose" : "dead", PLAY_POS, A_ACTOR(dead));
+
+    return dead;
 }
 
 void grow_player(GameActor* actor, GameActor* from, PlayerPowerup powerup) {

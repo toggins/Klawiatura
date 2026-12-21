@@ -820,6 +820,11 @@
                     "type": "fixed"
                 }
             ]
+        },
+        "Boss Bass": {
+            "type": "actor",
+            "id": 148,
+            "sprite": "enemies/bass/0"
         }
     },
 
@@ -1066,6 +1071,10 @@
                 {
                     "name": "Ghosts",
                     "items": ["Boo", "Eerie", "Big Boo"]
+                },
+                {
+                    "name": "Cheep",
+                    "items": ["Boss Bass"]
                 },
                 "Buzzy",
                 "Shy Guy"

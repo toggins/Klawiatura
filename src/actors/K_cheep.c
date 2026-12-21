@@ -3,6 +3,7 @@
 #include "K_video.h"
 
 #include "actors/K_enemies.h"
+#include "actors/K_player.h"
 #include "actors/K_water.h"
 
 enum {
@@ -16,6 +17,10 @@ enum {
     VAL_CHEEP_SPAWN_END_X,
     VAL_CHEEP_SPAWN_END_Y,
     VAL_CHEEP_SPAWN_Y,
+
+    VAL_BASS_EAT = 0,
+    VAL_BASS_DIVE,
+    VAL_BASS_FRAME,
 };
 
 #define FLG_CHEEP_ACTIVE CUSTOM_FLAG(0)
@@ -24,6 +29,9 @@ enum {
 #define FLG_CHEEP_JUMP CUSTOM_FLAG(3)
 #define FLG_CHEEP_7_3 CUSTOM_FLAG(4)
 #define FLG_CHEEP_CAN_SPAWN CUSTOM_FLAG(5)
+
+#define FLG_BASS_SWIM CUSTOM_FLAG(0)
+#define FLG_BASS_ATTACK CUSTOM_FLAG(1)
 
 static void move_cheep(GameActor* actor, Fixed angle) {
     actor->vel.x = Fmul(VAL(actor, CHEEP_SPEED), Fcos(angle));
@@ -646,4 +654,187 @@ const ActorTable TAB_CHEEP_GREEN = {
     .draw = draw_green,
     .draw_dead = draw_dead_green,
     .collide = collide,
+};
+
+/* =========
+   BOSS BASS
+   ========= */
+
+static void load_bass() {
+    load_sprite_num("enemies/bass/%u", 2, AKL_NEVER);
+    load_sprite_num("enemies/bass/open/%u", 2, AKL_NEVER);
+    load_sprite("enemies/bass/dead", AKL_NEVER);
+    load_sound("kick", AKL_NEVER);
+    load_actor(ACT_POINTS);
+}
+
+static void create_bass(GameActor* actor) {
+    actor->box.start.x = Int2Fx(-23);
+    actor->box.start.y = Int2Fx(-32);
+    actor->box.end.x = Int2Fx(24);
+    actor->box.end.y = Int2Fx(32);
+
+    actor->depth = 65535;
+
+    VAL(actor, BASS_EAT) = NULL_ACTOR;
+}
+
+static void tick_bass(GameActor* actor) {
+    VAL(actor, BASS_FRAME) += 2;
+
+    GameActor* nearest = NULL;
+    const Fixed lend = levelinfo()->size.x - Int2Fx(1000);
+    for (PlayerID i = 0, n = gamecontext()->num_players; i < n; i++) {
+        const GamePlayer* player = get_player(i);
+        if (player == NULL)
+            continue;
+
+        GameActor* pawn = get_actor(player->actor);
+        if (pawn == NULL || pawn->type != ACT_PLAYER || pawn->pos.x >= lend || get_actor(VAL(pawn, PLAYER_WARP)) != NULL
+            || ANY_FLAG(pawn, FLG_PLAYER_WARP_OUT))
+        {
+            continue;
+        }
+
+        if (nearest == NULL || nearest->pos.x < pawn->pos.x)
+            nearest = pawn;
+    }
+
+    VAL_TICK(actor, BASS_EAT);
+
+    if (!ANY_FLAG(actor, FLG_BASS_SWIM)) {
+        actor->vel.y += 19005;
+
+        const GameActor* water = get_actor(gamestate()->water);
+        if (water != NULL && (actor->pos.y + Int2Fx(16)) > water->pos.y) {
+            if (actor->vel.y >= Int2Fx(4))
+                create_actor(ACT_WATER_SPLASH, Vadd(actor->pos, (FVec2){Fx0, Int2Fx(16)}));
+            FLAG_ON(actor, FLG_BASS_SWIM);
+        }
+    }
+
+    if (ANY_FLAG(actor, FLG_BASS_SWIM)) {
+        FLAG_OFF(actor, FLG_BASS_ATTACK);
+        VAL_TICK(actor, BASS_DIVE);
+
+        if ((nearest == NULL || actor->pos.x > (nearest->pos.x + Int2Fx(64))) && actor->vel.x > Int2Fx(-7))
+            actor->vel.x = Fmax(actor->vel.x - 21845, Int2Fx(-7));
+        if (nearest != NULL) {
+            if (actor->pos.x < (nearest->pos.x - Int2Fx(64)) && actor->vel.x < Int2Fx(7))
+                actor->vel.x = Fmin(actor->vel.x + 21845, Int2Fx(7));
+
+            const Fixed ny = nearest->pos.y - Int2Fx(30);
+            if (actor->pos.y < ny)
+                actor->vel.y += FxHalf;
+            if (actor->pos.y > ny)
+                actor->vel.y -= FxHalf;
+        }
+
+        if (actor->vel.y < Fx0)
+            actor->vel.y = Fmin(actor->vel.y + 16384, Fx0);
+        if (actor->vel.y > Fx0)
+            actor->vel.y = Fmax(actor->vel.y - 16384, Fx0);
+
+        const GameActor* water = get_actor(gamestate()->water);
+        if (water == NULL || (actor->pos.y + Int2Fx(16)) <= water->pos.y)
+            FLAG_OFF(actor, FLG_BASS_SWIM);
+    }
+
+    if (!ANY_FLAG(actor, FLG_BASS_ATTACK) && VAL(actor, BASS_EAT) <= 0 && nearest != NULL
+        && ((ANY_FLAG(actor, FLG_X_FLIP) && nearest->pos.x > (actor->pos.x - Int2Fx(128))
+                && nearest->pos.x < actor->pos.x)
+            || (!ANY_FLAG(actor, FLG_X_FLIP) && nearest->pos.x < (actor->pos.x + Int2Fx(128))
+                && nearest->pos.x > actor->pos.x)))
+    {
+        const Fixed vx = Fabs(actor->vel.x);
+        if (vx > Fx1) {
+            FLAG_ON(actor, FLG_BASS_ATTACK);
+
+            const GameActor* water = get_actor(gamestate()->water);
+            if (ANY_FLAG(actor, FLG_BASS_SWIM) && (VAL(actor, BASS_DIVE) <= 0 || actor->vel.y < Int2Fx(-6))
+                && water != NULL && nearest->pos.y < water->pos.y && actor->pos.y < water->pos.y && vx > Int2Fx(2))
+            {
+                actor->vel.y = -425984;
+                VAL(actor, BASS_DIVE) = 30;
+            }
+        }
+    }
+
+    if (actor->vel.x < Fx0)
+        FLAG_ON(actor, FLG_X_FLIP);
+    if (actor->vel.x > Fx0)
+        FLAG_OFF(actor, FLG_X_FLIP);
+
+    move_actor(actor, Vadd(actor->pos, actor->vel));
+}
+
+static void draw_bass(const GameActor* actor) {
+    batch_reset();
+    draw_actor(actor,
+        fmt((ANY_FLAG(actor, FLG_BASS_ATTACK) && VAL(actor, BASS_EAT) <= 0) ? "enemies/bass/open/%i"
+                                                                            : "enemies/bass/%i",
+            (VAL(actor, BASS_FRAME) / 5) % 2),
+        FALSE);
+}
+
+static void draw_dead_bass(const GameActor* actor) {
+    batch_reset();
+    draw_actor(actor, "enemies/bass/dead", FALSE);
+}
+
+static void collide_bass(GameActor* actor, GameActor* from) {
+    switch (from->type) {
+    default:
+        break;
+
+    case ACT_PLAYER: {
+        if (VAL(from, PLAYER_STARMAN) > 0) {
+            player_starman(from, actor);
+            break;
+        }
+
+        if (!ANY_FLAG(actor, FLG_BASS_ATTACK) || VAL(actor, BASS_EAT) > 0
+            || (ANY_FLAG(actor, FLG_X_FLIP) && actor->pos.x <= from->pos.x)
+            || (!ANY_FLAG(actor, FLG_X_FLIP) && actor->pos.x >= from->pos.x)
+            || from->pos.y <= (actor->pos.y + Int2Fx(8)) || (from->pos.y - Int2Fx(30)) >= (actor->pos.y + Int2Fx(24)))
+        {
+            break;
+        }
+
+        GameActor* dead = kill_player(from);
+        if (dead != NULL)
+            FLAG_OFF(dead, FLG_VISIBLE);
+
+        VAL(actor, BASS_EAT) = 50;
+        break;
+    }
+
+    case ACT_KOOPA_SHELL:
+    case ACT_BUZZY_SHELL:
+    case ACT_CODER_CLONE_RUN:
+        hit_shell(actor, from);
+        break;
+
+    case ACT_FIREBALL_PROJECTILE:
+        hit_fireball(actor, from, 100);
+        break;
+    case ACT_BEETROOT_PROJECTILE:
+        hit_beetroot(actor, from, 100);
+        break;
+    case ACT_HAMMER_PROJECTILE:
+        hit_hammer(actor, from, 100);
+        break;
+    case ACT_BULLET_PROJECTILE:
+        hit_bullet(actor, from, 100);
+        break;
+    }
+}
+
+const ActorTable TAB_BOSS_BASS = {
+    .load = load_bass,
+    .create = create_bass,
+    .tick = tick_bass,
+    .draw = draw_bass,
+    .draw_dead = draw_dead_bass,
+    .collide = collide_bass,
 };

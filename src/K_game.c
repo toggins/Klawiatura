@@ -762,12 +762,10 @@ static void load_level(TinyHash key) {
             yyjson_val* jvalue = yyjson_arr_get(jvalues, j);
 
             const ActorValue idx = (ActorValue)yyjson_get_uint(yyjson_arr_get(jvalue, 0));
-            if (idx < 0 || idx >= MAX_VALUES) {
+            if (idx < 0 || idx >= MAX_VALUES)
                 WTF("Invalid value index %i for actor %" SDL_PRIu64 " type %u", idx, i, type);
-                continue;
-            }
-
-            actor->values[idx] = (ActorValue)yyjson_get_sint(yyjson_arr_get(jvalue, 1));
+            else
+                actor->values[idx] = (ActorValue)yyjson_get_sint(yyjson_arr_get(jvalue, 1));
         }
 
         actor->flags |= yyjson_get_uint(yyjson_obj_get(jval2, "flags"));

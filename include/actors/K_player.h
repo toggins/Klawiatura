@@ -46,6 +46,6 @@ enum {
 #define FLG_PLAYER_DUCK_STUCK CUSTOM_FLAG(9)
 
 Bool hit_player(GameActor*);
-void kill_player(GameActor*);
+GameActor* kill_player(GameActor*);
 void grow_player(GameActor*, GameActor*, PlayerPowerup);
 void player_starman(GameActor*, GameActor*);
