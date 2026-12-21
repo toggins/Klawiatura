@@ -682,6 +682,11 @@ static void create_bass(GameActor* actor) {
 static void tick_bass(GameActor* actor) {
     VAL(actor, BASS_FRAME) += 2;
 
+    const GameState* game_state = gamestate();
+    const GameActor* hazard = get_actor(game_state->hazard);
+    if (hazard != NULL && hazard->type == ACT_WAVING_LEVEL)
+        move_actor(actor, Vadd(actor->pos, Vsub(hazard->pos, hazard->last_pos)));
+
     GameActor* nearest = NULL;
     const Fixed lend = levelinfo()->size.x - Int2Fx(1000);
     for (PlayerID i = 0, n = gamecontext()->num_players; i < n; i++) {
@@ -702,14 +707,16 @@ static void tick_bass(GameActor* actor) {
 
     VAL_TICK(actor, BASS_EAT);
 
+    const GameActor* water = get_actor(game_state->water);
+
     if (!ANY_FLAG(actor, FLG_BASS_SWIM)) {
         actor->vel.y += 19005;
 
-        const GameActor* water = get_actor(gamestate()->water);
         if (water != NULL && (actor->pos.y + Int2Fx(16)) > water->pos.y) {
+            FLAG_ON(actor, FLG_BASS_SWIM);
+
             if (actor->vel.y >= Int2Fx(4))
                 create_actor(ACT_WATER_SPLASH, Vadd(actor->pos, (FVec2){Fx0, Int2Fx(16)}));
-            FLAG_ON(actor, FLG_BASS_SWIM);
         }
     }
 
@@ -726,7 +733,7 @@ static void tick_bass(GameActor* actor) {
             const Fixed ny = nearest->pos.y - Int2Fx(30);
             if (actor->pos.y < ny)
                 actor->vel.y += FxHalf;
-            if (actor->pos.y > ny)
+            if (actor->pos.y > ny && water != NULL && actor->pos.y > water->pos.y)
                 actor->vel.y -= FxHalf;
         }
 
@@ -735,7 +742,6 @@ static void tick_bass(GameActor* actor) {
         if (actor->vel.y > Fx0)
             actor->vel.y = Fmax(actor->vel.y - 16384, Fx0);
 
-        const GameActor* water = get_actor(gamestate()->water);
         if (water == NULL || (actor->pos.y + Int2Fx(16)) <= water->pos.y)
             FLAG_OFF(actor, FLG_BASS_SWIM);
     }
@@ -750,7 +756,6 @@ static void tick_bass(GameActor* actor) {
         if (vx > Fx1) {
             FLAG_ON(actor, FLG_BASS_ATTACK);
 
-            const GameActor* water = get_actor(gamestate()->water);
             if (ANY_FLAG(actor, FLG_BASS_SWIM) && (VAL(actor, BASS_DIVE) <= 0 || actor->vel.y < Int2Fx(-6))
                 && water != NULL && nearest->pos.y < water->pos.y && actor->pos.y < water->pos.y && vx > Int2Fx(2))
             {
