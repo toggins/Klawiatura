@@ -330,16 +330,15 @@ void end_replay() {
 }
 
 const GameInput* read_replay() {
-    if (replay_chat_offset < TinyDLength(replay_chat)) {
-        while (TRUE) {
-            const ReplayChatMessage* chat = &replay_chat[replay_chat_offset];
-            if (gamestate()->time < chat->frame)
-                break;
+    const size_t num_chat = TinyDLength(replay_chat);
+    while (replay_chat_offset < num_chat) {
+        const ReplayChatMessage* chat = &replay_chat[replay_chat_offset];
+        if (gamestate()->time < chat->frame)
+            break;
 
-            if (CLIENT.show_user_messages && chat->from >= 0 && chat->from < gamecontext()->num_players)
-                chat_message(fmt("%s: %s", get_player_name(chat->from), chat->message), B_U4_RGB(200, 200, 255));
-            ++replay_chat_offset;
-        }
+        if (CLIENT.show_user_messages && chat->from >= 0 && chat->from < gamecontext()->num_players)
+            chat_message(fmt("%s: %s", get_player_name(chat->from), chat->message), B_U4_RGB(200, 200, 255));
+        ++replay_chat_offset;
     }
 
     if (SDL_TellIO(replay_game) >= SDL_GetIOSize(replay_game))
