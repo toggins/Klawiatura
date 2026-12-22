@@ -688,7 +688,7 @@ static void tick_bass(GameActor* actor) {
         move_actor(actor, Vadd(actor->pos, Vsub(hazard->pos, hazard->last_pos)));
 
     GameActor* nearest = NULL;
-    const Fixed lend = levelinfo()->size.x - Int2Fx(1000);
+    const Fixed lend = levelinfo()->size.x - Int2Fx(1200);
     for (PlayerID i = 0, n = gamecontext()->num_players; i < n; i++) {
         const GamePlayer* player = get_player(i);
         if (player == NULL)
