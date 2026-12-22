@@ -114,7 +114,7 @@ static void tick_spawner(GameActor* actor) {
         return;
 
     const PlayerID num_players = gamecontext()->num_players;
-    if (get_num_actors(ACT_FUZZY) >= ((ActorID)num_players * 6))
+    if (get_num_actors(ACT_FUZZY) >= ((ActorID)num_players * 4))
         return;
 
     FVec2 fpos = (FVec2){(actor->vel.x <= Fx0) ? FxLower : FxUpper, (actor->vel.y <= Fx0) ? FxLower : FxUpper};
