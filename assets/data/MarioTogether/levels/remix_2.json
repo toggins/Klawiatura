@@ -1156,116 +1156,6 @@
         {
             "def": "Stage Block",
             "sprite": "tiles/block/stage",
-            "pos": [2624, 192, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2592, 192, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2560, 192, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2656, 192, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, 160, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, 192, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2688, 192, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, 128, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, 96, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, 64, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, 32, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, 0, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -32, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -64, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -96, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -128, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -160, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -192, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -224, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -256, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -288, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2720, -320, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
             "pos": [2752, 416, 20]
         },
         {
@@ -1322,11 +1212,6 @@
             "def": "Stage Block",
             "sprite": "tiles/block/stage",
             "pos": [2848, 480, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [2528, 192, 20]
         },
         {
             "def": "Stage Block",
@@ -1986,11 +1871,6 @@
         {
             "def": "Stage Block",
             "sprite": "tiles/block/stage",
-            "pos": [4352, 416, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
             "pos": [4352, 448, 20]
         },
         {
@@ -2041,11 +1921,6 @@
         {
             "def": "Stage Block",
             "sprite": "tiles/block/stage",
-            "pos": [4384, 416, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
             "pos": [4384, 448, 20]
         },
         {
@@ -2092,11 +1967,6 @@
             "def": "Stage Block",
             "sprite": "tiles/block/stage",
             "pos": [4416, 448, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [4416, 416, 20]
         },
         {
             "def": "Stage Block",
@@ -2616,7 +2486,7 @@
         {
             "def": "Forest",
             "sprite": "scenery/forest",
-            "pos": [5727, 408, 60]
+            "pos": [5727, 409, 60]
         },
         {
             "def": "Stage Block",
@@ -5911,11 +5781,6 @@
         {
             "def": "Stage Block",
             "sprite": "tiles/block/stage",
-            "pos": [5856, 352, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
             "pos": [5856, 384, 20]
         },
         {
@@ -6136,16 +6001,6 @@
         {
             "def": "Stage Block",
             "sprite": "tiles/block/stage",
-            "pos": [1728, 320, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [1728, 288, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
             "pos": [1728, 256, 20]
         },
         {
@@ -6212,16 +6067,6 @@
             "def": "Stage Block",
             "sprite": "tiles/block/stage",
             "pos": [1696, 256, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [1696, 288, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [1696, 320, 20]
         },
         {
             "def": "Stage Block",
@@ -6367,26 +6212,6 @@
             "def": "Bridge Purple",
             "sprite": "tiles/bridge/purple",
             "pos": [2048, 352, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [7744, 224, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [7776, 224, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [7808, 224, 20]
-        },
-        {
-            "def": "Stage Block",
-            "sprite": "tiles/block/stage",
-            "pos": [7840, 224, 20]
         },
         {
             "def": "Stage Block",
@@ -6767,6 +6592,146 @@
             "def": "Bridge Purple",
             "sprite": "tiles/bridge/purple",
             "pos": [10496, 416, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2560, 224, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2592, 224, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2624, 224, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2656, 224, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2688, 224, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2496, 352, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2496, 384, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2496, 416, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2496, 448, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2496, 480, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2496, 512, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2496, 544, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [2496, 576, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [10848, 384, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [10848, 352, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [10816, 352, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [10784, 352, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [10784, 384, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [10816, 384, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [11040, 352, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [10880, 384, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [10880, 352, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [11008, 352, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [11008, 384, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [11040, 384, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [4320, 384, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [4320, 352, 20]
+        },
+        {
+            "def": "Stage Block",
+            "sprite": "tiles/block/stage",
+            "pos": [5856, 352, 20]
         }
     ],
     "collisions": [
@@ -7009,28 +6974,6 @@
                 [77, 23, 1],
                 [77, 22, 1],
                 [77, 21, 1],
-                [83, 16, 1],
-                [82, 16, 1],
-                [81, 16, 1],
-                [84, 16, 1],
-                [86, 15, 1],
-                [86, 16, 1],
-                [85, 16, 1],
-                [86, 14, 1],
-                [86, 13, 1],
-                [86, 12, 1],
-                [86, 11, 1],
-                [86, 10, 1],
-                [86, 9, 1],
-                [86, 8, 1],
-                [86, 7, 1],
-                [86, 6, 1],
-                [86, 5, 1],
-                [86, 4, 1],
-                [86, 3, 1],
-                [86, 2, 1],
-                [86, 1, 1],
-                [86, 0, 1],
                 [87, 23, 1],
                 [87, 24, 1],
                 [87, 25, 1],
@@ -7043,7 +6986,6 @@
                 [90, 24, 1],
                 [90, 23, 1],
                 [90, 25, 1],
-                [80, 16, 1],
                 [77, 24, 1],
                 [77, 25, 1],
                 [77, 26, 1],
@@ -7173,7 +7115,6 @@
                 [109, 16, 1],
                 [110, 16, 1],
                 [136, 23, 1],
-                [137, 23, 1],
                 [137, 24, 1],
                 [137, 25, 1],
                 [137, 26, 1],
@@ -7184,7 +7125,6 @@
                 [136, 26, 1],
                 [136, 25, 1],
                 [136, 24, 1],
-                [138, 23, 1],
                 [138, 24, 1],
                 [138, 25, 1],
                 [138, 26, 1],
@@ -7195,7 +7135,6 @@
                 [139, 26, 1],
                 [139, 25, 1],
                 [139, 24, 1],
-                [139, 23, 1],
                 [154, 23, 1],
                 [155, 23, 1],
                 [157, 25, 1],
@@ -7922,7 +7861,6 @@
                 [185, 24, 1],
                 [186, 24, 1],
                 [187, 24, 1],
-                [184, 21, 1],
                 [184, 22, 1],
                 [184, 23, 1],
                 [152, 20, 1],
@@ -7967,8 +7905,6 @@
                 [146, 26, 1],
                 [146, 27, 1],
                 [146, 28, 1],
-                [55, 20, 1],
-                [55, 19, 1],
                 [55, 18, 1],
                 [55, 17, 1],
                 [55, 16, 1],
@@ -7983,8 +7919,6 @@
                 [54, 16, 1],
                 [54, 17, 1],
                 [54, 18, 1],
-                [54, 19, 1],
-                [54, 20, 1],
                 [61, 28, 1],
                 [61, 27, 1],
                 [61, 26, 1],
@@ -8013,10 +7947,6 @@
                 [63, 24, 1],
                 [63, 23, 1],
                 [63, 22, 1],
-                [243, 17, 1],
-                [244, 17, 1],
-                [245, 17, 1],
-                [246, 17, 1],
                 [246, 16, 1],
                 [246, 15, 1],
                 [246, 14, 1],
@@ -8082,7 +8012,35 @@
                 [220, 22, 1],
                 [220, 21, 1],
                 [212, 21, 1],
-                [212, 22, 1]
+                [212, 22, 1],
+                [81, 17, 1],
+                [82, 17, 1],
+                [83, 17, 1],
+                [84, 17, 1],
+                [85, 17, 1],
+                [79, 21, 1],
+                [79, 22, 1],
+                [79, 23, 1],
+                [79, 24, 1],
+                [79, 25, 1],
+                [79, 26, 1],
+                [79, 27, 1],
+                [79, 28, 1],
+                [340, 22, 1],
+                [340, 21, 1],
+                [339, 21, 1],
+                [338, 21, 1],
+                [338, 22, 1],
+                [339, 22, 1],
+                [346, 21, 1],
+                [341, 22, 1],
+                [341, 21, 1],
+                [345, 21, 1],
+                [345, 22, 1],
+                [346, 22, 1],
+                [136, 22, 1],
+                [136, 21, 1],
+                [184, 21, 1]
             ]
         },
         {
@@ -8274,40 +8232,40 @@
         {
             "def": "Item Block",
             "id": 24,
-            "pos": [2688, 96],
+            "pos": [2623, 105],
             "values": [[1, 28]]
         },
         {
             "def": "Item Block",
             "id": 24,
-            "pos": [2656, 96],
+            "pos": [2655, 105],
             "values": [[1, 21]]
         },
         {
             "def": "Item Block",
             "id": 24,
-            "pos": [2624, 96],
+            "pos": [2591, 105],
             "values": [[1, 21]]
         },
         {
             "def": "Coin",
             "id": 20,
-            "pos": [2592, 320]
+            "pos": [2624, 320]
         },
         {
             "def": "Coin",
             "id": 20,
-            "pos": [2592, 352]
+            "pos": [2624, 352]
         },
         {
             "def": "Coin",
             "id": 20,
-            "pos": [2592, 384]
+            "pos": [2624, 384]
         },
         {
             "def": "Coin",
             "id": 20,
-            "pos": [2592, 416]
+            "pos": [2624, 416]
         },
         {
             "def": "Bush",
@@ -8346,15 +8304,9 @@
             "flags": 516
         },
         {
-            "def": "Paratroopa",
-            "id": 84,
-            "pos": [4500, 203],
-            "flags": 516
-        },
-        {
             "def": "Bush",
             "id": 17,
-            "pos": [4320, 389]
+            "pos": [4288, 325]
         },
         {
             "def": "Bush",
@@ -8364,56 +8316,38 @@
         {
             "def": "Item Block",
             "id": 24,
-            "pos": [5696, 160],
+            "pos": [5696, 170],
             "values": [[1, 21]]
         },
         {
             "def": "Item Block",
             "id": 24,
-            "pos": [5664, 160],
+            "pos": [5664, 170],
             "values": [[1, 21]]
         },
         {
             "def": "Item Block",
             "id": 24,
-            "pos": [5632, 160],
+            "pos": [5728, 170],
             "values": [[1, 21]]
         },
         {
             "def": "Item Block",
             "id": 24,
-            "pos": [5824, 160],
+            "pos": [5824, 170],
             "values": [[1, 28]]
         },
         {
             "def": "Item Block",
             "id": 24,
-            "pos": [5856, 160],
+            "pos": [5760, 170],
             "values": [[1, 21]]
         },
         {
             "def": "Item Block",
             "id": 24,
-            "pos": [5792, 160],
+            "pos": [5792, 170],
             "values": [[1, 21]]
-        },
-        {
-            "def": "Spiny",
-            "id": 74,
-            "pos": [5744, 349],
-            "flags": 4
-        },
-        {
-            "def": "Spiny",
-            "id": 74,
-            "pos": [5648, 349],
-            "flags": 4
-        },
-        {
-            "def": "Paratroopa",
-            "id": 84,
-            "pos": [5453, 237],
-            "flags": 384
         },
         {
             "def": "Checkpoint",
@@ -8558,25 +8492,13 @@
         {
             "def": "Paratroopa",
             "id": 84,
-            "pos": [10044, 266],
+            "pos": [10157, 269],
             "flags": 516
         },
         {
             "def": "Paratroopa",
             "id": 84,
-            "pos": [10165, 283],
-            "flags": 516
-        },
-        {
-            "def": "Paratroopa",
-            "id": 84,
-            "pos": [10381, 271],
-            "flags": 516
-        },
-        {
-            "def": "Paratroopa",
-            "id": 84,
-            "pos": [10503, 269],
+            "pos": [10509, 269],
             "flags": 516
         },
         {
@@ -8677,7 +8599,7 @@
         {
             "def": "Bush",
             "id": 17,
-            "pos": [5824, 325]
+            "pos": [5792, 325]
         },
         {
             "def": "Spiny",
@@ -8872,7 +8794,7 @@
         {
             "def": "Hidden Block",
             "id": 24,
-            "pos": [11008, 352],
+            "pos": [10944, 352],
             "values": [
                 [0, 0],
                 [1, 149]
@@ -8912,7 +8834,7 @@
         {
             "def": "Goomba",
             "id": 37,
-            "pos": [2543, 191],
+            "pos": [2575, 223],
             "flags": 4
         },
         {
@@ -8947,7 +8869,7 @@
         {
             "def": "Hidden Block",
             "id": 24,
-            "pos": [10976, 352],
+            "pos": [10912, 352],
             "values": [
                 [0, 0],
                 [1, 21]
@@ -8957,7 +8879,7 @@
         {
             "def": "Hidden Block",
             "id": 24,
-            "pos": [11040, 352],
+            "pos": [10976, 352],
             "values": [
                 [0, 0],
                 [1, 21]
@@ -9255,6 +9177,24 @@
             "def": "Coin",
             "id": 20,
             "pos": [7136, 192]
+        },
+        {
+            "def": "Spiny",
+            "id": 74,
+            "pos": [5712, 349],
+            "flags": 4
+        },
+        {
+            "def": "Spiny",
+            "id": 74,
+            "pos": [5616, 349],
+            "flags": 4
+        },
+        {
+            "def": "Spiny",
+            "id": 74,
+            "pos": [5520, 349],
+            "flags": 4
         }
     ]
 }

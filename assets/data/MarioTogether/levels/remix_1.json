@@ -1026,11 +1026,6 @@
         {
             "def": "Brown Block",
             "sprite": "tiles/block/brown",
-            "pos": [3552, 288, 20]
-        },
-        {
-            "def": "Brown Block",
-            "sprite": "tiles/block/brown",
             "pos": [3520, 288, 20]
         },
         {
@@ -3736,26 +3731,6 @@
         {
             "def": "Blue Block",
             "sprite": "tiles/block/blue",
-            "pos": [1504, 1408, 20]
-        },
-        {
-            "def": "Blue Block",
-            "sprite": "tiles/block/blue",
-            "pos": [1504, 1376, 20]
-        },
-        {
-            "def": "Blue Block",
-            "sprite": "tiles/block/blue",
-            "pos": [1504, 1344, 20]
-        },
-        {
-            "def": "Blue Block",
-            "sprite": "tiles/block/blue",
-            "pos": [1504, 1312, 20]
-        },
-        {
-            "def": "Blue Block",
-            "sprite": "tiles/block/blue",
             "pos": [1408, 1408, 20]
         },
         {
@@ -3921,11 +3896,6 @@
         {
             "def": "Blue Spike",
             "sprite": "tiles/spike/blue",
-            "pos": [1504, 1280, 20]
-        },
-        {
-            "def": "Blue Spike",
-            "sprite": "tiles/spike/blue",
             "pos": [1632, 1280, 20]
         },
         {
@@ -3942,16 +3912,6 @@
             "def": "Blue Block",
             "sprite": "tiles/block/blue",
             "pos": [1856, 1312, 20]
-        },
-        {
-            "def": "Blue Block",
-            "sprite": "tiles/block/blue",
-            "pos": [1728, 1120, 20]
-        },
-        {
-            "def": "Blue Block",
-            "sprite": "tiles/block/blue",
-            "pos": [1792, 1120, 20]
         },
         {
             "def": "Blue Block",
@@ -5920,16 +5880,6 @@
         {
             "def": "Blue Spike",
             "sprite": "tiles/spike/blue",
-            "pos": [1728, 1088, 20]
-        },
-        {
-            "def": "Blue Spike",
-            "sprite": "tiles/spike/blue",
-            "pos": [1792, 1088, 20]
-        },
-        {
-            "def": "Blue Spike",
-            "sprite": "tiles/spike/blue",
             "pos": [1984, 1056, 20]
         },
         {
@@ -5951,11 +5901,6 @@
             "def": "Blue Spike",
             "sprite": "tiles/spike/blue",
             "pos": [2304, 1088, 20]
-        },
-        {
-            "def": "Blue Spike",
-            "sprite": "tiles/spike/blue",
-            "pos": [4576, 1376, 20]
         },
         {
             "def": "Blue Block",
@@ -6031,6 +5976,126 @@
             "def": "Blue Block",
             "sprite": "tiles/block/blue",
             "pos": [480, 1376, 20]
+        },
+        {
+            "def": "Blue Spike",
+            "sprite": "tiles/spike/blue",
+            "pos": [1600, 1280, 20]
+        },
+        {
+            "def": "Blue Spike",
+            "sprite": "tiles/spike/blue",
+            "pos": [1568, 1280, 20]
+        },
+        {
+            "def": "Pipe Purple Middle",
+            "sprite": "tiles/pipe/purple/v1",
+            "pos": [1824, 800, 20]
+        },
+        {
+            "def": "Pipe Purple Middle",
+            "sprite": "tiles/pipe/purple/v1",
+            "pos": [1824, 768, 20]
+        },
+        {
+            "def": "Pipe Purple Middle",
+            "sprite": "tiles/pipe/purple/v1",
+            "pos": [1824, 736, 20]
+        },
+        {
+            "def": "Pipe Purple Middle",
+            "sprite": "tiles/pipe/purple/v1",
+            "pos": [2336, 864, 20]
+        },
+        {
+            "def": "Pipe Purple Middle",
+            "sprite": "tiles/pipe/purple/v1",
+            "pos": [2336, 832, 20]
+        },
+        {
+            "def": "Pipe Purple Middle",
+            "sprite": "tiles/pipe/purple/v1",
+            "pos": [2336, 800, 20]
+        },
+        {
+            "def": "Pipe Purple Middle",
+            "sprite": "tiles/pipe/purple/v1",
+            "pos": [2496, 928, 20]
+        },
+        {
+            "def": "Pipe Purple Middle",
+            "sprite": "tiles/pipe/purple/v1",
+            "pos": [2496, 896, 20]
+        },
+        {
+            "def": "Pipe Purple Middle",
+            "sprite": "tiles/pipe/purple/v1",
+            "pos": [2496, 864, 20]
+        },
+        {
+            "def": "Blue Block",
+            "sprite": "tiles/block/blue",
+            "pos": [3680, 1376, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2144, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 480, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 544, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 576, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 608, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 640, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 672, 20]
+        },
+        {
+            "def": "Blue Block",
+            "sprite": "tiles/block/blue",
+            "pos": [3712, 1376, 20]
+        },
+        {
+            "def": "Blue Block",
+            "sprite": "tiles/block/blue",
+            "pos": [3712, 1408, 20]
+        },
+        {
+            "def": "Blue Spike",
+            "sprite": "tiles/spike/blue",
+            "pos": [4576, 1344, 20]
+        },
+        {
+            "def": "Blue Block",
+            "sprite": "tiles/block/blue",
+            "pos": [4576, 1376, 20]
         }
     ],
     "collisions": [
@@ -6213,7 +6278,6 @@
                 [35, 23, 1],
                 [35, 24, 1],
                 [113, 19, 1],
-                [112, 19, 1],
                 [111, 19, 1],
                 [0, 10, 1],
                 [0, 11, 1],
@@ -6719,10 +6783,6 @@
                 [47, 52, 1],
                 [47, 53, 1],
                 [47, 54, 1],
-                [48, 54, 1],
-                [48, 53, 1],
-                [48, 52, 1],
-                [48, 51, 1],
                 [45, 54, 1],
                 [44, 54, 1],
                 [43, 54, 1],
@@ -6756,13 +6816,10 @@
                 [50, 51, 1],
                 [52, 51, 1],
                 [54, 51, 1],
-                [48, 50, 128],
                 [52, 50, 128],
                 [56, 51, 1],
                 [58, 51, 1],
                 [59, 51, 1],
-                [55, 45, 1],
-                [57, 45, 1],
                 [62, 51, 1],
                 [64, 51, 1],
                 [66, 51, 1],
@@ -7009,14 +7066,11 @@
                 [65, 44, 1],
                 [72, 51, 1],
                 [51, 51, 1],
-                [55, 44, 128],
-                [57, 44, 128],
                 [63, 43, 128],
                 [65, 43, 128],
                 [69, 44, 128],
                 [71, 44, 128],
                 [73, 44, 128],
-                [144, 53, 128],
                 [144, 54, 1],
                 [10, 47, 128],
                 [8, 47, 1],
@@ -7027,7 +7081,22 @@
                 [7, 54, 1],
                 [6, 54, 1],
                 [5, 54, 1],
-                [16, 53, 1]
+                [16, 53, 1],
+                [51, 50, 128],
+                [50, 50, 128],
+                [116, 53, 1],
+                [68, 16, 1],
+                [0, 25, 1],
+                [0, 26, 1],
+                [0, 27, 1],
+                [0, 28, 1],
+                [0, 29, 1],
+                [0, 30, 1],
+                [0, 31, 1],
+                [117, 53, 1],
+                [117, 54, 1],
+                [144, 52, 128],
+                [144, 53, 1]
             ]
         },
         {
@@ -7093,7 +7162,13 @@
                 [34, 22, 1],
                 [34, 21, 1],
                 [34, 20, 1],
-                [34, 19, 1]
+                [34, 19, 1],
+                [26, 16, 1],
+                [26, 15, 1],
+                [26, 14, 1],
+                [34, 18, 1],
+                [34, 17, 1],
+                [34, 16, 1]
             ]
         },
         {
@@ -7144,7 +7219,10 @@
                 [40, 19, 1],
                 [40, 18, 1],
                 [40, 17, 1],
-                [40, 16, 1]
+                [40, 16, 1],
+                [5, 19, 1],
+                [5, 18, 1],
+                [5, 17, 1]
             ]
         },
         {
