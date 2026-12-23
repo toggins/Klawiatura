@@ -158,7 +158,8 @@ dont_change:
                 }
             }
 
-            if (kb_pressed(KB_SHOW_HUD)) {
+            if (kb_pressed(KB_SHOW_HUD) && (current_screen != SCR_EDITOR || BINDS[KB_SHOW_HUD].key != SDL_SCANCODE_F1))
+            {
                 CLIENT.show_hud = !CLIENT.show_hud;
                 if (CLIENT.show_hud)
                     chat_message(LFMT("chat.show_hud_on"), B_U4_GREEN);
