@@ -1,0 +1,1359 @@
+{
+    "label": "hud.level.remix_6",
+    "tracks": [{ "track": "ta_mt_wickedness" }, { "track": "ta_mt_wickedness" }],
+    "warps": ["remix_secret_5"],
+    "secrets": ["hud.secret.remix_secret_5"],
+    "size": [12000, 1440],
+    "bounds": [0, 0, 12000, 1440],
+    "backdrops": [
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [624, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [-16, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [16, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [48, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [80, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [112, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [144, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [176, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [208, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [240, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [272, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [304, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [336, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [368, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [400, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [432, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [464, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [496, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [528, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [560, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [592, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [656, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [688, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [720, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [752, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [784, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [816, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [848, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [880, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [912, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [944, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [976, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1008, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1040, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1072, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1104, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1136, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1168, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1200, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1232, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1264, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1296, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1328, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1360, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1392, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1424, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1456, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1488, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1520, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1552, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1584, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1616, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1648, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1680, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1712, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1744, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1776, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1808, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1840, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1872, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1904, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1936, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [1968, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2000, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2032, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2064, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2096, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2128, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2160, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2192, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2224, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2256, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2288, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2320, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2352, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2384, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2416, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2448, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2480, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2512, 416, 20]
+        },
+        {
+            "def": "Tanks Ground",
+            "sprite": "markers/tanks_ground",
+            "pos": [2544, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 448, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 480, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 448, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [2560, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 544, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 576, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 608, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 640, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 672, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 704, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 736, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 768, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 800, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 832, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 864, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 896, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 928, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 960, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 992, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1024, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1056, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1088, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1120, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1152, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1184, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1216, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1248, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1280, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1312, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1344, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1376, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 1408, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -32, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, -320, 20]
+        },
+        {
+            "def": "Pipe Green Top",
+            "sprite": "tiles/pipe/green/v0",
+            "pos": [2208, 352, 20],
+            "colors": [
+                [148, 138, 138, 255],
+                [148, 138, 138, 255],
+                [148, 138, 138, 255],
+                [148, 138, 138, 255]
+            ]
+        },
+        {
+            "def": "Gradient Background",
+            "pos": [0, -1, 200],
+            "size": [2560, 437],
+            "colors": [
+                [8, 8, 8, 255],
+                [8, 8, 8, 255],
+                [49, 49, 49, 255],
+                [49, 49, 49, 255]
+            ]
+        },
+        {
+            "def": "Tank Middle",
+            "sprite": "tiles/tank/h/1",
+            "pos": [288, 352, 20]
+        },
+        {
+            "def": "Tank Middle",
+            "sprite": "tiles/tank/h/1",
+            "pos": [320, 352, 20]
+        },
+        {
+            "def": "Tank Middle",
+            "sprite": "tiles/tank/h/1",
+            "pos": [352, 352, 20]
+        },
+        {
+            "def": "Tank Right",
+            "sprite": "tiles/tank/h/2",
+            "pos": [384, 320, 20]
+        },
+        {
+            "def": "Tank Right",
+            "sprite": "tiles/tank/h/2",
+            "pos": [384, 352, 20]
+        },
+        {
+            "def": "Tank Middle",
+            "sprite": "tiles/tank/h/1",
+            "pos": [256, 352, 20]
+        },
+        {
+            "def": "Tank Slope Left",
+            "sprite": "tiles/tank/slope/0",
+            "pos": [352, 320, 20]
+        },
+        {
+            "def": "Tank Slope Left",
+            "sprite": "tiles/tank/slope/0",
+            "pos": [224, 352, 20]
+        },
+        {
+            "def": "Tank Lid",
+            "sprite": "tiles/tank/lid",
+            "pos": [302, 320, 22]
+        },
+        {
+            "def": "Debris Left",
+            "sprite": "scenery/debris/0",
+            "pos": [1536, 352, 30]
+        },
+        {
+            "def": "Debris Right",
+            "sprite": "scenery/debris/2",
+            "pos": [1568, 352, 30]
+        },
+        {
+            "def": "Debris Left",
+            "sprite": "scenery/debris/0",
+            "pos": [1472, 384, 30]
+        },
+        {
+            "def": "Debris Middle",
+            "sprite": "scenery/debris/1",
+            "pos": [1504, 384, 30]
+        },
+        {
+            "def": "Debris Middle",
+            "sprite": "scenery/debris/1",
+            "pos": [1536, 384, 30]
+        },
+        {
+            "def": "Debris Middle",
+            "sprite": "scenery/debris/1",
+            "pos": [1568, 384, 30]
+        },
+        {
+            "def": "Debris Right",
+            "sprite": "scenery/debris/2",
+            "pos": [1600, 384, 30]
+        },
+        {
+            "def": "Debris Block",
+            "sprite": "scenery/debris/block",
+            "pos": [1408, 384, 30]
+        },
+        {
+            "def": "Debris Flamethrower",
+            "sprite": "scenery/debris/flamethrower",
+            "pos": [1594, 384, 31]
+        },
+        {
+            "def": "Debris Block 2",
+            "sprite": "scenery/debris/block2",
+            "pos": [1280, 256, 30]
+        },
+        {
+            "def": "Debris Support Back",
+            "sprite": "scenery/debris/support/back",
+            "pos": [1280, 288, 31]
+        },
+        {
+            "def": "Debris Support Back 2",
+            "sprite": "scenery/debris/support/back2",
+            "pos": [1280, 320, 31]
+        },
+        {
+            "def": "Debris Support Back",
+            "sprite": "scenery/debris/support/back",
+            "pos": [1280, 352, 31]
+        },
+        {
+            "def": "Debris Support Back",
+            "sprite": "scenery/debris/support/back",
+            "pos": [1280, 384, 31]
+        },
+        {
+            "def": "Debris Block 2",
+            "sprite": "scenery/debris/block2",
+            "pos": [1120, 384, 30]
+        },
+        {
+            "def": "Debris Block 2",
+            "sprite": "scenery/debris/block2",
+            "pos": [1024, 288, 30]
+        },
+        {
+            "def": "Debris Support Back",
+            "sprite": "scenery/debris/support/back",
+            "pos": [1024, 320, 31]
+        },
+        {
+            "def": "Debris Support Back",
+            "sprite": "scenery/debris/support/back",
+            "pos": [1024, 352, 31]
+        },
+        {
+            "def": "Debris Support Back",
+            "sprite": "scenery/debris/support/back",
+            "pos": [1024, 384, 31]
+        },
+        {
+            "def": "Debris Blaster",
+            "sprite": "scenery/debris/blaster",
+            "pos": [1039, 272, 29]
+        },
+        {
+            "def": "Debris Left 2",
+            "sprite": "scenery/debris/alt/0",
+            "pos": [960, 352, 30]
+        },
+        {
+            "def": "Debris Right 2",
+            "sprite": "scenery/debris/alt/2",
+            "pos": [992, 352, 30]
+        },
+        {
+            "def": "Debris Wheel Middle",
+            "sprite": "scenery/debris/wheel/0",
+            "pos": [960, 384, 30]
+        },
+        {
+            "def": "Debris Wheel Right",
+            "sprite": "scenery/debris/wheel/1",
+            "pos": [992, 384, 30]
+        },
+        {
+            "def": "Debris Support",
+            "sprite": "scenery/debris/support",
+            "pos": [672, 384, 30]
+        },
+        {
+            "def": "Debris Support",
+            "sprite": "scenery/debris/support",
+            "pos": [672, 352, 30]
+        },
+        {
+            "def": "Debris Block 2",
+            "sprite": "scenery/debris/block2",
+            "pos": [672, 320, 30]
+        },
+        {
+            "def": "Debris Block 2",
+            "sprite": "scenery/debris/block2",
+            "pos": [672, 224, 30]
+        },
+        {
+            "def": "Debris Support Back",
+            "sprite": "scenery/debris/support/back",
+            "pos": [672, 288, 31]
+        },
+        {
+            "def": "Debris Support Back",
+            "sprite": "scenery/debris/support/back",
+            "pos": [672, 256, 31]
+        },
+        {
+            "def": "Debris Bowser",
+            "sprite": "scenery/debris/bowser",
+            "pos": [708, 373, 28]
+        },
+        {
+            "def": "Debris Portrait",
+            "sprite": "scenery/debris/portrait",
+            "pos": [762, 305, 27]
+        },
+        {
+            "def": "Debris Flamethrower",
+            "sprite": "scenery/debris/flamethrower",
+            "pos": [609, 384, 29]
+        },
+        {
+            "def": "Debris Tank",
+            "sprite": "scenery/debris/tank",
+            "pos": [1344, 256, 35],
+            "colors": [
+                [255, 255, 255, 119],
+                [255, 255, 255, 119],
+                [255, 255, 255, 119],
+                [255, 255, 255, 119]
+            ]
+        },
+        {
+            "def": "Debris Tank",
+            "sprite": "scenery/debris/tank",
+            "pos": [800, 288, 35],
+            "colors": [
+                [255, 255, 255, 119],
+                [255, 255, 255, 119],
+                [255, 255, 255, 119],
+                [255, 255, 255, 119]
+            ]
+        },
+        {
+            "def": "Debris Left",
+            "sprite": "scenery/debris/0",
+            "pos": [1952, 384, 30]
+        },
+        {
+            "def": "Debris Middle",
+            "sprite": "scenery/debris/1",
+            "pos": [1984, 384, 30]
+        },
+        {
+            "def": "Debris Right",
+            "sprite": "scenery/debris/2",
+            "pos": [2016, 384, 30]
+        },
+        {
+            "def": "Debris Left",
+            "sprite": "scenery/debris/0",
+            "pos": [576, 384, 30]
+        },
+        {
+            "def": "Debris Right 2",
+            "sprite": "scenery/debris/alt/2",
+            "pos": [608, 384, 28]
+        }
+    ],
+    "collisions": [
+        {
+            "pos": [-32, -320],
+            "size": [82, 55],
+            "cell_size": [32, 32],
+            "cells": [
+                [0, 10, 1],
+                [0, 11, 1],
+                [0, 12, 1],
+                [0, 13, 1],
+                [0, 14, 1],
+                [0, 15, 1],
+                [0, 16, 1],
+                [0, 17, 1],
+                [0, 18, 1],
+                [0, 19, 1],
+                [0, 20, 1],
+                [0, 21, 1],
+                [0, 22, 1],
+                [0, 23, 1],
+                [0, 24, 1],
+                [0, 25, 1],
+                [81, 24, 1],
+                [81, 23, 1],
+                [81, 22, 1],
+                [81, 21, 1],
+                [81, 20, 1],
+                [81, 19, 1],
+                [81, 18, 1],
+                [81, 17, 1],
+                [81, 16, 1],
+                [81, 15, 1],
+                [81, 14, 1],
+                [81, 13, 1],
+                [81, 12, 1],
+                [81, 11, 1],
+                [81, 10, 1],
+                [0, 26, 1],
+                [0, 27, 1],
+                [0, 28, 1],
+                [0, 29, 1],
+                [0, 30, 1],
+                [0, 31, 1],
+                [0, 32, 1],
+                [0, 33, 1],
+                [0, 34, 1],
+                [0, 35, 1],
+                [0, 36, 1],
+                [0, 37, 1],
+                [0, 38, 1],
+                [0, 39, 1],
+                [0, 40, 1],
+                [0, 41, 1],
+                [0, 42, 1],
+                [0, 43, 1],
+                [0, 44, 1],
+                [0, 45, 1],
+                [0, 46, 1],
+                [0, 47, 1],
+                [0, 48, 1],
+                [0, 49, 1],
+                [0, 50, 1],
+                [0, 51, 1],
+                [0, 52, 1],
+                [0, 53, 1],
+                [0, 54, 1],
+                [0, 9, 1],
+                [0, 8, 1],
+                [0, 7, 1],
+                [0, 6, 1],
+                [0, 5, 1],
+                [0, 4, 1],
+                [0, 3, 1],
+                [0, 2, 1],
+                [0, 1, 1],
+                [0, 0, 1],
+                [10, 21, 1],
+                [11, 21, 1],
+                [12, 21, 1],
+                [13, 20, 1],
+                [13, 21, 1],
+                [9, 21, 1],
+                [12, 20, 52],
+                [8, 21, 52]
+            ]
+        },
+        {
+            "pos": [2208, 352],
+            "size": [1, 1],
+            "cell_size": [64, 64],
+            "cells": [[0, 0, 1]]
+        },
+        {
+            "pos": [-16, 416],
+            "size": [81, 1],
+            "cell_size": [32, 64],
+            "cells": [
+                [20, 0, 1],
+                [0, 0, 1],
+                [1, 0, 1],
+                [2, 0, 1],
+                [3, 0, 1],
+                [4, 0, 1],
+                [5, 0, 1],
+                [6, 0, 1],
+                [7, 0, 1],
+                [8, 0, 1],
+                [9, 0, 1],
+                [10, 0, 1],
+                [11, 0, 1],
+                [12, 0, 1],
+                [13, 0, 1],
+                [14, 0, 1],
+                [15, 0, 1],
+                [16, 0, 1],
+                [17, 0, 1],
+                [18, 0, 1],
+                [19, 0, 1],
+                [21, 0, 1],
+                [22, 0, 1],
+                [23, 0, 1],
+                [24, 0, 1],
+                [25, 0, 1],
+                [26, 0, 1],
+                [27, 0, 1],
+                [28, 0, 1],
+                [29, 0, 1],
+                [30, 0, 1],
+                [31, 0, 1],
+                [32, 0, 1],
+                [33, 0, 1],
+                [34, 0, 1],
+                [35, 0, 1],
+                [36, 0, 1],
+                [37, 0, 1],
+                [38, 0, 1],
+                [39, 0, 1],
+                [40, 0, 1],
+                [41, 0, 1],
+                [42, 0, 1],
+                [43, 0, 1],
+                [44, 0, 1],
+                [45, 0, 1],
+                [46, 0, 1],
+                [47, 0, 1],
+                [48, 0, 1],
+                [49, 0, 1],
+                [50, 0, 1],
+                [51, 0, 1],
+                [52, 0, 1],
+                [53, 0, 1],
+                [54, 0, 1],
+                [55, 0, 1],
+                [56, 0, 1],
+                [57, 0, 1],
+                [58, 0, 1],
+                [59, 0, 1],
+                [60, 0, 1],
+                [61, 0, 1],
+                [62, 0, 1],
+                [63, 0, 1],
+                [64, 0, 1],
+                [65, 0, 1],
+                [66, 0, 1],
+                [67, 0, 1],
+                [68, 0, 1],
+                [69, 0, 1],
+                [70, 0, 1],
+                [71, 0, 1],
+                [72, 0, 1],
+                [73, 0, 1],
+                [74, 0, 1],
+                [75, 0, 1],
+                [76, 0, 1],
+                [77, 0, 1],
+                [78, 0, 1],
+                [79, 0, 1],
+                [80, 0, 1]
+            ]
+        }
+    ],
+    "actors": [
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [516, 137],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [333, 165],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [127, 89],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [2013, 134],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [2202, 174],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [2416, 136],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [2300, 59],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Player Spawn",
+            "id": 1,
+            "pos": [2241, 415],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 167772160],
+                [3, 31457280],
+                [4, 1]
+            ],
+            "flags": 260
+        },
+        {
+            "def": "Wheel Left",
+            "id": 91,
+            "pos": [224, 384]
+        },
+        {
+            "def": "Wheel Middle",
+            "id": 92,
+            "pos": [256, 384],
+            "scale": [262144, 65536]
+        },
+        {
+            "def": "Wheel Right",
+            "id": 93,
+            "pos": [384, 384]
+        },
+        {
+            "def": "Warp",
+            "id": 6,
+            "pos": [319, 351],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 3],
+                [3, 1],
+                [4, 0],
+                [5, 0],
+                [6, 0],
+                [7, 0],
+                [8, 0],
+                [9, 0],
+                [10, 0]
+            ],
+            "flags": 320
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [744, 76],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [1008, 143],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [1250, 121],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [1480, 65],
+            "values": [[0, 5]],
+            "flags": 64
+        },
+        {
+            "def": "Cloud Tanks",
+            "id": 18,
+            "pos": [1723, 121],
+            "values": [[0, 5]],
+            "flags": 64
+        }
+    ]
+}
