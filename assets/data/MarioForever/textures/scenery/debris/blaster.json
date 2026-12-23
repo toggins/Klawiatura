@@ -1,0 +1,6 @@
+{
+    "texture": "scenery/debris",
+    "size": [32, 33],
+    "offset": [15, 16],
+    "uvs": [137, 1, 169, 34]
+}

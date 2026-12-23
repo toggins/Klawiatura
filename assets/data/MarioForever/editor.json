@@ -1376,6 +1376,97 @@
             "id": 76,
             "sprite": "scenery/shooting_star"
         },
+        "Debris Left": {
+            "type": "background",
+            "sprite": "scenery/debris/0",
+            "depth": 30
+        },
+        "Debris Middle": {
+            "type": "background",
+            "sprite": "scenery/debris/1",
+            "depth": 30
+        },
+        "Debris Right": {
+            "type": "background",
+            "sprite": "scenery/debris/2",
+            "depth": 30
+        },
+        "Debris Left 2": {
+            "type": "background",
+            "sprite": "scenery/debris/alt/0",
+            "depth": 30
+        },
+        "Debris Right 2": {
+            "type": "background",
+            "sprite": "scenery/debris/alt/2",
+            "depth": 30
+        },
+        "Debris Block": {
+            "type": "background",
+            "sprite": "scenery/debris/block",
+            "depth": 30
+        },
+        "Debris Block 2": {
+            "type": "background",
+            "sprite": "scenery/debris/block2",
+            "depth": 30
+        },
+        "Debris Support": {
+            "type": "background",
+            "sprite": "scenery/debris/support",
+            "depth": 30
+        },
+        "Debris Support Back": {
+            "type": "background",
+            "sprite": "scenery/debris/support/back",
+            "depth": 31
+        },
+        "Debris Support Back 2": {
+            "type": "background",
+            "sprite": "scenery/debris/support/back2",
+            "depth": 31
+        },
+        "Debris Wheel Middle": {
+            "type": "background",
+            "sprite": "scenery/debris/wheel/0",
+            "depth": 30
+        },
+        "Debris Wheel Right": {
+            "type": "background",
+            "sprite": "scenery/debris/wheel/1",
+            "depth": 30
+        },
+        "Debris Blaster": {
+            "type": "background",
+            "sprite": "scenery/debris/blaster",
+            "depth": 29
+        },
+        "Debris Flamethrower": {
+            "type": "background",
+            "sprite": "scenery/debris/flamethrower",
+            "depth": 29
+        },
+        "Debris Bowser": {
+            "type": "background",
+            "sprite": "scenery/debris/bowser",
+            "depth": 28
+        },
+        "Debris Portrait": {
+            "type": "background",
+            "sprite": "scenery/debris/portrait",
+            "depth": 27
+        },
+        "Debris Tank": {
+            "type": "background",
+            "sprite": "scenery/debris/tank",
+            "depth": 35,
+            "colors": [
+                [255, 255, 255, 119],
+                [255, 255, 255, 119],
+                [255, 255, 255, 119],
+                [255, 255, 255, 119]
+            ]
+        },
         "Cobweb": {
             "type": "background",
             "sprite": "scenery/cobweb",
@@ -3470,6 +3561,28 @@
                         "Keyboard",
                         "Keyboard Noise",
                         "Flush"
+                    ]
+                },
+                {
+                    "name": "Debris",
+                    "items": [
+                        "Debris Left",
+                        "Debris Middle",
+                        "Debris Right",
+                        "Debris Left 2",
+                        "Debris Right 2",
+                        "Debris Block",
+                        "Debris Block 2",
+                        "Debris Support",
+                        "Debris Support Back",
+                        "Debris Support Back 2",
+                        "Debris Wheel Middle",
+                        "Debris Wheel Right",
+                        "Debris Blaster",
+                        "Debris Flamethrower",
+                        "Debris Bowser",
+                        "Debris Portrait",
+                        "Debris Tank"
                     ]
                 },
                 "Bush",
