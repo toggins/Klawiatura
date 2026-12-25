@@ -21,6 +21,7 @@ static void tick() {
     }
 
     tick_game();
+    read_replay_chat();
 }
 
 static void draw() {

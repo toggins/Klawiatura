@@ -2,7 +2,7 @@
 
 #include "K_game.h"
 
-#define REPLAY_HEADER "krpl2"
+#define REPLAY_HEADER "krpl3"
 
 typedef Uint8 ReplayState;
 enum {
@@ -12,10 +12,10 @@ enum {
 };
 
 void load_replay(const char*), start_replay(), end_replay();
+Bool can_record_replay();
 
-const GameInput* read_replay();
-void write_replay(Sint64, const GameInput*, Uint32), write_replay_chat(PlayerID, const char*, size_t);
+const Uint8* read_replay(Uint32*);
+void read_replay_chat(), write_replay_chat(PlayerID, const char*, size_t);
 
 ReplayState get_replay_state();
 const char* get_replay_player_name(PlayerID);
-Uint32 get_replay_checksum();

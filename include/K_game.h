@@ -556,6 +556,7 @@ void jump_to_game(const GameContext*, Bool);
 void start_game(const GameContext*), nuke_game();
 void poll_game();
 float frames_ahead();
+const Uint8* read_replay_from_game(Uint32*);
 void tick_game(), draw_game();
 void pre_interp_game(), interp_game();
 

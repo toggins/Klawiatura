@@ -91,7 +91,7 @@ endif()
 
 FetchContent_Declare(SDL3_mixer
     GIT_REPOSITORY https://github.com/libsdl-org/SDL_mixer.git
-    GIT_TAG 77e8f0f9e588bd8ad56132dc604a66719d7caba4
+    GIT_TAG 5e5a42355d35c86ec8be9b6a6fbb50547eb156e4
     EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(SDL3_mixer)
@@ -169,7 +169,7 @@ list(APPEND LIBS S_tructures)
 # NutBlast
 FetchContent_Declare(NutBlast
     GIT_REPOSITORY https://github.com/Schwungus/NutBlast.git
-    GIT_TAG 6a5d543cbfe3336b103a2d236de2337b0086e8cf
+    GIT_TAG 00f923e4c9e4e775422027850724833b2c1275b1
 	EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(NutBlast)
@@ -181,7 +181,7 @@ set(NO_ASIO_BUILD ON CACHE INTERNAL "")
 
 FetchContent_Declare(GekkoNet
     GIT_REPOSITORY https://github.com/HeatXD/GekkoNet.git
-    GIT_TAG v20261212175503-14cbd83
+    GIT_TAG v20261224154138-daee028
     EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(GekkoNet)
