@@ -142,7 +142,7 @@ void load_replay(const char* file) {
         return;
     }
 
-    SDL_memmove(bdata, bdata + tell, replay_game_size);
+    SDL_memmove(bdata, (Uint8*)bdata + tell, replay_game_size);
     bdata = SDL_realloc(bdata, replay_game_size);
     if (bdata == NULL) {
         WTF("Failed to allocate game chunk");
