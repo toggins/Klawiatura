@@ -6,6 +6,6 @@
 typedef struct {
     Bool promote;
     NetID peers[MAX_PEERS];
-    Option options[MAX_OPTIONS];
+    Option options[MAX_PEERS];
     size_t option;
 } UIKickData;

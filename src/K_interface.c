@@ -414,28 +414,29 @@ UI* topui() {
 }
 
 Bool set_menu(Catalog* catalog, MenuType to) {
-    if (to <= 0 || to >= MAX_MENUS)
+    if (to <= 0 || to >= catalog->num_menus)
         return FALSE;
 
-    Menu* menus = catalog->menus;
-    if (menus[catalog->current].leave != NULL)
-        menus[catalog->current].leave(to);
-    if (menus[catalog->current].from != to && catalog->current != to)
-        menus[to].from = menus[catalog->current].ghost ? menus[catalog->current].from : catalog->current;
-    if (menus[to].enter != NULL)
-        menus[to].enter(catalog->current);
+    Menu *menus = catalog->menus, *menu_from = &menus[catalog->current], *menu_to = &menus[to];
+    if (menu_from->leave != NULL)
+        menu_from->leave(to);
+    if (menu_from->from != to && catalog->current != to)
+        menu_to->from = menu_from->ghost ? menu_from->from : catalog->current;
+    if (menu_to->enter != NULL)
+        menu_to->enter(catalog->current);
     catalog->current = to;
 
     // Try finding first valid option
-    size_t i = menus[catalog->current].option, j = MAX_OPTIONS;
+    size_t i = menu_to->option, j = menu_to->num_options;
     while (j > 0) {
-        const Option* option = &catalog->options[catalog->current][i];
+        const Option* option = &menu_to->options[i];
         if ((option->name != NULL || option->fmt != NULL) && (option->disabled == NULL || !option->disabled()))
             break;
-        i = (i + 1) % MAX_OPTIONS;
+
+        i = (i + 1) % menu_to->num_options;
         --j;
     }
-    menus[catalog->current].option = i;
+    menu_to->option = i;
 
     return TRUE;
 }
@@ -444,7 +445,7 @@ Bool previous_menu(Catalog* catalog) {
     return set_menu(catalog, catalog->menus[catalog->current].from);
 }
 
-void tick_options(Catalog* catalog, Option* options, size_t* curopt, size_t width) {
+void tick_options(Catalog* catalog, Option* options, size_t num_options, size_t* curopt, size_t width) {
     const size_t oldopt = *curopt;
 
 #define CHECKOPT                                                                                                       \
@@ -464,16 +465,16 @@ void tick_options(Catalog* catalog, Option* options, size_t* curopt, size_t widt
     }
 
     Uint8 i = 0;
-    while (change < 0 && i < MAX_OPTIONS) {
+    while (change < 0 && i < num_options) {
         if (*curopt <= 0)
-            *curopt = MAX_OPTIONS - 1;
+            *curopt = num_options - 1;
         else
             --*curopt;
         CHECKOPT;
         ++change;
     }
-    while (change > 0 && i < MAX_OPTIONS) {
-        if (*curopt >= (MAX_OPTIONS - 1))
+    while (change > 0 && i < num_options) {
+        if (*curopt >= (num_options - 1))
             *curopt = 0;
         else
             ++*curopt;
@@ -528,11 +529,12 @@ Bool tick_catalog(Catalog* catalog, UI* ui) {
     if (last_menu != catalog->current)
         return TRUE;
 
-    Option* options = catalog->options[catalog->current];
-    tick_options(catalog, options, &menus[catalog->current].option, menus[catalog->current].width);
+    Menu* menu = &catalog->menus[catalog->current];
+    Option* options = menu->options;
+    tick_options(catalog, options, menu->num_options, &menu->option, menu->width);
 
     if (kb_pressed(KB_UI_BACK)) {
-        if (set_menu(catalog, menus[catalog->current].from)) {
+        if (set_menu(catalog, menu->from)) {
             play_generic_sound("ui/select", 0);
         } else if (ui != NULL) {
             play_generic_sound("ui/select", 0);
@@ -543,14 +545,14 @@ Bool tick_catalog(Catalog* catalog, UI* ui) {
     return TRUE;
 }
 
-void draw_options(const Option* options, size_t curopt, float y) {
+void draw_options(const Option* options, size_t num_options, size_t curopt, float y) {
     static const float OPTION_WRAP = SCREEN_WIDTH - 64.f;
 
     batch_reset();
     batch_align(B_ALIGN(FA_CENTER, FA_TOP));
 
     float oy = y;
-    for (size_t i = 0; i < MAX_OPTIONS; i++) {
+    for (size_t i = 0; i < num_options; i++) {
         const Option* option = &options[i];
         if (option->name == NULL && option->fmt == NULL) {
             oy += 32.f;
@@ -592,8 +594,8 @@ void draw_catalog(const Catalog* catalog) {
         batch_string("header", 32.f, mstr);
     }
 
-    const Option* options = catalog->options[catalog->current];
-    draw_options(options, menu->option, 56.f);
+    const Option* options = menu->options;
+    draw_options(options, menu->num_options, menu->option, 56.f);
 
     if (menu->from > 0 || topui() != NULL) {
         batch_reset();

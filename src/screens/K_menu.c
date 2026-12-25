@@ -87,134 +87,140 @@ static void multiplayer_option(), options_option(), exit_option(), max_peers_cyc
     show_copy_join_code_cycle(Sint8), show_copy_join_code_option(), go_to_editor_option(), test_level_cycle(Sint8),
     test_level_option();
 
-static Catalog CATALOG = {
-	.current = MEN_MAIN,
-
-	.menus = {
-        [MEN_MAIN] = {
-            .name = "title",
-            .draw = draw_main_menu,
-            .width =
+static Option MAIN_OPTIONS[] = {
+    {.name = "option.singleplayer", .menu = MEN_SINGLEPLAYER      },
+    {.name = "option.multiplayer",  .callback = multiplayer_option},
 #ifdef SDL_PLATFORM_EMSCRIPTEN
-            2,
+    {.name = "option.replays",      .menu = MEN_REPLAYS           },
+    {.name = "option.options",      .callback = options_option    },
 #else
-            3,
+    {.name = "option.options", .callback = options_option},
+    {.name = "option.replays", .menu = MEN_REPLAYS},
+    {.name = "option.editor", .menu = MEN_EDITOR},
+    {.name = "option.exit", .callback = exit_option},
 #endif
-        },
-
-		[MEN_SINGLEPLAYER] = {
-            .enter = enter_singleplayer_menu,
-            .draw = draw_singleplayer_menu,
-		},
-
-        [MEN_SINGLEPLAYER_CHARACTER] = {
-            .tick = tick_singleplayer_character_menu,
-            .draw = draw_singleplayer_menu,
-		},
-
-		[MEN_MULTIPLAYER] = {
-			.name = "option.multiplayer",
-		},
-
-        [MEN_REPLAYS] = {
-            .name = "option.replays",
-            .enter = enter_replays_menu,
-            .leave = leave_replays_menu,
-            .tick = tick_replays_menu,
-            .draw = draw_replays_menu,
-        },
-
-		[MEN_HOST_LOBBY] = {
-			.name = "option.host_lobby",
-		},
-
-		[MEN_LOBBY_LIST] = {
-			.name = "option.find_lobby",
-			.enter = enter_lobby_list_menu,
-			.tick = tick_lobby_list_menu,
-            .draw = draw_lobby_list_menu,
-		},
-
-        [MEN_LOBBY] = {
-			.fmt = fmt_lobby,
-			.enter = enter_lobby_menu,
-            .leave = leave_lobby_menu,
-			.tick = tick_lobby_menu,
-			.draw = draw_lobby_menu,
-		},
-
-        [MEN_EDITOR] = {
-			.name = "option.editor",
-        }
-	},
-
-	.options = {
-		[MEN_MAIN] = {
-			{.name = "option.singleplayer", .menu = MEN_SINGLEPLAYER},
-			{.name = "option.multiplayer", .callback = multiplayer_option},
-#ifdef SDL_PLATFORM_EMSCRIPTEN
-            {.name = "option.replays", .menu = MEN_REPLAYS},
-            {.name = "option.options", .callback = options_option},
-#else
-            {.name = "option.options", .callback = options_option},
-            {.name = "option.replays", .menu = MEN_REPLAYS},
-            {.name = "option.editor", .menu = MEN_EDITOR},
-			{.name = "option.exit", .callback = exit_option},
-#endif
-		},
-
-        [MEN_SINGLEPLAYER] = {
-            {.name = "option.world", .cycle = world_cycle, .callback = world_option},
-        },
-
-        [MEN_SINGLEPLAYER_CHARACTER] = {
-            {.name = "option.character", .cycle = character_cycle, .callback = start_option},
-            {.name = "option.powerup", .cycle = powerup_cycle, .callback = start_option},
-        },
-
-		[MEN_MULTIPLAYER] = {
-			{.name = "option.host_lobby", .menu = MEN_HOST_LOBBY},
-			{.name = "option.find_lobby", .menu = MEN_LOBBY_LIST},
-            {.fmt = fmt_join_code, .prompt = CLIENT.join_code, .prompt_size = sizeof(CLIENT.join_code), .submit = submit_join_code},
-		},
-
-		[MEN_HOST_LOBBY] = {
-			{.fmt = fmt_max_peers, .cycle = max_peers_cycle},
-			{.fmt = fmt_visibility, .cycle = visibility_cycle},
-			{},
-			{.name = "option.host", .callback = host_option},
-		},
-
-        [MEN_LOBBY] = {
-            {.name = "option.world", .disabled = is_client, .cycle = world_cycle},
-            {.name = "option.enter_as", .cycle = enter_as_cycle},
-            {.name = "option.characer", .disabled = character_disabled, .cycle = character_cycle},
-            {.name = "option.powerup", .disabled = character_disabled, .cycle = powerup_cycle},
-            {.name = "option.options", .callback = options_option},
-            {.name = "option.kick", .disabled = kick_player_disabled, .callback = kick_player_option},
-            {.name = "option.promote", .disabled = kick_player_disabled, .callback = promote_player_option},
-            {.name = "option.start", .disabled = start_disabled, .callback = start_option},
-#ifdef SDL_PLATFORM_EMSCRIPTEN
-            {.name = "option.show_join_code", .cycle = show_copy_join_code_cycle},
-#else
-            {.name = "option.show_copy_join_code", .cycle = show_copy_join_code_cycle, .callback = show_copy_join_code_option},
-#endif
-        },
-
-        // GROSS HACK: Add a disabled option in Replays to prevent Select from making noise
-        //             (Replays uses a separate system from Catalogs)
-        [MEN_REPLAYS] = {
-            {.disabled = always_disabled},
-        },
-
-        [MEN_EDITOR] = {
-            {.name = "option.go_to_editor", .callback = go_to_editor_option},
-            {.fmt = fmt_test_level, .cycle = test_level_cycle, .callback = test_level_option},
-            {},
-            {.name = "option.open_data_folder", .callback = open_data_folder},
-        },
-	}
 };
+
+static Option SINGLEPLAYER_OPTIONS[] = {
+    {.name = "option.world", .cycle = world_cycle, .callback = world_option},
+};
+
+static Option SINGLEPLAYER_CHARACTER_OPTIONS[] = {
+    {.name = "option.character", .cycle = character_cycle, .callback = start_option},
+    {.name = "option.powerup",   .cycle = powerup_cycle,   .callback = start_option},
+};
+
+static Option MULTIPLAYER_OPTIONS[] = {
+    {.name = "option.host_lobby", .menu = MEN_HOST_LOBBY},
+    {.name = "option.find_lobby", .menu = MEN_LOBBY_LIST},
+    {.fmt = fmt_join_code, OPTION_PROMPT(CLIENT.join_code), .submit = submit_join_code},
+};
+
+static Option HOST_LOBBY_OPTIONS[] = {
+    {.fmt = fmt_max_peers, .cycle = max_peers_cycle},
+    {.fmt = fmt_visibility, .cycle = visibility_cycle},
+    {},
+    {.name = "option.host", .callback = host_option},
+};
+
+static Option LOBBY_LIST_OPTIONS[12] = {0};
+
+static Option LOBBY_OPTIONS[] = {
+    {.name = "option.world", .disabled = is_client, .cycle = world_cycle},
+    {.name = "option.enter_as", .cycle = enter_as_cycle},
+    {.name = "option.characer", .disabled = character_disabled, .cycle = character_cycle},
+    {.name = "option.powerup", .disabled = character_disabled, .cycle = powerup_cycle},
+    {.name = "option.options", .callback = options_option},
+    {.name = "option.kick", .disabled = kick_player_disabled, .callback = kick_player_option},
+    {.name = "option.promote", .disabled = kick_player_disabled, .callback = promote_player_option},
+    {.name = "option.start", .disabled = start_disabled, .callback = start_option},
+#ifdef SDL_PLATFORM_EMSCRIPTEN
+    {.name = "option.show_join_code", .cycle = show_copy_join_code_cycle},
+#else
+    {.name = "option.show_copy_join_code", .cycle = show_copy_join_code_cycle, .callback = show_copy_join_code_option},
+#endif
+};
+
+// GROSS HACK: Add a disabled option in Replays to prevent Select from making noise
+//             (Replays uses a separate system from Catalogs)
+static Option REPLAYS_OPTIONS[] = {
+    {.disabled = always_disabled},
+};
+
+static Option EDITOR_OPTIONS[] = {
+    {.name = "option.go_to_editor", .callback = go_to_editor_option},
+    {.fmt = fmt_test_level, .cycle = test_level_cycle, .callback = test_level_option},
+    {},
+    {.name = "option.open_data_folder", .callback = open_data_folder},
+};
+
+static Menu MENUS[MEN_SIZE] = {
+    [MEN_MAIN] = {
+        .draw = draw_main_menu,
+        .width =
+#ifdef SDL_PLATFORM_EMSCRIPTEN
+        2,
+#else
+        3,
+#endif
+        MENU_OPTIONS(MAIN_OPTIONS),
+    },
+
+    [MEN_SINGLEPLAYER] = {
+        .enter = enter_singleplayer_menu,
+        .draw = draw_singleplayer_menu,
+        MENU_OPTIONS(SINGLEPLAYER_OPTIONS),
+    },
+
+    [MEN_SINGLEPLAYER_CHARACTER] = {
+        .tick = tick_singleplayer_character_menu,
+        .draw = draw_singleplayer_menu,
+        MENU_OPTIONS(SINGLEPLAYER_CHARACTER_OPTIONS),
+    },
+
+    [MEN_MULTIPLAYER] = {
+        .name = "option.multiplayer",
+        MENU_OPTIONS(MULTIPLAYER_OPTIONS),
+    },
+
+    [MEN_REPLAYS] = {
+        .name = "option.replays",
+        .enter = enter_replays_menu,
+        .leave = leave_replays_menu,
+        .tick = tick_replays_menu,
+        .draw = draw_replays_menu,
+        MENU_OPTIONS(REPLAYS_OPTIONS),
+    },
+
+    [MEN_HOST_LOBBY] = {
+        .name = "option.host_lobby",
+        MENU_OPTIONS(HOST_LOBBY_OPTIONS),
+    },
+
+    [MEN_LOBBY_LIST] = {
+        .name = "option.find_lobby",
+        .enter = enter_lobby_list_menu,
+        .tick = tick_lobby_list_menu,
+        .draw = draw_lobby_list_menu,
+        MENU_OPTIONS(LOBBY_LIST_OPTIONS),
+    },
+
+    [MEN_LOBBY] = {
+        .fmt = fmt_lobby,
+        .enter = enter_lobby_menu,
+        .leave = leave_lobby_menu,
+        .tick = tick_lobby_menu,
+        .draw = draw_lobby_menu,
+        MENU_OPTIONS(LOBBY_OPTIONS),
+    },
+
+    [MEN_EDITOR] = {
+        .name = "option.editor",
+        MENU_OPTIONS(EDITOR_OPTIONS),
+    },
+};
+
+static Catalog CATALOG = {.current = MEN_MAIN, CATALOG_MENUS(MENUS)};
 
 // =====
 // MENUS
@@ -225,7 +231,7 @@ static void draw_main_button(size_t idx, const char* button, const char* icon, c
 
     batch_pos(B_F3_XY(pos[0], pos[1]));
     batch_sprite(button);
-    if (CATALOG.menus[MEN_MAIN].option == idx) {
+    if (MENUS[MEN_MAIN].option == idx) {
         batch_blend(BM_ADD);
         batch_color(B_U4_VALUE(96.f + (SDL_sinf(screenticks() * 0.15f) * 32.f)));
         batch_sprite(button);
@@ -372,10 +378,9 @@ static Bool draw_singleplayer_menu() {
     const float sx = HALF_SCREEN_WIDTH + (HALF_SCREEN_WIDTH * 0.5f);
 
     batch_pos(B_F3_XY(HALF_SCREEN_WIDTH + 5.f, HALF_SCREEN_HEIGHT - 124.f));
-    batch_colors(
-        (CATALOG.current == MEN_SINGLEPLAYER_CHARACTER && CATALOG.menus[MEN_SINGLEPLAYER_CHARACTER].option == 0)
-            ? B_U4X4({255, 255, 255, 64}, {255, 255, 255, 64}, {255, 255, 255, 128}, {255, 255, 255, 128})
-            : B_U4X4({0, 0, 0, 64}, {0, 0, 0, 64}, {0, 0, 0, 32}, {0, 0, 0, 32}));
+    batch_colors((CATALOG.current == MEN_SINGLEPLAYER_CHARACTER && MENUS[MEN_SINGLEPLAYER_CHARACTER].option == 0)
+                     ? B_U4X4({255, 255, 255, 64}, {255, 255, 255, 64}, {255, 255, 255, 128}, {255, 255, 255, 128})
+                     : B_U4X4({0, 0, 0, 64}, {0, 0, 0, 64}, {0, 0, 0, 32}, {0, 0, 0, 32}));
     batch_rectangle(NULL, B_F2(HALF_SCREEN_WIDTH - 5.f, 80.f));
     batch_color(B_U4_WHITE);
     batch_pos(B_F3_XY(sx, HALF_SCREEN_HEIGHT - 136.f));
@@ -394,10 +399,9 @@ static Bool draw_singleplayer_menu() {
     batch_string("footer", 16.f, get_character_name(CLIENT.character));
 
     batch_pos(B_F3_XY(HALF_SCREEN_WIDTH + 5.f, HALF_SCREEN_HEIGHT + 12.f));
-    batch_colors(
-        (CATALOG.current == MEN_SINGLEPLAYER_CHARACTER && CATALOG.menus[MEN_SINGLEPLAYER_CHARACTER].option == 1)
-            ? B_U4X4({255, 255, 255, 64}, {255, 255, 255, 64}, {255, 255, 255, 128}, {255, 255, 255, 128})
-            : B_U4X4({0, 0, 0, 64}, {0, 0, 0, 64}, {0, 0, 0, 32}, {0, 0, 0, 32}));
+    batch_colors((CATALOG.current == MEN_SINGLEPLAYER_CHARACTER && MENUS[MEN_SINGLEPLAYER_CHARACTER].option == 1)
+                     ? B_U4X4({255, 255, 255, 64}, {255, 255, 255, 64}, {255, 255, 255, 128}, {255, 255, 255, 128})
+                     : B_U4X4({0, 0, 0, 64}, {0, 0, 0, 64}, {0, 0, 0, 32}, {0, 0, 0, 32}));
     batch_rectangle(NULL, B_F2(HALF_SCREEN_WIDTH - 5.f, 48.f));
     batch_color(B_U4_WHITE);
     batch_pos(B_F3_XY(sx, HALF_SCREEN_HEIGHT));
@@ -518,28 +522,28 @@ static const char* fmt_lobby_list(size_t idx) {
 
 static void lobby_option();
 static Bool update_lobby_list() {
-    SDL_zeroa(CATALOG.options[MEN_LOBBY_LIST]);
+    SDL_zeroa(LOBBY_LIST_OPTIONS);
 
     if (get_lobby_list_count() <= 0) {
         if (get_lobby_list_state() == LLS_SEARCHING) {
-            CATALOG.options[MEN_LOBBY_LIST][0].name = "option.finding_lobbies";
+            LOBBY_LIST_OPTIONS[0].name = "option.finding_lobbies";
         } else {
-            CATALOG.options[MEN_LOBBY_LIST][0].name = "option.no_lobbies";
+            LOBBY_LIST_OPTIONS[0].name = "option.no_lobbies";
             lobby_list_hint = TRUE;
         }
 
-        CATALOG.options[MEN_LOBBY_LIST][0].disabled = always_disabled;
+        LOBBY_LIST_OPTIONS[0].disabled = always_disabled;
 
         return FALSE;
     }
 
-    for (size_t i = 0; i < MAX_OPTIONS; i++) {
+    for (size_t i = 0; i < SDL_arraysize(LOBBY_LIST_OPTIONS); i++) {
         const LobbyInfo* lobby = get_lobby_list(i);
         if (lobby == NULL)
             break;
 
-        CATALOG.options[MEN_LOBBY_LIST][i].fmt = fmt_lobby_list;
-        CATALOG.options[MEN_LOBBY_LIST][i].callback = lobby_option;
+        LOBBY_LIST_OPTIONS[i].fmt = fmt_lobby_list;
+        LOBBY_LIST_OPTIONS[i].callback = lobby_option;
     }
 
     lobby_list_hint = FALSE;
@@ -1069,7 +1073,7 @@ static void draw_lobby_code(float* y) {
         str = u64_to_base32(get_lobby_id());
         wrap = 224.f;
     } else {
-        str = LFMT(CATALOG.options[MEN_LOBBY][8].name);
+        str = LFMT(LOBBY_OPTIONS[8].name);
     }
 
     if (size >= 17.f) {
@@ -1091,7 +1095,7 @@ static void draw_lobby_code(float* y) {
 
     *y += string_height_wrap(font, size, str, wrap) + 22.f - size;
 
-    if (CATALOG.menus[MEN_LOBBY].option == 8) {
+    if (MENUS[MEN_LOBBY].option == 8) {
         batch_pos(B_F3_XY(-240.f, y1 - 4.f));
         batch_colors(B_U4X4({0, 0, 0, 255}, {40, 40, 40, 255}, {0, 0, 0, 255}, {40, 40, 40, 255}));
         batch_blend(BM_ADD);
@@ -1126,7 +1130,7 @@ static void draw_lobby_cycle(float* y, size_t idx, const char* label, const char
 
     *y += string_height_wrap("footer", 16.f, value, 186.f) + 8.f;
 
-    if (CATALOG.menus[MEN_LOBBY].option == idx && !disabled) {
+    if (MENUS[MEN_LOBBY].option == idx && !disabled) {
         batch_pos(B_F3_XY(-240.f, y1 - 4.f));
         batch_colors(B_U4X4({0, 0, 0, 255}, {40, 40, 40, 255}, {0, 0, 0, 255}, {40, 40, 40, 255}));
         batch_blend(BM_ADD);
@@ -1156,7 +1160,7 @@ static void draw_lobby_button(float* y, size_t idx, const char* sprite, Bool dis
     batch_color(B_U4_ALPHA(disabled ? 128 : 255));
     batch_sprite(sprite);
 
-    if (CATALOG.menus[MEN_LOBBY].option == idx && !disabled) {
+    if (MENUS[MEN_LOBBY].option == idx && !disabled) {
         batch_blend(BM_ADD);
         batch_color(B_U4_VALUE(80));
         batch_sprite(sprite);
@@ -1525,7 +1529,7 @@ static void submit_join_code(Bool confirmed) {
 }
 
 static void lobby_option() {
-    const LobbyInfo* lobby = get_lobby_list(CATALOG.menus[MEN_LOBBY_LIST].option);
+    const LobbyInfo* lobby = get_lobby_list(MENUS[MEN_LOBBY_LIST].option);
     if (lobby != NULL) {
         join_lobby(lobby->id);
         prompt_connect();
@@ -1707,7 +1711,7 @@ no_secret:
     }
 
     if (last_menu == CATALOG.current && CATALOG.current > MEN_NULL && CATALOG.current < MEN_SIZE) {
-        Menu* menu = &CATALOG.menus[CATALOG.current];
+        Menu* menu = &MENUS[CATALOG.current];
         if (menu->enter != NULL)
             menu->enter(menu->from);
     }

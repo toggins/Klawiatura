@@ -4,10 +4,9 @@
 
 #include "K_log.h"
 
-#define MAX_MENUS 16
-#define MAX_OPTIONS 16
-
 #define OPTION_PROMPT(text) .prompt = (text), .prompt_size = sizeof(text)
+#define MENU_OPTIONS(opts) .options = (opts), .num_options = SDL_arraysize(opts)
+#define CATALOG_MENUS(mens) .menus = (mens), .num_menus = SDL_arraysize(mens)
 
 #define UI_ALLOC_DATA(ui, udtype)                                                                                      \
     do {                                                                                                               \
@@ -102,11 +101,15 @@ typedef struct {
 } Option;
 
 typedef struct {
-    const char *name, *(*fmt)();
+    Bool ghost;
+    MenuType from;
 
     size_t width, option;
-    MenuType from;
-    Bool ghost;
+
+    const char *name, *(*fmt)();
+
+    Option* options;
+    size_t num_options;
 
     void (*enter)(MenuType), (*leave)(MenuType);
     void (*tick)();
@@ -115,8 +118,9 @@ typedef struct {
 
 typedef struct {
     MenuType current;
-    Menu menus[MAX_MENUS];
-    Option options[MAX_MENUS][MAX_OPTIONS];
+
+    Menu* menus;
+    size_t num_menus;
 } Catalog;
 
 void interface_init(), interface_event(SDL_Event*), interface_update(), interface_teardown();
@@ -132,8 +136,8 @@ UI* create_ui(UIType, UI*);
 UI *rootui(), *topui();
 
 Bool set_menu(Catalog*, MenuType), previous_menu(Catalog*);
-void tick_options(Catalog*, Option*, size_t*, size_t);
+void tick_options(Catalog*, Option*, size_t, size_t*, size_t);
 Bool tick_catalog(Catalog*, UI*);
-void draw_options(const Option*, size_t, float), draw_catalog(const Catalog*);
+void draw_options(const Option*, size_t, size_t, float), draw_catalog(const Catalog*);
 
 Bool always_disabled();

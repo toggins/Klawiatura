@@ -36,7 +36,7 @@ static void create(UI* ui) {
         option->callback = peer_option;
         userdata->peers[i] = pid;
 
-        if (++i >= SDL_min(MAX_PEERS, MAX_OPTIONS))
+        if (++i >= SDL_min(SDL_arraysize(userdata->peers), SDL_arraysize(userdata->options)))
             break;
     }
 }
@@ -46,7 +46,7 @@ static void tick(UI* ui) {
         ui->flags |= UIF_DESTROY;
 
     UIKickData* userdata = ui->userdata;
-    tick_options(NULL, userdata->options, &userdata->option, 0);
+    tick_options(NULL, userdata->options, SDL_arraysize(userdata->options), &userdata->option, 0);
 
     if (kb_pressed(KB_UI_BACK)) {
         play_generic_sound("ui/select", 0);
@@ -70,7 +70,7 @@ static void draw(const UI* ui) {
     batch_align(B_ALIGN(FA_CENTER, FA_TOP));
     batch_string("header", 32.f, LFMT(userdata->promote ? "option.promote_player" : "option.kick_player"));
 
-    draw_options(userdata->options, userdata->option, 64.f);
+    draw_options(userdata->options, SDL_arraysize(userdata->options), userdata->option, 64.f);
 
     batch_reset();
     batch_pos(B_F3_XY(HALF_SCREEN_WIDTH, SCREEN_HEIGHT - 16.f));
@@ -83,7 +83,7 @@ static void draw(const UI* ui) {
 
 static void cleanup(UI* ui) {
     UIKickData* userdata = ui->userdata;
-    for (size_t i = 0; i < MAX_OPTIONS; i++)
+    for (size_t i = 0; i < SDL_arraysize(userdata->options); i++)
         SDL_free((void*)userdata->options[i].name);
 }
 

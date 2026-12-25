@@ -42,90 +42,86 @@ static void submit_name(Bool), language_cycle(Sint8), submit_server(Bool), show_
     extra_effects_cycle(Sint8), reduce_colors_cycle(Sint8), xscroll_cycle(Sint8), tickrate_cycle(Sint8),
     always_run_cycle(Sint8), record_names_cycle(Sint8), record_chat_cycle(Sint8);
 
-static Catalog CATALOG = {
-	.current = MEN_MAIN,
-
-	.menus = {
-		[MEN_MAIN] = {.name = "option.options"},
-		[MEN_CONTROLS] = {.name = "option.controls"},
-        [MEN_GAMEPLAY] = {.name = "option.gameplay"},
-		[MEN_VIDEO] = {.name = "option.video"},
-		[MEN_AUDIO] = {.name = "option.audio"},
-        [MEN_NETWORK] = {.name = "option.network"},
-        [MEN_REPLAYS] = {.name = "option.replays"},
-	},
-
-	.options = {
-		[MEN_MAIN] = {
-            {.fmt = fmt_name, OPTION_PROMPT(CLIENT.name), .submit = submit_name},
-			{.fmt = fmt_language, .cycle = language_cycle},
-			{},
-			{.name = "option.controls", .menu = MEN_CONTROLS},
-            {.name = "option.gameplay", .menu = MEN_GAMEPLAY},
-			{.name = "option.video", .menu = MEN_VIDEO},
-			{.name = "option.audio", .menu = MEN_AUDIO},
-            {.name = "option.network", .menu = MEN_NETWORK},
-            {.name = "option.replays", .menu = MEN_REPLAYS},
+static Option MAIN_OPTIONS[] = {
+    {.fmt = fmt_name, OPTION_PROMPT(CLIENT.name), .submit = submit_name},
+    {.fmt = fmt_language, .cycle = language_cycle},
+    {},
+    {.name = "option.controls", .menu = MEN_CONTROLS},
+    {.name = "option.gameplay", .menu = MEN_GAMEPLAY},
+    {.name = "option.video", .menu = MEN_VIDEO},
+    {.name = "option.audio", .menu = MEN_AUDIO},
+    {.name = "option.network", .menu = MEN_NETWORK},
+    {.name = "option.replays", .menu = MEN_REPLAYS},
 #ifndef SDL_PLATFORM_EMSCRIPTEN
-            {},
-            {.name = "option.open_user_folder", .callback = open_user_folder},
+    {},
+    {.name = "option.open_user_folder", .callback = open_user_folder},
 #endif
-		},
-
-		[MEN_CONTROLS] = {
-            {.fmt = fmt_device, .disabled = always_disabled},
-            {.fmt = fmt_up, .callback = up_option},
-            {.fmt = fmt_left, .callback = left_option},
-            {.fmt = fmt_down, .callback = down_option},
-            {.fmt = fmt_right, .callback = right_option},
-            {.fmt = fmt_jump, .callback = jump_option},
-            {.fmt = fmt_run, .callback = run_option},
-            {.fmt = fmt_fire, .callback = fire_option},
-            {},
-            {.fmt = fmt_chat, .callback = chat_option},
-            {.fmt= fmt_record_replay, .callback = record_replay_option},
-		},
-
-        [MEN_GAMEPLAY] = {
-            {.fmt = fmt_xscroll, .cycle = xscroll_cycle},
-            {.fmt = fmt_tickrate, .cycle = tickrate_cycle, .disabled = tickrate_disabled},
-            {.fmt = fmt_always_run, .cycle = always_run_cycle},
-        },
-
-		[MEN_VIDEO] = {
-			{.fmt = fmt_resolution, .cycle = resolution_cycle},
-#ifndef SDL_PLATFORM_EMSCRIPTEN
-            {.fmt = fmt_framerate, .cycle = framerate_cycle},
-			{.fmt = fmt_fullscreen, .cycle = fullscreen_cycle},
-			{.fmt = fmt_vsync, .cycle = vsync_cycle},
-#endif
-            {},
-            {.fmt = fmt_texture_filter, .cycle = texture_filter_cycle},
-            {.fmt = fmt_extra_effects, .cycle = extra_effects_cycle},
-            {.fmt = fmt_reduce_colors, .cycle = reduce_colors_cycle},
-		},
-
-		[MEN_AUDIO] = {
-			{.fmt = fmt_master_volume, .cycle = master_volume_cycle},
-			{.fmt = fmt_sound_volume, .cycle = sound_volume_cycle},
-			{.fmt = fmt_music_volume, .cycle = music_volume_cycle},
-            {},
-            {.fmt = fmt_audio_in_background, .cycle = audio_in_background_cycle},
-		},
-
-        [MEN_NETWORK] = {
-            {.fmt = fmt_input_delay, .cycle = input_delay_cycle},
-            {.fmt = fmt_show_user_messages, .cycle = show_user_messages_cycle},
-            {},
-            {.fmt = fmt_server, OPTION_PROMPT(CLIENT.server), .submit = submit_server},
-        },
-
-        [MEN_REPLAYS] = {
-            {.fmt = fmt_record_names, .cycle = record_names_cycle},
-            {.fmt = fmt_record_chat, .cycle = record_chat_cycle},
-        }
-	}
 };
+
+static Option CONTROLS_OPTIONS[] = {
+    {.fmt = fmt_device, .disabled = always_disabled},
+    {.fmt = fmt_up, .callback = up_option},
+    {.fmt = fmt_left, .callback = left_option},
+    {.fmt = fmt_down, .callback = down_option},
+    {.fmt = fmt_right, .callback = right_option},
+    {.fmt = fmt_jump, .callback = jump_option},
+    {.fmt = fmt_run, .callback = run_option},
+    {.fmt = fmt_fire, .callback = fire_option},
+    {},
+    {.fmt = fmt_chat, .callback = chat_option},
+    {.fmt = fmt_record_replay, .callback = record_replay_option},
+};
+
+static Option GAMEPLAY_OPTIONS[] = {
+    {.fmt = fmt_xscroll, .cycle = xscroll_cycle},
+    {.fmt = fmt_tickrate, .cycle = tickrate_cycle, .disabled = tickrate_disabled},
+    {.fmt = fmt_always_run, .cycle = always_run_cycle},
+};
+
+static Option VIDEO_OPTIONS[] = {
+    {.fmt = fmt_resolution, .cycle = resolution_cycle},
+#ifndef SDL_PLATFORM_EMSCRIPTEN
+    {.fmt = fmt_framerate, .cycle = framerate_cycle},
+    {.fmt = fmt_fullscreen, .cycle = fullscreen_cycle},
+    {.fmt = fmt_vsync, .cycle = vsync_cycle},
+#endif
+    {},
+    {.fmt = fmt_texture_filter, .cycle = texture_filter_cycle},
+    {.fmt = fmt_extra_effects, .cycle = extra_effects_cycle},
+    {.fmt = fmt_reduce_colors, .cycle = reduce_colors_cycle},
+};
+
+static Option AUDIO_OPTIONS[] = {
+    {.fmt = fmt_master_volume, .cycle = master_volume_cycle},
+    {.fmt = fmt_sound_volume, .cycle = sound_volume_cycle},
+    {.fmt = fmt_music_volume, .cycle = music_volume_cycle},
+    {},
+    {.fmt = fmt_audio_in_background, .cycle = audio_in_background_cycle},
+};
+
+static Option NETWORK_OPTIONS[] = {
+    {.fmt = fmt_input_delay, .cycle = input_delay_cycle},
+    {.fmt = fmt_show_user_messages, .cycle = show_user_messages_cycle},
+    {},
+    {.fmt = fmt_server, OPTION_PROMPT(CLIENT.server), .submit = submit_server},
+};
+
+static Option REPLAYS_OPTIONS[] = {
+    {.fmt = fmt_record_names, .cycle = record_names_cycle},
+    {.fmt = fmt_record_chat,  .cycle = record_chat_cycle },
+};
+
+static Menu MENUS[MEN_SIZE] = {
+    [MEN_MAIN] = {.name = "option.options",  MENU_OPTIONS(MAIN_OPTIONS)    },
+    [MEN_CONTROLS] = {.name = "option.controls", MENU_OPTIONS(CONTROLS_OPTIONS)},
+    [MEN_GAMEPLAY] = {.name = "option.gameplay", MENU_OPTIONS(GAMEPLAY_OPTIONS)},
+    [MEN_VIDEO] = {.name = "option.video",    MENU_OPTIONS(VIDEO_OPTIONS)   },
+    [MEN_AUDIO] = {.name = "option.audio",    MENU_OPTIONS(AUDIO_OPTIONS)   },
+    [MEN_NETWORK] = {.name = "option.network",  MENU_OPTIONS(NETWORK_OPTIONS) },
+    [MEN_REPLAYS] = {.name = "option.replays",  MENU_OPTIONS(REPLAYS_OPTIONS) },
+};
+
+static Catalog CATALOG = {.current = MEN_MAIN, CATALOG_MENUS(MENUS)};
 
 // =======
 // OPTIONS

@@ -4,7 +4,7 @@
 #include "K_net.h"
 #include "K_video.h"
 
-static Option OPTIONS[MAX_OPTIONS] = {0};
+static Option OPTIONS[3] = {0};
 static size_t option = 0;
 
 static void options_option() {
@@ -61,7 +61,7 @@ static void create(UI* ui) {
 }
 
 static void tick(UI* ui) {
-    tick_options(NULL, OPTIONS, &option, 0);
+    tick_options(NULL, OPTIONS, SDL_arraysize(OPTIONS), &option, 0);
     if (kb_pressed(KB_UI_BACK)) {
         play_generic_sound("ui/select", 0);
         ui->flags |= UIF_DESTROY;
@@ -81,7 +81,7 @@ static void draw(const UI* ui) {
     batch_align(B_ALIGN(FA_CENTER, FA_TOP));
     batch_string("header", 32.f, LFMT("menu.paused"));
 
-    draw_options(OPTIONS, option, 56.f);
+    draw_options(OPTIONS, SDL_arraysize(OPTIONS), option, 56.f);
 }
 
 const UITable TAB_PAUSE = {

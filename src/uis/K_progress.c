@@ -29,7 +29,7 @@ static void no_option() {
     jump_to_world(&ctx, TRUE);
 }
 
-static Option SAVE_OPTIONS[MAX_OPTIONS] = {
+static Option SAVE_OPTIONS[] = {
     {.name = "option.yes", .callback = yes_option},
     {.name = "option.no",  .callback = no_option },
 };
@@ -52,7 +52,7 @@ static void tick_save(UI* ui) {
     }
 
     character_frame += 3;
-    tick_options(NULL, SAVE_OPTIONS, &save_option, 0);
+    tick_options(NULL, SAVE_OPTIONS, SDL_arraysize(SAVE_OPTIONS), &save_option, 0);
 }
 
 static void draw_save(const UI* ui) {
@@ -75,7 +75,7 @@ static void draw_save(const UI* ui) {
         batch_string_wrap("header", 32.f, LFMT(fmt("level.%s", level->name)), SCREEN_HEIGHT - 32.f);
     }
 
-    draw_options(SAVE_OPTIONS, save_option, SCREEN_HEIGHT - 112.f);
+    draw_options(SAVE_OPTIONS, SDL_arraysize(SAVE_OPTIONS), save_option, SCREEN_HEIGHT - 112.f);
 
     batch_pos(B_F3_XY(HALF_SCREEN_WIDTH, SCREEN_HEIGHT - 16.f));
     batch_color(B_U4_WHITE);
