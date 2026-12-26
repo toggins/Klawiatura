@@ -1,0 +1,1636 @@
+{
+    "label": "hud.world.remix_8",
+    "tracks": [{ "track": "smk/bowser_remix" }],
+    "secrets": ["hud.end.remix"],
+    "size": [640, 1000],
+    "bounds": [0, 0, 640, 1000],
+    "time": 360,
+    "backdrops": [
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [0, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [64, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [128, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [192, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [256, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [320, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [384, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [448, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [512, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [576, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [-32, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [32, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [96, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [160, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [224, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [288, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [352, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [416, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [480, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [544, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [608, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [0, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [64, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [160, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [224, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [320, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [384, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [480, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [544, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [640, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [32, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [96, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [192, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [256, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [352, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [416, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [512, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [576, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [672, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [704, 836, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [736, 868, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [0, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [64, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [32, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [96, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [0, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [64, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [32, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [96, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [0, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [64, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [32, 1060, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [96, 1060, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [160, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [224, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [192, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [256, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [160, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [224, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [192, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [256, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [160, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [224, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [192, 1060, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [256, 1060, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [320, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [384, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [352, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [416, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [320, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [384, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [352, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [416, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [320, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [384, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [352, 1060, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [416, 1060, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [480, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [544, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [512, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [576, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [480, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [544, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [512, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [576, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [480, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [544, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [512, 1060, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [576, 1060, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [640, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [704, 900, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [672, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [736, 932, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [640, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [704, 964, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [672, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [736, 996, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [640, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [704, 1028, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [672, 1060, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [736, 1060, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [0, 868, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [128, 836, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [288, 836, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [448, 836, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [608, 836, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [160, 868, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [128, 900, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [0, 932, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [0, 996, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [0, 1060, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [160, 932, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [128, 964, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [128, 1028, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [160, 996, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [160, 1060, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [320, 868, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [288, 900, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [320, 932, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [288, 964, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [320, 996, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [288, 1028, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [320, 1060, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [480, 868, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [448, 900, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [480, 932, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [448, 964, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [480, 996, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [448, 1028, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [480, 1060, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [640, 868, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [608, 900, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [640, 932, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [608, 964, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [640, 996, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [608, 1028, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [640, 1060, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [768, 836, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [768, 900, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [768, 964, 20]
+        },
+        {
+            "def": "Brick Small",
+            "sprite": "tiles/brick/small",
+            "pos": [768, 1028, 20]
+        },
+        {
+            "def": "Lava Glow Bottom",
+            "pos": [0, 836, 19],
+            "size": [800, 256],
+            "colors": [
+                [163, 8, 8, 0],
+                [163, 8, 8, 0],
+                [163, 8, 8, 255],
+                [163, 8, 8, 255]
+            ]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 960, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 928, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 896, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 864, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 832, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 800, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 768, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 736, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 704, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 672, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 640, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 608, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 576, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 544, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 480, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 448, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [-32, 0, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 960, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 928, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 896, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 864, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 832, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 800, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 768, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 736, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 704, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 672, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 640, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 608, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 576, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 544, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 512, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 480, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 448, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 416, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 384, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 352, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 320, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 288, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 256, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 224, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 192, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 160, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 128, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 96, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 64, 20]
+        },
+        {
+            "def": "Brown Block",
+            "sprite": "tiles/block/brown",
+            "pos": [800, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [640, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [672, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [704, 0, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [736, 32, 20]
+        },
+        {
+            "def": "Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [768, 0, 20]
+        },
+        {
+            "def": "Castle Background 2",
+            "sprite": "backgrounds/castle2",
+            "pos": [0, 0, 190],
+            "size": [832, 1024],
+            "tile": [true, true]
+        },
+        {
+            "def": "Lava Bottom",
+            "sprite": "enemies/lava/bottom",
+            "pos": [0, 963, 10],
+            "size": [640, 160]
+        },
+        {
+            "def": "Gradient Background",
+            "pos": [0, 0, 188],
+            "size": [800, 992],
+            "colors": [
+                [8, 0, 0, 135],
+                [8, 0, 0, 135],
+                [216, 0, 0, 135],
+                [216, 0, 0, 135]
+            ]
+        },
+        {
+            "def": "Pipe Gray Bottom",
+            "sprite": "tiles/pipe/gray/v2",
+            "pos": [96, 64, 20]
+        },
+        {
+            "def": "Portrait",
+            "sprite": "scenery/portrait",
+            "pos": [128, 559, 189]
+        },
+        {
+            "def": "Portrait",
+            "sprite": "scenery/portrait",
+            "pos": [384, 559, 189]
+        },
+        {
+            "def": "Tank Interior Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [576, 644, 31],
+            "colors": [
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255]
+            ]
+        },
+        {
+            "def": "Tank Interior Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [608, 676, 31],
+            "colors": [
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255]
+            ]
+        },
+        {
+            "def": "Tank Interior Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [0, 644, 31],
+            "colors": [
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255]
+            ]
+        },
+        {
+            "def": "Tank Interior Brick",
+            "sprite": "tiles/brick/0",
+            "pos": [-32, 676, 31],
+            "colors": [
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255]
+            ]
+        },
+        {
+            "def": "Tank Interior Bowser Right",
+            "sprite": "tiles/tank/bowser/1",
+            "pos": [15, 574, 30],
+            "colors": [
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255]
+            ]
+        },
+        {
+            "def": "Tank Interior Bowser Left",
+            "sprite": "tiles/tank/bowser/0",
+            "pos": [564, 574, 30],
+            "colors": [
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255],
+                [132, 123, 123, 255]
+            ]
+        }
+    ],
+    "collisions": [
+        {
+            "pos": [-32, 0],
+            "size": [27, 31],
+            "cell_size": [32, 32],
+            "cells": [
+                [0, 30, 1],
+                [0, 29, 1],
+                [0, 28, 1],
+                [0, 27, 1],
+                [0, 26, 1],
+                [0, 25, 1],
+                [0, 24, 1],
+                [0, 23, 1],
+                [0, 22, 1],
+                [0, 21, 1],
+                [0, 20, 1],
+                [0, 19, 1],
+                [0, 18, 1],
+                [0, 17, 1],
+                [0, 16, 1],
+                [0, 15, 1],
+                [0, 14, 1],
+                [0, 13, 1],
+                [0, 12, 1],
+                [0, 11, 1],
+                [0, 10, 1],
+                [0, 9, 1],
+                [0, 8, 1],
+                [0, 7, 1],
+                [0, 6, 1],
+                [0, 5, 1],
+                [0, 4, 1],
+                [0, 3, 1],
+                [0, 2, 1],
+                [0, 0, 1],
+                [26, 30, 1],
+                [26, 29, 1],
+                [26, 28, 1],
+                [26, 27, 1],
+                [26, 26, 1],
+                [26, 25, 1],
+                [26, 24, 1],
+                [26, 23, 1],
+                [26, 22, 1],
+                [26, 21, 1],
+                [26, 20, 1],
+                [26, 19, 1],
+                [26, 18, 1],
+                [26, 17, 1],
+                [26, 16, 1],
+                [26, 15, 1],
+                [26, 14, 1],
+                [26, 13, 1],
+                [26, 12, 1],
+                [26, 11, 1],
+                [26, 10, 1],
+                [26, 9, 1],
+                [26, 8, 1],
+                [26, 7, 1],
+                [26, 6, 1],
+                [26, 5, 1],
+                [26, 4, 1],
+                [26, 3, 1],
+                [26, 2, 1],
+                [26, 1, 1]
+            ]
+        },
+        {
+            "pos": [32, 836],
+            "size": [12, 8],
+            "cell_size": [64, 32],
+            "cells": [
+                [2, 0, 1],
+                [3, 0, 1],
+                [7, 0, 1],
+                [8, 0, 1],
+                [0, 1, 1],
+                [1, 1, 1],
+                [5, 1, 1],
+                [6, 1, 1],
+                [10, 1, 1],
+                [11, 1, 1],
+                [0, 3, 1],
+                [1, 3, 1],
+                [0, 5, 1],
+                [1, 5, 1],
+                [0, 7, 1],
+                [1, 7, 1],
+                [2, 2, 1],
+                [3, 2, 1],
+                [2, 4, 1],
+                [3, 4, 1],
+                [2, 6, 1],
+                [3, 6, 1],
+                [5, 3, 1],
+                [6, 3, 1],
+                [5, 5, 1],
+                [6, 5, 1],
+                [5, 7, 1],
+                [6, 7, 1],
+                [7, 2, 1],
+                [8, 2, 1],
+                [7, 4, 1],
+                [8, 4, 1],
+                [7, 6, 1],
+                [8, 6, 1],
+                [10, 3, 1],
+                [11, 3, 1],
+                [10, 5, 1],
+                [11, 5, 1],
+                [10, 7, 1],
+                [11, 7, 1]
+            ]
+        },
+        {
+            "pos": [0, 836],
+            "size": [25, 8],
+            "cell_size": [32, 32],
+            "cells": [
+                [0, 1, 1],
+                [4, 0, 1],
+                [9, 0, 1],
+                [14, 0, 1],
+                [19, 0, 1],
+                [5, 1, 1],
+                [4, 2, 1],
+                [0, 3, 1],
+                [0, 5, 1],
+                [0, 7, 1],
+                [5, 3, 1],
+                [4, 4, 1],
+                [4, 6, 1],
+                [5, 5, 1],
+                [5, 7, 1],
+                [10, 1, 1],
+                [9, 2, 1],
+                [10, 3, 1],
+                [9, 4, 1],
+                [10, 5, 1],
+                [9, 6, 1],
+                [10, 7, 1],
+                [15, 1, 1],
+                [14, 2, 1],
+                [15, 3, 1],
+                [14, 4, 1],
+                [15, 5, 1],
+                [14, 6, 1],
+                [15, 7, 1],
+                [20, 1, 1],
+                [19, 2, 1],
+                [20, 3, 1],
+                [19, 4, 1],
+                [20, 5, 1],
+                [19, 6, 1],
+                [20, 7, 1],
+                [24, 0, 1],
+                [24, 2, 1],
+                [24, 4, 1],
+                [24, 6, 1]
+            ]
+        },
+        {
+            "pos": [96, 64],
+            "size": [1, 1],
+            "cell_size": [64, 64],
+            "cells": [[0, 0, 1]]
+        },
+        {
+            "pos": [-32, 32],
+            "size": [13, 1],
+            "cell_size": [64, 32],
+            "cells": [
+                [0, 0, 1],
+                [1, 0, 1],
+                [2, 0, 1],
+                [3, 0, 1],
+                [4, 0, 1],
+                [5, 0, 1],
+                [6, 0, 1],
+                [7, 0, 1],
+                [8, 0, 1],
+                [9, 0, 1],
+                [10, 0, 1],
+                [11, 0, 1],
+                [12, 0, 1]
+            ]
+        },
+        {
+            "pos": [0, 836],
+            "size": [12, 8],
+            "cell_size": [64, 32],
+            "cells": [
+                [0, 0, 1],
+                [1, 0, 1],
+                [5, 0, 1],
+                [6, 0, 1],
+                [10, 0, 1],
+                [3, 1, 1],
+                [4, 1, 1],
+                [8, 1, 1],
+                [9, 1, 1],
+                [11, 0, 1],
+                [0, 2, 1],
+                [1, 2, 1],
+                [0, 4, 1],
+                [1, 4, 1],
+                [0, 6, 1],
+                [1, 6, 1],
+                [3, 3, 1],
+                [4, 3, 1],
+                [3, 5, 1],
+                [4, 5, 1],
+                [3, 7, 1],
+                [4, 7, 1],
+                [5, 2, 1],
+                [6, 2, 1],
+                [5, 4, 1],
+                [6, 4, 1],
+                [5, 6, 1],
+                [6, 6, 1],
+                [8, 3, 1],
+                [9, 3, 1],
+                [8, 5, 1],
+                [9, 5, 1],
+                [8, 7, 1],
+                [9, 7, 1],
+                [10, 2, 1],
+                [11, 2, 1],
+                [10, 4, 1],
+                [11, 4, 1],
+                [10, 6, 1],
+                [11, 6, 1]
+            ]
+        },
+        {
+            "size": [13, 1],
+            "cell_size": [64, 32],
+            "cells": [
+                [0, 0, 1],
+                [1, 0, 1],
+                [2, 0, 1],
+                [3, 0, 1],
+                [4, 0, 1],
+                [5, 0, 1],
+                [6, 0, 1],
+                [7, 0, 1],
+                [8, 0, 1],
+                [9, 0, 1],
+                [10, 0, 1],
+                [11, 0, 1],
+                [12, 0, 1]
+            ]
+        }
+    ],
+    "actors": [
+        {
+            "def": "Player Spawn",
+            "id": 1,
+            "pos": [128, 127],
+            "values": [
+                [0, 0],
+                [1, 0],
+                [2, 0],
+                [3, 0],
+                [4, 3]
+            ],
+            "flags": 256
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [0, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [32, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [64, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [96, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [128, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [160, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [192, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [224, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [256, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [288, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [320, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [352, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [384, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [416, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [448, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [480, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [512, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [544, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [576, 945, 10]
+        },
+        {
+            "def": "Lava",
+            "id": 47,
+            "pos": [608, 945, 10]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "vel": [0, 2621],
+            "values": [[0, 0]],
+            "flags": 32
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 481],
+            "vel": [0, 65536],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 487],
+            "vel": [0, 131072],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 501],
+            "vel": [0, 196608],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 952],
+            "vel": [0, 131072],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 984],
+            "vel": [0, 65536],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 523],
+            "vel": [0, 262144],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 549],
+            "vel": [0, 327680],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 920],
+            "vel": [0, 196608],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 888],
+            "vel": [0, 262144],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 578],
+            "vel": [0, 393216],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Autoscroll",
+            "id": 15,
+            "pos": [320, 856],
+            "vel": [0, 327680],
+            "values": [[0, 0]]
+        },
+        {
+            "def": "Bowser",
+            "id": 53,
+            "pos": [515, 835],
+            "values": [
+                [0, 20],
+                [1, 262144],
+                [2, 8],
+                [3, -393216],
+                [4, 2],
+                [5, 117965],
+                [6, 98304],
+                [7, 100],
+                [8, 0],
+                [9, 41943040],
+                [10, 0],
+                [11, 8738]
+            ],
+            "flags": 49376
+        },
+        {
+            "def": "Peach Pipe",
+            "id": 172,
+            "pos": [288, 836],
+            "flags": 32
+        }
+    ]
+}
