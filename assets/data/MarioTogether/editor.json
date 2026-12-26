@@ -612,6 +612,17 @@
                 }
             ]
         },
+        "Peach Pipe": {
+            "type": "actor",
+            "id": 172,
+            "sprite": "tiles/pipe/green/v0",
+            "flags": [
+                {
+                    "name": "Gray",
+                    "index": 5
+                }
+            ]
+        },
         "Stone Block": {
             "type": "actor",
             "id": 24,
@@ -1043,7 +1054,8 @@
                     "items": ["Swing"]
                 },
                 "P-Switch",
-                "Waving Level"
+                "Waving Level",
+                "Peach Pipe"
             ]
         },
         {

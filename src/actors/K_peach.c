@@ -23,6 +23,8 @@ enum {
 
 #define FLG_CAGE_BROKEN CUSTOM_FLAG(0)
 
+#define FLG_PIPE_GRAY CUSTOM_FLAG(0)
+
 /* =====
    PEACH
    ===== */
@@ -332,4 +334,90 @@ const ActorTable TAB_PEACH_CAGE_SHARD = {
     .load = load_cage_shard,
     .tick = tick_cage_shard,
     .draw = draw_cage_shard,
+};
+
+/* =========
+   ITEM PIPE
+   ========= */
+
+static void load_pipe() {
+    load_sprite("tiles/pipe/green/v0", AKL_NEVER);
+    load_sprite("tiles/pipe/green/v1", AKL_NEVER);
+    load_actor(ACT_SUPER_MUSHROOM);
+    load_actor(ACT_FIRE_FLOWER);
+}
+
+static void load_pipe_special(const GameActor* actor) {
+    if (ANY_FLAG(actor, FLG_PIPE_GRAY)) {
+        load_sprite("tiles/pipe/gray/v0", AKL_NEVER);
+        load_sprite("tiles/pipe/gray/v1", AKL_NEVER);
+    }
+}
+
+static void create_pipe(GameActor* actor) {
+    actor->depth = Int2Fx(12);
+}
+
+static void tick_pipe(GameActor* actor) {
+    if (VAL(actor, PEACH_THROWS) > ((ActorValue)(gamecontext()->num_players) * 3)) {
+        if (VAL(actor, PEACH_FRAME) <= 100)
+            ++VAL(actor, PEACH_FRAME);
+        if (VAL(actor, PEACH_FRAME) > 100) {
+            move_actor(actor, Vadd(actor->pos, (FVec2){Fx0, Int2Fx(2)}));
+            if (actor->pos.y > levelinfo()->size.y)
+                FLAG_ON(actor, FLG_DESTROY);
+        }
+
+        return;
+    }
+
+    switch (get_sequence()->type) {
+    default:
+        break;
+    case GS_WIN:
+    case GS_BOSS_END:
+        return;
+    }
+
+    const GameState* game_state = gamestate();
+    if (game_state->time > 150 && (game_state->time % 250) == 0 && get_num_actors(ACT_FIRE_FLOWER) <= 0) {
+        for (PlayerID i = 0, n = gamecontext()->num_players; i < n; i++) {
+            const GamePlayer* player = get_player(i);
+            if (player == NULL || (player->powerup != POW_NONE && player->powerup != POW_SUPER_MUSHROOM))
+                continue;
+
+            GameActor* flower = create_actor(ACT_FIRE_FLOWER, Vadd(actor->pos, (FVec2){Int2Fx(32), Fx0}));
+            if (flower != NULL) {
+                flower->player = player->id;
+                flower->sprout = 32;
+            }
+
+            ++VAL(actor, PEACH_THROWS);
+            break;
+        }
+    }
+}
+
+static void draw_pipe(const GameActor* actor) {
+    batch_reset();
+
+    const char *top = "tiles/pipe/green/v0", *mid = "tiles/pipe/green/v1";
+    if (ANY_FLAG(actor, FLG_PIPE_GRAY)) {
+        top = "tiles/pipe/gray/v0";
+        mid = "tiles/pipe/gray/v1";
+    }
+
+    draw_actor(actor, top, FALSE);
+    batch_offset(B_F3_XY(0.f, -64.f));
+    draw_actor(actor, mid, FALSE);
+    batch_offset(B_F3_XY(0.f, -96.f));
+    draw_actor(actor, mid, FALSE);
+}
+
+const ActorTable TAB_PEACH_PIPE = {
+    .load = load_pipe,
+    .load_special = load_pipe_special,
+    .create = create_pipe,
+    .tick = tick_pipe,
+    .draw = draw_pipe,
 };

@@ -255,6 +255,7 @@ enum {
     ACT_BIG_BOO_DEAD,
     ACT_FUZZY,
     ACT_FUZZY_SPAWNER,
+    ACT_PEACH_PIPE,
 
     ACT_SIZE,
 };
