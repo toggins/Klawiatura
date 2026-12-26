@@ -13,6 +13,7 @@ enum {
     BA_HAMMER,
     BA_VOMIT,
     BA_VOMIT_START,
+    BA_SHELL,
 };
 
 enum {

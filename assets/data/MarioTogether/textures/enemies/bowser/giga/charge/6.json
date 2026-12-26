@@ -1,0 +1,6 @@
+{
+    "texture": "enemies/bowser/giga",
+    "size": [71, 78],
+    "offset": [42, 77],
+    "uvs": [1, 166, 72, 244]
+}

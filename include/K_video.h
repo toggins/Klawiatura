@@ -203,6 +203,7 @@ typedef Uint8 VideoBossType;
 enum {
     VBT_BOWSER,
     VBT_BIG_BOO,
+    VBT_BOWSER_GIGA,
 };
 
 typedef struct {

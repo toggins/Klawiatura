@@ -3,30 +3,34 @@
 #include "K_video.h"
 
 #include "actors/K_bowser.h"
+#include "actors/K_enemies.h"
 #include "actors/K_player.h"
 #include "actors/K_projectiles.h"
 #include "actors/K_screen.h"
 
-static const char* get_bowser_sprite(BowserAnimations animation, Uint8 frame) {
+static const char* get_bowser_sprite(BowserAnimations animation, Uint8 frame, Bool giga) {
+    const char* base = giga ? "enemies/bowser/giga/" : "enemies/bowser/";
     switch (animation) {
     default:
-        return fmt("enemies/bowser/%i", frame % 2);
+        return fmt("%s%i", base, frame % 2);
     case BA_FIRE:
-        return fmt("enemies/bowser/fire/%i", frame % 6);
+        return fmt("%sfire/%i", base, frame % 6);
     case BA_JUMP:
-        return fmt("enemies/bowser/jump/%i", frame % 3);
+        return fmt("%sjump/%i", base, frame % 3);
     case BA_FIRE_END:
-        return fmt("enemies/bowser/fire/end/%i", frame % 2);
+        return fmt("%sfire/end/%i", base, frame % 2);
     case BA_CHARGE:
-        return fmt("enemies/bowser/charge/%i", ((frame >= 8) ? (5 + ((frame - 5) % 3)) : frame) % 8);
+        return fmt("%scharge/%i", base, ((frame >= 8) ? (5 + ((frame - 5) % 3)) : frame) % 8);
     case BA_HAMMER_START:
-        return fmt("enemies/bowser/hammer/start/%i", frame % 2);
+        return fmt("%shammer/start/%i", base, frame % 2);
     case BA_HAMMER:
-        return fmt("enemies/bowser/hammer/%i", frame % 3);
+        return fmt("%shammer/%i", base, frame % 3);
     case BA_VOMIT:
-        return fmt("enemies/bowser/vomit/%i", frame % 9);
+        return fmt("%svomit/%i", base, frame % 9);
     case BA_VOMIT_START:
-        return "enemies/bowser/vomit/start";
+        return fmt("%svomit/start", base);
+    case BA_SHELL:
+        return fmt("%sshell/%i", base, frame % 8);
     }
 
     return NULL;
@@ -86,6 +90,29 @@ static void load_special(const GameActor* actor) {
         const char* secret = get_game_secret(VAL(actor, BOWSER_SECRET));
         if (secret != NULL && secret[0] != '$')
             load_localized_sprite(secret, AKL_NEVER);
+    }
+
+    if (ANY_FLAG(actor, FLG_BOWSER_GIGA)) {
+        load_sprite_num("enemies/bowser/giga/%u", 2, AKL_NEVER);
+        load_sprite_num("enemies/bowser/giga/jump/%u", 3, AKL_NEVER);
+        load_sprite_num("enemies/bowser/giga/fire/%u", 6, AKL_NEVER);
+        load_sprite_num("enemies/bowser/giga/fire/end/%u", 2, AKL_NEVER);
+        load_sprite_num("enemies/bowser/giga/shell/%u", 8, AKL_NEVER);
+        load_sprite_num("enemies/bowser/giga/dead/%u", 2, AKL_NEVER);
+        load_sprite("ui/boss/bowser_giga", AKL_NEVER);
+
+        if (ANY_FLAG(actor, FLG_BOWSER_CHARGE))
+            load_sprite_num("enemies/bowser/giga/charge/%u", 8, AKL_NEVER);
+
+        if (ANY_FLAG(actor, FLG_BOWSER_HAMMER)) {
+            load_sprite_num("enemies/bowser/giga/hammer/start/%u", 2, AKL_NEVER);
+            load_sprite_num("enemies/bowser/giga/hammer/%u", 3, AKL_NEVER);
+        }
+
+        if (ANY_FLAG(actor, FLG_BOWSER_VOMIT)) {
+            load_sprite("enemies/bowser/giga/vomit/start", AKL_NEVER);
+            load_sprite_num("enemies/bowser/giga/vomit/%u", 9, AKL_NEVER);
+        }
     }
 }
 
@@ -219,6 +246,11 @@ static void pre_tick(GameActor* actor) {
     case BA_VOMIT_START: {
         return;
     }
+
+    case BA_SHELL: {
+        VAL(actor, BOWSER_FRAME) += FxHalf;
+        return;
+    }
     }
 
     if (TOUCHING(actor, TOUCH_BOTTOM)) {
@@ -275,7 +307,7 @@ static void tick(GameActor* actor) {
         // !!! CLIENT-SIDE !!!
         VideoBoss* vboss = &videostate()->boss;
         vboss->active = TRUE;
-        vboss->type = VBT_BOWSER;
+        vboss->type = ANY_FLAG(actor, FLG_BOWSER_GIGA) ? VBT_BOWSER_GIGA : VBT_BOWSER;
         // !!! CLIENT-SIDE !!!
     }
 
@@ -286,12 +318,17 @@ static void tick(GameActor* actor) {
     // 803, 804 (modified)
     if (VAL(actor, BOWSER_MOVE) > 0 && VAL(actor, BOWSER_ANIMATION) != BA_HAMMER_START
         && VAL(actor, BOWSER_ANIMATION) != BA_HAMMER && VAL(actor, BOWSER_ANIMATION) != BA_VOMIT
-        && VAL(actor, BOWSER_ANIMATION) != BA_VOMIT_START)
+        && VAL(actor, BOWSER_ANIMATION) != BA_VOMIT_START && VAL(actor, BOWSER_ANIMATION) != BA_SHELL)
     {
         actor->vel.x = ANY_FLAG(actor, FLG_BOWSER_RIGHT) ? VAL(actor, BOWSER_SPEED) : -VAL(actor, BOWSER_SPEED);
         --VAL(actor, BOWSER_MOVE);
     } else {
         actor->vel.x = Fx0;
+    }
+
+    if (VAL(actor, BOWSER_ANIMATION) == BA_SHELL && VAL(actor, BOWSER_ATTACK) > 60) {
+        actor->vel.x
+            = Fmul(ANY_FLAG(actor, FLG_BOWSER_RIGHT) ? VAL(actor, BOWSER_SPEED) : -VAL(actor, BOWSER_SPEED), Int2Fx(2));
     }
 
     // 805, 806 (modified)
@@ -306,7 +343,7 @@ static void tick(GameActor* actor) {
     if (VAL(actor, BOWSER_JUMP_CHANCE) > 0 && (game_state->time % VAL(actor, BOWSER_JUMP_CHANCE)) == 0
         && ANY_FLAG(actor, FLG_BOWSER_ACTIVE))
     {
-        VAL(actor, BOWSER_JUMP) = rng(20);
+        VAL(actor, BOWSER_JUMP) = rng((VAL(actor, BOWSER_ANIMATION) == BA_SHELL) ? 11 : 20);
     }
 
     // 811 (modified)
@@ -320,7 +357,9 @@ static void tick(GameActor* actor) {
     }
 
     // 813, 814
-    if (VAL(actor, BOWSER_ANIMATION) != BA_VOMIT && VAL(actor, BOWSER_ANIMATION) != BA_VOMIT_START) {
+    if (VAL(actor, BOWSER_ANIMATION) != BA_VOMIT && VAL(actor, BOWSER_ANIMATION) != BA_VOMIT_START
+        && VAL(actor, BOWSER_ANIMATION) != BA_SHELL)
+    {
         const FVec2 ppos = nearest_player_pos(actor->pos);
         if (actor->pos.x > ppos.x)
             FLAG_ON(actor, FLG_X_FLIP);
@@ -330,25 +369,42 @@ static void tick(GameActor* actor) {
 
     // 817 (modified)
     if (ANY_FLAG(actor, FLG_BOWSER_ACTIVE)) {
-        const Bool neutral = VAL(actor, BOWSER_ANIMATION) != BA_FIRE && VAL(actor, BOWSER_ANIMATION) != BA_CHARGE
-                             && VAL(actor, BOWSER_ANIMATION) != BA_HAMMER_START
-                             && VAL(actor, BOWSER_ANIMATION) != BA_HAMMER && VAL(actor, BOWSER_ANIMATION) != BA_VOMIT
-                             && VAL(actor, BOWSER_ANIMATION) != BA_VOMIT_START;
-        if (ANY_FLAG(actor, FLG_BOWSER_DEVASTATOR | FLG_BOWSER_CHARGE)) {
-            if (VAL(actor, BOWSER_ATTACK) <= 150 && neutral)
-                VAL(actor, BOWSER_ATTACK) += VAL(actor, BOWSER_ATTACK_CHANCE);
+        if (VAL(actor, BOWSER_ANIMATION) == BA_SHELL) {
+            VAL(actor, BOWSER_ATTACK) += VAL(actor, BOWSER_ATTACK_CHANCE);
         } else {
-            if (VAL(actor, BOWSER_ATTACK_CHANCE) <= 5 || neutral)
-                VAL(actor, BOWSER_ATTACK) += rng(VAL(actor, BOWSER_ATTACK_CHANCE));
+            const Bool neutral
+                = VAL(actor, BOWSER_ANIMATION) != BA_FIRE && VAL(actor, BOWSER_ANIMATION) != BA_CHARGE
+                  && VAL(actor, BOWSER_ANIMATION) != BA_HAMMER_START && VAL(actor, BOWSER_ANIMATION) != BA_HAMMER
+                  && VAL(actor, BOWSER_ANIMATION) != BA_VOMIT && VAL(actor, BOWSER_ANIMATION) != BA_VOMIT_START;
+            if (ANY_FLAG(actor, FLG_BOWSER_DEVASTATOR | FLG_BOWSER_CHARGE)) {
+                if (VAL(actor, BOWSER_ATTACK) <= 150 && neutral)
+                    VAL(actor, BOWSER_ATTACK) += VAL(actor, BOWSER_ATTACK_CHANCE);
+            } else {
+                if (VAL(actor, BOWSER_ATTACK_CHANCE) <= 5 || neutral)
+                    VAL(actor, BOWSER_ATTACK) += rng(VAL(actor, BOWSER_ATTACK_CHANCE));
+            }
         }
     }
 
     // 818
-    if (VAL(actor, BOWSER_ATTACK) > 150) {
+    if (VAL(actor, BOWSER_ATTACK) > 150 && VAL(actor, BOWSER_ANIMATION) != BA_SHELL) {
         switch (VAL(actor, BOWSER_CHARGE)) {
         default: {
             VAL(actor, BOWSER_ATTACK) = 0;
             VAL(actor, BOWSER_ANIMATION) = BA_FIRE;
+            VAL(actor, BOWSER_FRAME) = Fx0;
+
+            break;
+        }
+
+        case 1: {
+            VAL(actor, BOWSER_ATTACK) = 0;
+            if (ANY_FLAG(actor, FLG_BOWSER_GIGA)) {
+                VAL(actor, BOWSER_ANIMATION) = BA_SHELL;
+                FLAG_OFF(actor, FLG_X_FLIP);
+            } else {
+                VAL(actor, BOWSER_ANIMATION) = BA_FIRE;
+            }
             VAL(actor, BOWSER_FRAME) = Fx0;
 
             break;
@@ -403,6 +459,12 @@ static void tick(GameActor* actor) {
             break;
         }
         }
+    }
+    if (VAL(actor, BOWSER_ANIMATION) == BA_SHELL && VAL(actor, BOWSER_ATTACK) > 600) {
+        VAL(actor, BOWSER_ATTACK) = 0;
+        VAL(actor, BOWSER_ANIMATION) = BA_IDLE;
+        VAL(actor, BOWSER_FRAME) = Fx0;
+        ++VAL(actor, BOWSER_CHARGE);
     }
 
     if (VAL(actor, BOWSER_CHARGE) == 9 && VAL(actor, BOWSER_VOMIT) > Fx0)
@@ -518,6 +580,20 @@ static void tick(GameActor* actor) {
     if (VAL(actor, BOWSER_HURT) > 0 && VAL(actor, BOWSER_FADE) <= 0)
         FLAG_OFF(actor, FLG_BOWSER_FADE_IN);
 
+    if (ANY_FLAG(actor, FLG_BOWSER_GIGA)) {
+        if (VAL(actor, BOWSER_ANIMATION) == BA_SHELL) {
+            actor->box.start.x = Int2Fx(-28);
+            actor->box.start.y = Int2Fx(-37);
+            actor->box.end.x = Int2Fx(29);
+            actor->box.end.y = Fx1;
+        } else {
+            actor->box.start.x = Int2Fx(-30);
+            actor->box.start.y = Int2Fx(-69);
+            actor->box.end.x = Int2Fx(30);
+            actor->box.end.y = Fx1;
+        }
+    }
+
     // 848
     if (VAL(actor, BOWSER_HEALTH) <= 0) {
         if (get_num_actors(ACT_BOWSER) <= 1 && get_num_actors(ACT_BIG_BOO) <= 0) {
@@ -543,7 +619,7 @@ static void tick(GameActor* actor) {
 
         GameActor* dead = create_actor(ACT_BOWSER_DEAD, actor->pos);
         if (dead != NULL) {
-            FLAG_ON(dead, actor->flags & FLG_X_FLIP);
+            FLAG_ON(dead, actor->flags & (FLG_X_FLIP | FLG_BOWSER_GIGA));
             align_interp(dead, actor);
         }
         FLAG_ON(actor, FLG_DESTROY);
@@ -554,7 +630,7 @@ static void tick(GameActor* actor) {
 
     displace_actor(actor, Int2Fx(10), FALSE);
 
-    if (ANY_FLAG(actor, FLG_BOWSER_GUN)) {
+    if (ANY_FLAG(actor, FLG_BOWSER_GUN) && VAL(actor, BOWSER_ANIMATION) != BA_SHELL) {
         if (VAL(actor, BOWSER_GUN) > 100) {
             VAL(actor, BOWSER_GUN) = 0;
 
@@ -590,7 +666,7 @@ static void post_tick(GameActor* actor) {
 
     VAL(effect, BOWSER_EFFECT_ANIMATION) = VAL(actor, BOWSER_ANIMATION);
     VAL(effect, BOWSER_EFFECT_FRAME) = Fx2Int(VAL(actor, BOWSER_FRAME));
-    FLAG_ON(effect, actor->flags & FLG_X_FLIP);
+    FLAG_ON(effect, actor->flags & (FLG_X_FLIP | FLG_BOWSER_GIGA));
 
     align_interp(effect, actor);
 }
@@ -598,9 +674,12 @@ static void post_tick(GameActor* actor) {
 static void draw(const GameActor* actor) {
     batch_reset();
     batch_color(B_U4_ALPHA((1.f - ((float)VAL(actor, BOWSER_FADE) / 128.f)) * 255.f));
-    draw_actor(actor, get_bowser_sprite(VAL(actor, BOWSER_ANIMATION), Fx2Int(VAL(actor, BOWSER_FRAME))), FALSE);
+    draw_actor(actor,
+        get_bowser_sprite(
+            VAL(actor, BOWSER_ANIMATION), Fx2Int(VAL(actor, BOWSER_FRAME)), ANY_FLAG(actor, FLG_BOWSER_GIGA)),
+        FALSE);
 
-    if (ANY_FLAG(actor, FLG_BOWSER_GUN)) {
+    if (ANY_FLAG(actor, FLG_BOWSER_GUN) && VAL(actor, BOWSER_ANIMATION) != BA_SHELL) {
         batch_offset(B_F3_XY(ANY_FLAG(actor, FLG_X_FLIP) ? 23.f : -23.f, 22.f));
         batch_flip(B_B2_FALSE);
         batch_color(B_U4_WHITE);
@@ -621,7 +700,7 @@ static void collide(GameActor* actor, GameActor* from) {
         if (VAL(from, PLAYER_STARMAN) > 0)
             break;
 
-        if (from->pos.y < (actor->pos.y - Int2Fx(45))) {
+        if (VAL(actor, BOWSER_ANIMATION) != BA_SHELL && from->pos.y < (actor->pos.y - Int2Fx(45))) {
             if (VAL(actor, BOWSER_HURT) > 0 || (from->vel.y < Fx0 && !ANY_FLAG(from, FLG_PLAYER_STOMP)))
                 break;
 
@@ -646,6 +725,15 @@ static void collide(GameActor* actor, GameActor* from) {
 
     case ACT_FIREBALL_PROJECTILE:
     case ACT_BULLET_PROJECTILE: {
+        if (VAL(actor, BOWSER_ANIMATION) == BA_SHELL) {
+            if (from->type == ACT_BULLET_PROJECTILE)
+                block_bullet(from);
+            else
+                block_fireball(from);
+
+            break;
+        }
+
         if (get_player(from->player) == NULL || VAL(actor, BOWSER_HURT) > 0)
             break;
 
@@ -659,6 +747,11 @@ static void collide(GameActor* actor, GameActor* from) {
     }
 
     case ACT_BEETROOT_PROJECTILE: {
+        if (VAL(actor, BOWSER_ANIMATION) == BA_SHELL) {
+            block_beetroot(from);
+            break;
+        }
+
         if (get_player(from->player) == NULL || VAL(actor, BOWSER_HURT) > 0)
             break;
 
@@ -783,7 +876,10 @@ static void tick_dead(GameActor* actor) {
 
 static void draw_dead(const GameActor* actor) {
     batch_reset();
-    draw_actor(actor, fmt("enemies/bowser/dead/%i", (VAL(actor, BOWSER_DEAD) / 2) % 2), FALSE);
+    draw_actor(actor,
+        fmt(ANY_FLAG(actor, FLG_BOWSER_GIGA) ? "enemies/bowser/giga/dead/%i" : "enemies/bowser/dead/%i",
+            (VAL(actor, BOWSER_DEAD) / 2) % 2),
+        FALSE);
 }
 
 const ActorTable TAB_BOWSER_DEAD = {
@@ -812,7 +908,10 @@ static void tick_effect(GameActor* actor) {
 static void draw_effect(const GameActor* actor) {
     batch_reset();
     batch_color(B_U4_ALPHA(Fx2Float(VAL(actor, BOWSER_EFFECT_ALPHA)) * 255.f));
-    draw_actor(actor, get_bowser_sprite(VAL(actor, BOWSER_EFFECT_ANIMATION), VAL(actor, BOWSER_EFFECT_FRAME)), FALSE);
+    draw_actor(actor,
+        get_bowser_sprite(
+            VAL(actor, BOWSER_EFFECT_ANIMATION), VAL(actor, BOWSER_EFFECT_FRAME), ANY_FLAG(actor, FLG_BOWSER_GIGA)),
+        FALSE);
 }
 
 const ActorTable TAB_BOWSER_EFFECT = {

@@ -1625,6 +1625,9 @@ static void draw_hud() {
         case VBT_BIG_BOO:
             batch_sprite("ui/boss/big_boo");
             break;
+        case VBT_BOWSER_GIGA:
+            batch_sprite("ui/boss/bowser_giga");
+            break;
         }
 
         float bx = 0.f;
