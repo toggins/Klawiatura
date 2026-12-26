@@ -1057,7 +1057,7 @@
         {
             "def": "Lava Bottom",
             "sprite": "enemies/lava/bottom",
-            "pos": [0, 963, 10],
+            "pos": [0, 960, 10],
             "size": [640, 160]
         },
         {
