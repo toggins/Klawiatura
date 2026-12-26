@@ -249,9 +249,8 @@ static void load_big_boo() {
 }
 
 static void create_big_boo(GameActor* actor) {
-    actor->box.start.x = actor->box.start.y = Int2Fx(-63);
-    actor->box.end.x = Int2Fx(64);
-    actor->box.end.y = Int2Fx(65);
+    actor->box.start.x = actor->box.start.y = Int2Fx(-64);
+    actor->box.end.x = actor->box.end.y = Int2Fx(64);
 
     actor->depth = 2;
 
