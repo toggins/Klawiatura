@@ -3131,6 +3131,7 @@ SolidFlags displace_actor(GameActor* actor, Fixed climb, Bool unstuck) {
         cx2 = SDL_clamp(cx2, 0, MAX_CELLS - 1);
         cy2 = SDL_clamp(cy2, 0, MAX_CELLS - 1);
 
+        const Bool up = actor->vel.y < Fx0;
         for (Sint32 cx = cx1; cx <= cx2; cx++) {
             for (Sint32 cy = cy1; cy <= cy2; cy++) {
                 GameActor* next = get_actor(game_state->grid[cx + (cy * MAX_CELLS)]);
@@ -3181,7 +3182,7 @@ SolidFlags displace_actor(GameActor* actor, Fixed climb, Bool unstuck) {
                         continue;
                     }
 
-                    if (actor->vel.y < Fx0) {
+                    if (up) {
                         if ((solid & SOL_SOLID)
                             || ((solid & SOL_BOTTOM) && (npos.y + actor->box.start.y - actor->vel.y) >= dbox.end.y))
                         {
@@ -3262,7 +3263,7 @@ SolidFlags displace_actor(GameActor* actor, Fixed climb, Bool unstuck) {
                         continue;
                     }
 
-                    if (actor->vel.y < Fx0) {
+                    if (up) {
                         if ((solid & SOL_SOLID)
                             || ((solid & SOL_BOTTOM) && (npos.y + actor->box.start.y - actor->vel.y) >= cbox.end.y))
                         {
