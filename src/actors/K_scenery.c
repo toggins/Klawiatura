@@ -18,6 +18,11 @@ enum {
 
     VAL_HEAT_START_X = 0,
     VAL_HEAT_END_X,
+
+    VAL_SHOOTING_START_X = 0,
+    VAL_SHOOTING_START_Y,
+    VAL_SHOOTING_END_X,
+    VAL_SHOOTING_END_Y,
 };
 
 #define FLG_SCENERY_ACTIVE CUSTOM_FLAG(0)
@@ -529,8 +534,6 @@ static void load_shooting_star_spawner() {
 }
 
 static void tick_shooting_star_spawner(GameActor* actor) {
-    (void)actor;
-
     if ((gamestate()->time % 5) > 0)
         return;
 
@@ -540,8 +543,15 @@ static void tick_shooting_star_spawner(GameActor* actor) {
             continue;
 
         const GameActor* pawn = get_actor(player->actor);
-        if (pawn == NULL || pawn->type != ACT_PLAYER || rng(20) != 10)
+        if (pawn == NULL || pawn->type != ACT_PLAYER
+            || (VAL(actor, SHOOTING_START_X) != VAL(actor, SHOOTING_END_X)
+                && (pawn->pos.x <= VAL(actor, SHOOTING_START_X) || pawn->pos.x >= VAL(actor, SHOOTING_END_X)))
+            || (VAL(actor, SHOOTING_START_Y) != VAL(actor, SHOOTING_END_Y)
+                && (pawn->pos.y <= VAL(actor, SHOOTING_START_Y) || pawn->pos.y >= VAL(actor, SHOOTING_END_Y)))
+            || rng(20) != 10)
+        {
             continue;
+        }
 
         FVec2 spos = get_player_view(player);
         spos.x += Int2Fx(100) + Int2Fx(rng(800));
