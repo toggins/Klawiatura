@@ -332,6 +332,7 @@ typedef Uint8 SolidFlags;
 #define SOL_GHOST (SolidFlags)(1U << 6)
 #define SOL_HURT (SolidFlags)(1U << 7)
 
+#define SOL_SEMISOLID (SOL_TOP | SOL_LEFT | SOL_BOTTOM | SOL_RIGHT)
 #define SOL_SLOPE_LEFT (SOL_SLOPE | SOL_RIGHT)
 #define SOL_SLOPE_RIGHT (SOL_SLOPE | SOL_LEFT)
 #define SOL_HAZARD (SOL_HURT)

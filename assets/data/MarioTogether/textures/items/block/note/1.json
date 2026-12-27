@@ -1,0 +1,5 @@
+{
+    "texture": "items/block/note",
+    "size": [32, 32],
+    "uvs": [35, 1, 67, 33]
+}

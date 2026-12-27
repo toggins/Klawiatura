@@ -4,20 +4,21 @@
 
 #include "actors/K_blocks.h"
 #include "actors/K_effects.h"
+#include "actors/K_player.h"
 #include "actors/K_powerups.h"
 #include "actors/K_projectiles.h"
 #include "actors/K_pswitch.h"
 #include "actors/K_thwomp.h"
 
 static Bool bump_block(GameActor* actor, GameActor* from, Bool strong) {
-    if (actor == NULL || ANY_FLAG(actor, FLG_BLOCK_EMPTY))
+    if (actor == NULL || (ANY_FLAG(actor, FLG_BLOCK_EMPTY) && VAL(actor, BLOCK_TYPE) != BLOCK_NOTE))
         return FALSE;
 
     if (ANY_FLAG(actor, FLG_BLOCK_REPEAT)) {
         if (VAL(actor, BLOCK_TIME) <= 0) {
             VAL(actor, BLOCK_TIME) = 1;
         } else if (from != NULL && from->type == ACT_PLAYER && VAL(actor, BLOCK_BUMP) > 0
-                   && VAL(actor, BLOCK_TIME) <= 301)
+                   && VAL(actor, BLOCK_TIME) <= 301 && VAL(actor, BLOCK_TYPE) != BLOCK_NOTE)
         {
             return FALSE;
         }
@@ -66,6 +67,7 @@ static Bool bump_block(GameActor* actor, GameActor* from, Bool strong) {
             FLAG_ON(actor, FLG_DESTROY);
         } else if (VAL(actor, BLOCK_TYPE) != BLOCK_STONE) {
             VAL(actor, BLOCK_BUMP) = 1;
+            VAL(actor, BLOCK_BUMP_ANGLE) = 3;
             play_state_sound("bump", PLAY_POS, A_ACTOR(actor));
         }
 
@@ -79,6 +81,7 @@ static Bool bump_block(GameActor* actor, GameActor* from, Bool strong) {
     }
 
     VAL(actor, BLOCK_BUMP) = 1;
+    VAL(actor, BLOCK_BUMP_ANGLE) = 3;
 
     if (from != NULL && get_player(from->player) != NULL) {
         GameActor* bump = create_actor(ACT_BLOCK_BUMP, actor->pos);
@@ -88,6 +91,7 @@ static Bool bump_block(GameActor* actor, GameActor* from, Bool strong) {
 
     if (VAL(actor, BLOCK_ITEM) == ACT_NULL || ANY_FLAG(actor, FLG_BLOCK_EMPTY)) {
         play_state_sound("bump", PLAY_POS, A_ACTOR(actor));
+
         return TRUE;
     }
 
@@ -168,12 +172,49 @@ static Bool bump_block(GameActor* actor, GameActor* from, Bool strong) {
     return TRUE;
 }
 
+static void bump_note_block(GameActor* actor, GameActor* from, ActorValue angle) {
+    VAL(actor, BLOCK_BUMP) = 1;
+    VAL(actor, BLOCK_BUMP_ANGLE) = angle;
+    FLAG_OFF(actor, FLG_BLOCK_HIDDEN);
+
+    switch (angle) {
+    default: {
+        from->vel.x = Int2Fx(5);
+
+        play_state_sound("bump", PLAY_POS, A_ACTOR(actor));
+        break;
+    }
+
+    case 1: {
+        from->vel.y = (from->type == ACT_PLAYER) ? Fmul((VAL(from, PLAYER_SPRING) > 0) ? Int2Fx(-19) : Int2Fx(-10),
+                                                       get_player_jump(get_player(from->player)))
+                                                 : Int2Fx(-10);
+
+        play_state_sound("spring", PLAY_POS, A_ACTOR(actor));
+        break;
+    }
+
+    case 2: {
+        from->vel.x = Int2Fx(-5);
+
+        play_state_sound("bump", PLAY_POS, A_ACTOR(actor));
+        break;
+    }
+
+    case 3:
+        play_state_sound("bump", PLAY_POS, A_ACTOR(actor));
+        break;
+    }
+}
+
 /* =====
    BLOCK
    ===== */
 
 static SolidFlags is_solid(const GameActor* actor) {
-    return ANY_FLAG(actor, FLG_BLOCK_HIDDEN) ? (SOL_BOTTOM | SOL_GHOST) : SOL_SOLID;
+    return ANY_FLAG(actor, FLG_BLOCK_HIDDEN)
+               ? (((VAL(actor, BLOCK_TYPE) == BLOCK_NOTE) ? SOL_SEMISOLID : SOL_BOTTOM) | SOL_GHOST)
+               : SOL_SOLID;
 }
 
 static void load() {
@@ -210,6 +251,13 @@ static void load_special(const GameActor* actor) {
 
         break;
     }
+
+    case BLOCK_NOTE: {
+        load_sprite_num("items/block/note/%u", 4, AKL_NEVER);
+        load_sound("spring", AKL_NEVER);
+
+        break;
+    }
     }
 
     if (VAL(actor, BLOCK_ITEM) != ACT_NULL) {
@@ -235,12 +283,15 @@ static void create(GameActor* actor) {
     actor->box.end.x = actor->box.end.y = Int2Fx(32);
 
     actor->depth = 1310719;
+
+    VAL(actor, BLOCK_BUMP_ANGLE) = 3;
 }
 
 static void pre_tick(GameActor* actor) {
     if (VAL(actor, BLOCK_BUMP) > 0) {
         ++VAL(actor, BLOCK_BUMP);
-        if (VAL(actor, BLOCK_BUMP) > ((VAL(actor, BLOCK_TYPE) == BLOCK_BRICK && ANY_FLAG(actor, FLG_BLOCK_EMPTY))
+        if (VAL(actor, BLOCK_BUMP) > (((VAL(actor, BLOCK_TYPE) == BLOCK_BRICK || VAL(actor, BLOCK_TYPE) == BLOCK_NOTE)
+                                          && ANY_FLAG(actor, FLG_BLOCK_EMPTY))
                                           ? (ANY_FLAG(actor, FLG_BLOCK_GRAY) ? 10 : 11)
                                           : (ANY_FLAG(actor, FLG_BLOCK_GRAY) ? 6 : 10)))
         {
@@ -261,6 +312,13 @@ static void pre_tick(GameActor* actor) {
             --VAL(actor, BLOCK_PENALTY);
         }
     }
+}
+
+static void post_tick(GameActor* actor) {
+    if (VAL(actor, BLOCK_BUMP) > 0)
+        VAL(actor, BLOCK_FRAME) = 0;
+    else
+        VAL(actor, BLOCK_FRAME) += 9;
 }
 
 static void draw(const GameActor* actor) {
@@ -297,8 +355,9 @@ static void draw(const GameActor* actor) {
             break;
         }
 
-        case BLOCK_BRICK: {
-            if (ANY_FLAG(actor, FLG_BLOCK_EMPTY)) {
+        case BLOCK_BRICK:
+        case BLOCK_NOTE: {
+            if (ANY_FLAG(actor, FLG_BLOCK_EMPTY) && VAL(actor, BLOCK_TYPE) != BLOCK_NOTE) {
                 if (ANY_FLAG(actor, FLG_BLOCK_GRAY)) {
                     switch (VAL(actor, BLOCK_BUMP)) {
                     default:
@@ -395,19 +454,35 @@ static void draw(const GameActor* actor) {
         }
         }
     }
-    batch_offset(B_F3_XY(0.f, bump));
+    switch (VAL(actor, BLOCK_BUMP_ANGLE)) {
+    default:
+        batch_offset(B_F3_XY(bump, 0.f));
+        break;
+    case 1:
+        batch_offset(B_F3_XY(0.f, -bump));
+        break;
+    case 2:
+        batch_offset(B_F3_XY(-bump, 0.f));
+        break;
+    case 3:
+        batch_offset(B_F3_XY(0.f, bump));
+        break;
+    }
 
     const char* sprite = "items/block/empty";
-    if (!ANY_FLAG(actor, FLG_BLOCK_EMPTY) || VAL(actor, BLOCK_REFILL) > 0) {
+    if (!ANY_FLAG(actor, FLG_BLOCK_EMPTY) || VAL(actor, BLOCK_TYPE) == BLOCK_NOTE || VAL(actor, BLOCK_REFILL) > 0) {
         switch (VAL(actor, BLOCK_TYPE)) {
         default:
-            sprite = fmt("items/block/%i", ((gamestate()->time * 9) / 100) % 3);
+            sprite = fmt("items/block/%i", (VAL(actor, BLOCK_FRAME) / 100) % 3);
             break;
         case BLOCK_BRICK:
             sprite = ANY_FLAG(actor, FLG_BLOCK_GRAY) ? "items/block/brick_gray" : "items/block/brick";
             break;
         case BLOCK_STONE:
             sprite = "items/block/stone";
+            break;
+        case BLOCK_NOTE:
+            sprite = fmt("items/block/note/%i", (VAL(actor, BLOCK_FRAME) / 100) % 4);
             break;
         }
     }
@@ -477,16 +552,43 @@ static void on_other_sides(GameActor* actor, GameActor* from) {
 
 static void on_top(GameActor* actor, GameActor* from) {
     switch (from->type) {
-    default: {
-        on_other_sides(actor, from);
+    default:
+        break;
+
+    case ACT_PLAYER: {
+        if (VAL(actor, BLOCK_TYPE) == BLOCK_NOTE) {
+            bump_note_block(actor, from, 1);
+            return;
+        }
+
         break;
     }
 
     case ACT_KOOPA_SHELL:
     case ACT_CODER_CLONE_RUN:
     case ACT_BUZZY_SHELL:
+        return;
+    }
+
+    on_other_sides(actor, from);
+}
+
+static void on_left(GameActor* actor, GameActor* from) {
+    switch (from->type) {
+    default:
+        break;
+
+    case ACT_PLAYER: {
+        if (VAL(actor, BLOCK_TYPE) == BLOCK_NOTE) {
+            bump_note_block(actor, from, 2);
+            return;
+        }
+
         break;
     }
+    }
+
+    on_other_sides(actor, from);
 }
 
 static void on_bottom(GameActor* actor, GameActor* from) {
@@ -521,17 +623,36 @@ static void on_bottom(GameActor* actor, GameActor* from) {
     }
 }
 
+static void on_right(GameActor* actor, GameActor* from) {
+    switch (from->type) {
+    default:
+        break;
+
+    case ACT_PLAYER: {
+        if (VAL(actor, BLOCK_TYPE) == BLOCK_NOTE) {
+            bump_note_block(actor, from, 0);
+            return;
+        }
+
+        break;
+    }
+    }
+
+    on_other_sides(actor, from);
+}
+
 const ActorTable TAB_BLOCK = {
     .is_solid = is_solid,
     .load = load,
     .load_special = load_special,
     .create = create,
     .pre_tick = pre_tick,
+    .post_tick = post_tick,
     .draw = draw,
     .on_top = on_top,
-    .on_left = on_other_sides,
+    .on_left = on_left,
     .on_bottom = on_bottom,
-    .on_right = on_other_sides,
+    .on_right = on_right,
 };
 
 /* ==========
@@ -569,9 +690,10 @@ const ActorTable TAB_PSWITCH_BLOCK = {
     .load = load,
     .create = create,
     .pre_tick = pre_tick,
+    .post_tick = post_tick,
     .draw = draw,
     .on_top = on_top,
-    .on_left = on_other_sides,
+    .on_left = on_left,
     .on_bottom = on_bottom,
-    .on_right = on_other_sides,
+    .on_right = on_right,
 };
