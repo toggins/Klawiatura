@@ -1,0 +1,5 @@
+{
+    "texture": "items/block/switch",
+    "size": [32, 32],
+    "uvs": [35, 69, 67, 101]
+}

@@ -669,6 +669,95 @@
                 }
             ]
         },
+        "Red Toggle Block": {
+            "type": "actor",
+            "id": 24,
+            "sprite": "items/block/switch/red/2",
+            "values": [
+                {
+                    "index": 0,
+                    "default": 4,
+                    "hidden": true
+                }
+            ],
+            "flags": [
+                {
+                    "name": "Hidden",
+                    "index": 6
+                }
+            ]
+        },
+        "Red Switch Block On": {
+            "type": "actor",
+            "id": 173,
+            "sprite": "items/block/switch/red"
+        },
+        "Red Switch Block Off": {
+            "type": "actor",
+            "id": 173,
+            "sprite": "editor/red_switch_off",
+            "flags": [
+                {
+                    "index": 6,
+                    "default": true,
+                    "hidden": true
+                }
+            ]
+        },
+        "Blue Toggle Block": {
+            "type": "actor",
+            "id": 24,
+            "sprite": "items/block/switch/blue/2",
+            "values": [
+                {
+                    "index": 0,
+                    "default": 4,
+                    "hidden": true
+                },
+                {
+                    "index": 8,
+                    "default": 1,
+                    "hidden": true
+                }
+            ],
+            "flags": [
+                {
+                    "name": "Hidden",
+                    "index": 6
+                }
+            ]
+        },
+        "Blue Switch Block On": {
+            "type": "actor",
+            "id": 173,
+            "sprite": "items/block/switch/blue",
+            "values": [
+                {
+                    "index": 8,
+                    "default": 1,
+                    "hidden": true
+                }
+            ]
+        },
+        "Blue Switch Block Off": {
+            "type": "actor",
+            "id": 173,
+            "sprite": "editor/blue_switch_off",
+            "values": [
+                {
+                    "index": 8,
+                    "default": 1,
+                    "hidden": true
+                }
+            ],
+            "flags": [
+                {
+                    "index": 6,
+                    "default": true,
+                    "hidden": true
+                }
+            ]
+        },
         "Hammer Suit": {
             "type": "actor",
             "id": 154,
@@ -1080,6 +1169,17 @@
                 {
                     "name": "Platforms",
                     "items": ["Swing"]
+                },
+                {
+                    "name": "Switches",
+                    "items": [
+                        "Red Toggle Block",
+                        "Red Switch Block Off",
+                        "Red Switch Block On",
+                        "Blue Toggle Block",
+                        "Blue Switch Block Off",
+                        "Blue Switch Block On"
+                    ]
                 },
                 "P-Switch",
                 "Waving Level",

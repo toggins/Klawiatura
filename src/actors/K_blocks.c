@@ -11,14 +11,19 @@
 #include "actors/K_thwomp.h"
 
 static Bool bump_block(GameActor* actor, GameActor* from, Bool strong) {
-    if (actor == NULL || (ANY_FLAG(actor, FLG_BLOCK_EMPTY) && VAL(actor, BLOCK_TYPE) != BLOCK_NOTE))
+    if (actor == NULL
+        || (ANY_FLAG(actor, FLG_BLOCK_EMPTY) && VAL(actor, BLOCK_TYPE) != BLOCK_NOTE
+            && VAL(actor, BLOCK_TYPE) != BLOCK_SWITCH))
+    {
         return FALSE;
+    }
 
     if (ANY_FLAG(actor, FLG_BLOCK_REPEAT)) {
         if (VAL(actor, BLOCK_TIME) <= 0) {
             VAL(actor, BLOCK_TIME) = 1;
         } else if (from != NULL && from->type == ACT_PLAYER && VAL(actor, BLOCK_BUMP) > 0
-                   && VAL(actor, BLOCK_TIME) <= 301 && VAL(actor, BLOCK_TYPE) != BLOCK_NOTE)
+                   && VAL(actor, BLOCK_TIME) <= 301 && VAL(actor, BLOCK_TYPE) != BLOCK_NOTE
+                   && VAL(actor, BLOCK_TYPE) != BLOCK_SWITCH)
         {
             return FALSE;
         }
@@ -83,76 +88,90 @@ static Bool bump_block(GameActor* actor, GameActor* from, Bool strong) {
     VAL(actor, BLOCK_BUMP) = 1;
     VAL(actor, BLOCK_BUMP_ANGLE) = 3;
 
+    if (VAL(actor, BLOCK_TYPE) == BLOCK_SWITCH) {
+        GameActor* block = NULL;
+        FOR_EACH_ACTOR (block) {
+            if (block->type == ACT_SWITCH_BLOCK && VAL(block, BLOCK_MASK) == VAL(actor, BLOCK_MASK))
+                TOGGLE_FLAG(block, FLG_BLOCK_HIDDEN);
+        }
+
+        play_state_sound("ui/toggle", 0, NULL);
+    }
+
     if (from != NULL && get_player(from->player) != NULL) {
         GameActor* bump = create_actor(ACT_BLOCK_BUMP, actor->pos);
         if (bump != NULL)
             bump->player = from->player;
     }
 
-    if (VAL(actor, BLOCK_ITEM) == ACT_NULL || ANY_FLAG(actor, FLG_BLOCK_EMPTY)) {
+    if ((VAL(actor, BLOCK_ITEM) == ACT_NULL || ANY_FLAG(actor, FLG_BLOCK_EMPTY))
+        && VAL(actor, BLOCK_TYPE) != BLOCK_SWITCH)
+    {
         play_state_sound("bump", PLAY_POS, A_ACTOR(actor));
 
         return TRUE;
     }
 
     ActorType item_type = VAL(actor, BLOCK_ITEM);
-    switch (item_type) {
-    default:
-        break;
+    if (VAL(actor, BLOCK_ITEM) != ACT_NULL) {
+        switch (item_type) {
+        default:
+            break;
 
-    case ACT_FIRE_FLOWER:
-    case ACT_BEETROOT:
-    case ACT_GREEN_LUI:
-    case ACT_HAMMER_SUIT: {
-        if (from != NULL) {
-            GamePlayer* player = get_player(from->player);
-            if (player != NULL && player->powerup == POW_NONE)
-                item_type = ACT_SUPER_MUSHROOM;
+        case ACT_FIRE_FLOWER:
+        case ACT_BEETROOT:
+        case ACT_GREEN_LUI:
+        case ACT_HAMMER_SUIT: {
+            if (from != NULL) {
+                GamePlayer* player = get_player(from->player);
+                if (player != NULL && player->powerup == POW_NONE)
+                    item_type = ACT_SUPER_MUSHROOM;
+            }
+
+            break;
+        }
         }
 
-        break;
-    }
-    }
+        GameActor* item = create_actor(item_type, actor->pos);
+        if (item != NULL) {
+            if (from != NULL)
+                item->player = from->player;
 
-    GameActor* item = create_actor(item_type, actor->pos);
-    if (item != NULL) {
-        if (from != NULL)
-            item->player = from->player;
+            move_actor(item, Vadd(actor->pos, (FVec2){Flerp(actor->box.start.x, actor->box.end.x, FxHalf)
+                                                          - Flerp(item->box.start.x, item->box.end.x, FxHalf),
+                                                  -item->box.end.y}));
+            skip_interp(item);
 
-        move_actor(item, Vadd(actor->pos, (FVec2){Flerp(actor->box.start.x, actor->box.end.x, FxHalf)
-                                                      - Flerp(item->box.start.x, item->box.end.x, FxHalf),
-                                              -item->box.end.y}));
-        skip_interp(item);
+            if (item->type != ACT_COIN_POP) {
+                switch (item->type) {
+                default:
+                    break;
 
-        if (item->type != ACT_COIN_POP) {
-            switch (item->type) {
-            default:
-                break;
+                case ACT_PSWITCH: {
+                    FLAG_ON(item, FLG_PSWITCH_ONCE);
+                    break;
+                }
 
-            case ACT_PSWITCH: {
-                FLAG_ON(item, FLG_PSWITCH_ONCE);
-                break;
+                case ACT_SUPER_MUSHROOM:
+                case ACT_1UP_MUSHROOM:
+                case ACT_POISON_MUSHROOM: {
+                    item->vel.x = Int2Fx(2);
+                    if (gamestate()->flags & GF_STUPIDITY)
+                        FLAG_ON(item, FLG_POWERUP_STUPID);
+                }
+                case ACT_FIRE_FLOWER:
+                case ACT_BEETROOT:
+                case ACT_GREEN_LUI:
+                case ACT_STARMAN:
+                case ACT_HAMMER_SUIT: {
+                    FLAG_ON(item, FLG_POWERUP_SPROUTED);
+                    break;
+                }
+                }
+
+                item->sprout = 32;
+                play_state_sound("sprout", PLAY_POS, A_ACTOR(item));
             }
-
-            case ACT_SUPER_MUSHROOM:
-            case ACT_1UP_MUSHROOM:
-            case ACT_POISON_MUSHROOM: {
-                item->vel.x = Int2Fx(2);
-                if (gamestate()->flags & GF_STUPIDITY)
-                    FLAG_ON(item, FLG_POWERUP_STUPID);
-            }
-            case ACT_FIRE_FLOWER:
-            case ACT_BEETROOT:
-            case ACT_GREEN_LUI:
-            case ACT_STARMAN:
-            case ACT_HAMMER_SUIT: {
-                FLAG_ON(item, FLG_POWERUP_SPROUTED);
-                break;
-            }
-            }
-
-            item->sprout = 32;
-            play_state_sound("sprout", PLAY_POS, A_ACTOR(item));
         }
     }
 
@@ -255,6 +274,21 @@ static void load_special(const GameActor* actor) {
     case BLOCK_NOTE: {
         load_sprite_num("items/block/note/%u", 4, AKL_NEVER);
         load_sound("spring", AKL_NEVER);
+
+        break;
+    }
+
+    case BLOCK_SWITCH: {
+        switch (VAL(actor, BLOCK_MASK)) {
+        default:
+            load_sprite_num("items/block/switch/red/%u", 4, AKL_NEVER);
+            break;
+        case 1:
+            load_sprite_num("items/block/switch/blue/%u", 4, AKL_NEVER);
+            break;
+        }
+
+        load_sound("toggle", AKL_NEVER);
 
         break;
     }
@@ -470,7 +504,9 @@ static void draw(const GameActor* actor) {
     }
 
     const char* sprite = "items/block/empty";
-    if (!ANY_FLAG(actor, FLG_BLOCK_EMPTY) || VAL(actor, BLOCK_TYPE) == BLOCK_NOTE || VAL(actor, BLOCK_REFILL) > 0) {
+    if (!ANY_FLAG(actor, FLG_BLOCK_EMPTY) || VAL(actor, BLOCK_TYPE) == BLOCK_NOTE
+        || VAL(actor, BLOCK_TYPE) == BLOCK_SWITCH || VAL(actor, BLOCK_REFILL) > 0)
+    {
         switch (VAL(actor, BLOCK_TYPE)) {
         default:
             sprite = fmt("items/block/%i", (VAL(actor, BLOCK_FRAME) / 100) % 3);
@@ -483,6 +519,10 @@ static void draw(const GameActor* actor) {
             break;
         case BLOCK_NOTE:
             sprite = fmt("items/block/note/%i", (VAL(actor, BLOCK_FRAME) / 100) % 4);
+            break;
+        case BLOCK_SWITCH:
+            sprite = fmt((VAL(actor, BLOCK_MASK) == 1) ? "items/block/switch/blue/%i" : "items/block/switch/red/%i",
+                (VAL(actor, BLOCK_FRAME) / 100) % 3);
             break;
         }
     }
@@ -696,4 +736,55 @@ const ActorTable TAB_PSWITCH_BLOCK = {
     .on_left = on_left,
     .on_bottom = on_bottom,
     .on_right = on_right,
+};
+
+/* ============
+   SWITCH BLOCK
+   ============ */
+
+SolidFlags switch_is_solid(const GameActor* actor) {
+    return ANY_FLAG(actor, FLG_BLOCK_HIDDEN) ? 0 : SOL_SOLID;
+}
+
+static void load_switch() {
+    load_sprite("items/block/switch/red", AKL_NEVER);
+}
+
+static void load_switch_special(const GameActor* actor) {
+    switch (VAL(actor, BLOCK_MASK)) {
+    default:
+        break;
+    case 1:
+        load_sprite("items/block/switch/blue", AKL_NEVER);
+        break;
+    }
+}
+
+static void create_switch(GameActor* actor) {
+    actor->box.end.x = actor->box.end.y = Int2Fx(32);
+    actor->depth = 1310719;
+}
+
+static void draw_switch(const GameActor* actor) {
+    batch_reset();
+
+    const char* sprite = "items/block/switch/red";
+    switch (VAL(actor, BLOCK_MASK)) {
+    default:
+        break;
+    case 1:
+        sprite = "items/block/switch/blue";
+        break;
+    }
+
+    batch_color(B_U4_ALPHA(ANY_FLAG(actor, FLG_BLOCK_HIDDEN) ? 56 : 255));
+    draw_actor(actor, sprite, FALSE);
+}
+
+const ActorTable TAB_SWITCH_BLOCK = {
+    .is_solid = switch_is_solid,
+    .load = load_switch,
+    .load_special = load_switch_special,
+    .create = create_switch,
+    .draw = draw_switch,
 };

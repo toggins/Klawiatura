@@ -256,6 +256,7 @@ enum {
     ACT_FUZZY,
     ACT_FUZZY_SPAWNER,
     ACT_PEACH_PIPE,
+    ACT_SWITCH_BLOCK,
 
     ACT_SIZE,
 };

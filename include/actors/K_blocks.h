@@ -8,6 +8,7 @@ enum {
     BLOCK_BRICK,
     BLOCK_STONE,
     BLOCK_NOTE,
+    BLOCK_SWITCH,
 };
 
 enum {
@@ -19,6 +20,7 @@ enum {
     VAL_BLOCK_PENALTY,
     VAL_BLOCK_BUMP_ANGLE,
     VAL_BLOCK_FRAME,
+    VAL_BLOCK_MASK,
 };
 
 #define FLG_BLOCK_REPEAT CUSTOM_FLAG(0)
