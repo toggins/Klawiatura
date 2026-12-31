@@ -2123,13 +2123,18 @@ GameActor* respawn_player(GamePlayer* player) {
         break;
 
     case ACT_PLAYER_SPAWN: {
-        if (!ANY_FLAG(spawn, FLG_PLAYER_SPAWN_WARP_OUT))
-            break;
+        if (ANY_FLAG(spawn, FLG_PLAYER_WARP_OUT)) {
+            VAL(pawn, PLAYER_WARP_OUT_ANGLE) = VAL(spawn, PLAYER_SPAWN_WARP_OUT_ANGLE);
+            FLAG_ON(pawn, FLG_PLAYER_WARP_OUT);
 
-        VAL(pawn, PLAYER_WARP_OUT_ANGLE) = VAL(spawn, PLAYER_SPAWN_WARP_OUT_ANGLE);
-        FLAG_ON(pawn, FLG_PLAYER_WARP_OUT);
+            play_state_sound("warp", PLAY_POS, A_ACTOR(pawn));
+        }
 
-        play_state_sound("warp", PLAY_POS, A_ACTOR(pawn));
+        if (ANY_FLAG(spawn, FLG_PLAYER_ASCEND)) {
+            pawn->vel.y = Fmul(Int2Fx(-19), get_player_jump(player));
+            FLAG_ON(pawn, FLG_PLAYER_ASCEND);
+        }
+
         break;
     }
 

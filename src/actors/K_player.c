@@ -756,7 +756,8 @@ static void tick(GameActor* actor) {
     // 240, 241
     if ((water == NULL || actor->pos.y < water->pos.y) && !ANY_INPUT(player, GI_DOWN) && TOUCHING(actor, TOUCH_BOTTOM)
         && ((ANY_PRESSED(player, GI_JUMP) && !ANY_FLAG(actor, FLG_PLAYER_JUMP))
-            || (ANY_INPUT(player, GI_JUMP) && ANY_FLAG(actor, FLG_PLAYER_JUMP))))
+            || (ANY_INPUT(player, GI_JUMP) && ANY_FLAG(actor, FLG_PLAYER_JUMP)))
+        && !ANY_FLAG(actor, FLG_PLAYER_ASCEND))
     {
         actor->vel.y = Fmul(Int2Fx(-13), character->jump);
         FLAG_OFF(actor, FLG_PLAYER_JUMP | FLG_PLAYER_DUCK);
@@ -900,27 +901,47 @@ static void tick(GameActor* actor) {
     if (ANY_PRESSED(player, GI_JUMP))
         VAL(actor, PLAYER_SPRING) = 7;
 
-    SolidFlags displace = 0;
-    if (autoscroll != NULL && ANY_FLAG(autoscroll, FLG_SCROLL_TANKS)
-        && ((actor->pos.y + actor->box.end.y) >= (get_player_view(player).y + F_SCREEN_HEIGHT - 4194305)
-            || !TOUCHING(actor, TOUCH_BOTTOM)))
-    {
-        const FVec2 ovel = actor->vel;
-        actor->vel = Vsub(autoscroll->pos, autoscroll->last_pos);
-        displace |= displace_actor(actor, Fx0, FALSE);
-        actor->vel = ovel;
-    }
+    if (ANY_FLAG(actor, FLG_PLAYER_ASCEND)) {
+        TOUCH_OFF(actor, TOUCH_SIDES);
+        actor->vel.x = Fx0;
 
-    if (hazard != NULL && hazard->type == ACT_WAVING_LEVEL && !TOUCHING(actor, TOUCH_BOTTOM)) {
-        const FVec2 ovel = actor->vel;
-        actor->vel = Vsub(hazard->pos, hazard->last_pos);
-        displace |= displace_actor(actor, Fx0, FALSE);
-        actor->vel = ovel;
-    }
+        if (autoscroll != NULL && ANY_FLAG(autoscroll, FLG_SCROLL_TANKS)
+            && ((actor->pos.y + actor->box.end.y) >= (get_player_view(player).y + F_SCREEN_HEIGHT - 4194305)
+                || !TOUCHING(actor, TOUCH_BOTTOM)))
+        {
+            move_actor(actor, Vadd(actor->pos, Vsub(autoscroll->pos, autoscroll->last_pos)));
+        }
 
-    displace |= displace_actor(actor, Int2Fx(10), TRUE);
-    if (displace & SOL_HURT)
-        hit_player(actor);
+        if (hazard != NULL && hazard->type == ACT_WAVING_LEVEL && !TOUCHING(actor, TOUCH_BOTTOM))
+            move_actor(actor, Vadd(actor->pos, Vsub(hazard->pos, hazard->last_pos)));
+
+        move_actor(actor, Vadd(actor->pos, actor->vel));
+
+        if (actor->vel.y > Fx0 && !touching_solid(Radd(actor->box, actor->pos), SOL_SOLID))
+            FLAG_OFF(actor, FLG_PLAYER_ASCEND);
+    } else {
+        SolidFlags displace = 0;
+        if (autoscroll != NULL && ANY_FLAG(autoscroll, FLG_SCROLL_TANKS)
+            && ((actor->pos.y + actor->box.end.y) >= (get_player_view(player).y + F_SCREEN_HEIGHT - 4194305)
+                || !TOUCHING(actor, TOUCH_BOTTOM)))
+        {
+            const FVec2 ovel = actor->vel;
+            actor->vel = Vsub(autoscroll->pos, autoscroll->last_pos);
+            displace |= displace_actor(actor, Fx0, FALSE);
+            actor->vel = ovel;
+        }
+
+        if (hazard != NULL && hazard->type == ACT_WAVING_LEVEL && !TOUCHING(actor, TOUCH_BOTTOM)) {
+            const FVec2 ovel = actor->vel;
+            actor->vel = Vsub(hazard->pos, hazard->last_pos);
+            displace |= displace_actor(actor, Fx0, FALSE);
+            actor->vel = ovel;
+        }
+
+        displace |= displace_actor(actor, Int2Fx(10), TRUE);
+        if (displace & SOL_HURT)
+            hit_player(actor);
+    }
 
     if (ANY_FLAG(actor, FLG_PLAYER_DUCK_STUCK)) {
         if (player->powerup == POW_NONE) {
@@ -971,10 +992,14 @@ static void tick(GameActor* actor) {
 
     // 218 (modified), 219 (modified), 220 (modified)
     // Moved below events 240, 241 to improve jump height and to prevent jump buffs against a wall.
-    if (ANY_INPUT(player, GI_JUMP) && actor->vel.y < Fx0 && (water == NULL || actor->pos.y < water->pos.y)
-        && !ANY_INPUT(player, GI_DOWN))
+    if ((ANY_INPUT(player, GI_JUMP) && actor->vel.y < Fx0 && (water == NULL || actor->pos.y < water->pos.y)
+            && !ANY_INPUT(player, GI_DOWN))
+        || ANY_FLAG(actor, FLG_PLAYER_ASCEND))
     {
-        actor->vel.y -= (player->powerup != POW_GREEN_LUI && Fabs(actor->vel.x) < 40960) ? 26214 : FxHalf;
+        actor->vel.y
+            -= (!ANY_FLAG(actor, FLG_PLAYER_ASCEND) && player->powerup != POW_GREEN_LUI && Fabs(actor->vel.x) < 40960)
+                   ? 26214
+                   : FxHalf;
     }
 
 skip_physics:
