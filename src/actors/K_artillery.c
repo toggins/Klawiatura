@@ -495,3 +495,53 @@ const ActorTable TAB_CANNON_BALL = {
     .draw = draw_cannon_ball,
     .collide = collide_cannon_ball,
 };
+
+/* =======
+   EXHAUST
+   ======= */
+
+static void load_exhaust() {
+    load_sound("flame", AKL_NEVER);
+    load_actor(ACT_EXHAUST_PROJECTILE);
+}
+
+static void create_exhaust(GameActor* actor) {
+    VAL(actor, ARTILLERY_FIRE) = 100;
+    VAL(actor, ARTILLERY_ANGLE) = FxPi2;
+
+    FLAG_OFF(actor, FLG_VISIBLE);
+}
+
+static void tick_exhaust(GameActor* actor) {
+    if (VAL(actor, ARTILLERY_FIRE) >= 4) {
+        VAL(actor, ARTILLERY_FIRE) = 0;
+        VAL(actor, ARTILLERY_FIRE2) = 20;
+    }
+
+    if (in_any_view(actor->pos, Int2Fx(-32), VEF_ALL)) {
+        const GameState* game_state = gamestate();
+        if ((game_state->time % 50) == 0)
+            ++VAL(actor, ARTILLERY_FIRE);
+
+        if (VAL(actor, ARTILLERY_FIRE2) > 0 && ((game_state->time * 2) % 5) <= 1) {
+            --VAL(actor, ARTILLERY_FIRE2);
+
+            GameActor* exhaust = create_actor(ACT_EXHAUST_PROJECTILE, actor->pos);
+            if (exhaust != NULL) {
+                const Fixed spd = Int2Fx(9) + (rng(10) * 8192);
+                const Fixed dir = VAL(actor, ARTILLERY_ANGLE) + 1144 - (rng(3) * 1144);
+                exhaust->vel.x = Fmul(spd, Fcos(dir));
+                exhaust->vel.y = Fmul(spd, -Fsin(dir));
+            }
+
+            if (VAL(actor, ARTILLERY_FIRE2) > 0 && (game_state->time % 10) == 0)
+                play_state_sound("flame", PLAY_POS, A_ACTOR(actor));
+        }
+    }
+}
+
+const ActorTable TAB_EXHAUST = {
+    .load = load_exhaust,
+    .create = create_exhaust,
+    .tick = tick_exhaust,
+};

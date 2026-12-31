@@ -1340,3 +1340,21 @@ const ActorTable TAB_HEAT_BUBBLES = {
     .load = load_heat_bubbles,
     .tick = tick_heat_bubbles,
 };
+
+/* =========
+   PROPELLER
+   ========= */
+
+static void load_propeller() {
+    load_sprite_num("scenery/propeller/%u", 4, AKL_NEVER);
+}
+
+static void draw_propeller(const GameActor* actor) {
+    batch_reset();
+    draw_actor(actor, fmt("scenery/propeller/%i", gamestate()->time % 4), FALSE);
+}
+
+const ActorTable TAB_PROPELLER = {
+    .load = load_propeller,
+    .draw = draw_propeller,
+};

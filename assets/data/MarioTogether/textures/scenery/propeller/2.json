@@ -1,0 +1,6 @@
+{
+    "texture": "scenery/propeller",
+    "size": [16, 62],
+    "offset": [0, 23],
+    "uvs": [19, 1, 35, 63]
+}

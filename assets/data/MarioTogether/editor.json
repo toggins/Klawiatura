@@ -14,6 +14,11 @@
             "max_scale": [32767, 394],
             "tile": [true, false]
         },
+        "Castle Block": {
+            "type": "tile",
+            "sprite": "tiles/block/castle",
+            "depth": 20
+        },
         "Swamp Top Left": {
             "type": "tile",
             "sprite": "tiles/swamp/0",
@@ -393,6 +398,41 @@
             "sprite": "tiles/block/old",
             "depth": 20
         },
+        "Tank Slope Up Left": {
+            "type": "tile",
+            "sprite": "tiles/tank/slope/up/0",
+            "depth": 20
+        },
+        "Tank Anchor": {
+            "type": "tile",
+            "sprite": "tiles/tank/anchor",
+            "depth": 20
+        },
+        "Tank Window": {
+            "type": "tile",
+            "sprite": "tiles/tank/window",
+            "depth": 20
+        },
+        "Tank Nuts": {
+            "type": "tile",
+            "sprite": "tiles/tank/nuts",
+            "depth": 20
+        },
+        "Tank Rod": {
+            "type": "background",
+            "sprite": "tiles/tank/rod",
+            "depth": 22
+        },
+        "Tank Exhaust X": {
+            "type": "tile",
+            "sprite": "tiles/tank/exhaust/x",
+            "depth": 20
+        },
+        "Tank Exhaust Y": {
+            "type": "tile",
+            "sprite": "tiles/tank/exhaust/y",
+            "depth": 20
+        },
         "Tank Spike Up": {
             "type": "tile",
             "sprite": "tiles/tank/spike/up",
@@ -544,6 +584,11 @@
                     "type": "fixed"
                 }
             ]
+        },
+        "Propeller": {
+            "type": "actor",
+            "id": 174,
+            "sprite": "scenery/propeller/0"
         },
         "P-Switch": {
             "type": "actor",
@@ -912,6 +957,19 @@
                 }
             ]
         },
+        "Exhaust": {
+            "type": "actor",
+            "id": 175,
+            "sprite": "effects/explode/alt/11",
+            "values": [
+                {
+                    "name": "Angle",
+                    "index": 4,
+                    "type": "angle",
+                    "default": 102944
+                }
+            ]
+        },
         "Ptooie": {
             "type": "actor",
             "id": 166,
@@ -1088,6 +1146,7 @@
                                 }
                             ]
                         },
+                        "Castle Block",
                         "Stage Block",
                         "Gray Block",
                         "Old Block",
@@ -1102,7 +1161,16 @@
                 },
                 {
                     "name": "Tank",
-                    "items": ["Tank Spike Up"]
+                    "items": [
+                        "Tank Spike Up",
+                        "Tank Slope Up Left",
+                        "Tank Anchor",
+                        "Tank Window",
+                        "Tank Nuts",
+                        "Tank Rod",
+                        "Tank Exhaust X",
+                        "Tank Exhaust Y"
+                    ]
                 },
                 {
                     "name": "Flamethrower",
@@ -1160,7 +1228,8 @@
                 },
                 "Flower",
                 "Rocks",
-                "Heat Bubbles"
+                "Heat Bubbles",
+                "Propeller"
             ]
         },
         {
@@ -1206,7 +1275,7 @@
                 },
                 {
                     "name": "Artillery",
-                    "items": ["Cannon"]
+                    "items": ["Cannon", "Exhaust"]
                 },
                 {
                     "name": "Ghosts",

@@ -1,0 +1,5 @@
+{
+    "texture": "tiles/tank/ext",
+    "size": [32, 32],
+    "uvs": [37, 35, 69, 67]
+}

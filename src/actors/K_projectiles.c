@@ -787,3 +787,51 @@ const ActorTable TAB_BULLET_PROJECTILE = {
     .draw = draw_bullet,
     .collide = collide_bullet,
 };
+
+/* =============
+   EXHAUST FLAME
+   ============= */
+
+static void load_exhaust() {
+    load_sprite_num("effects/explode/alt/%u", 25, AKL_NEVER);
+}
+
+static void create_exhaust(GameActor* actor) {
+    actor->box.start.x = actor->box.start.y = Int2Fx(-11);
+    actor->box.end.x = Int2Fx(13);
+    actor->box.end.y = Int2Fx(11);
+
+    actor->depth = -2;
+}
+
+static void tick_exhaust(GameActor* actor) {
+    ++VAL(actor, PROJECTILE_FRAME);
+    if (VAL(actor, PROJECTILE_FRAME) >= 13) {
+        actor->vel.x = actor->vel.y = Fx0;
+        ++actor->depth;
+    }
+    if (VAL(actor, PROJECTILE_FRAME) >= 25) {
+        FLAG_ON(actor, FLG_DESTROY);
+        return;
+    }
+
+    move_actor(actor, Vadd(actor->pos, actor->vel));
+}
+
+static void draw_exhaust(const GameActor* actor) {
+    batch_reset();
+    draw_actor(actor, fmt("effects/explode/alt/%i", VAL(actor, PROJECTILE_FRAME) % 25), FALSE);
+}
+
+static void collide_exhaust(GameActor* actor, GameActor* from) {
+    if (from->type == ACT_PLAYER && VAL(actor, PROJECTILE_FRAME) < 13)
+        hit_player(from);
+}
+
+const ActorTable TAB_EXHAUST_PROJECTILE = {
+    .load = load_exhaust,
+    .create = create_exhaust,
+    .tick = tick_exhaust,
+    .draw = draw_exhaust,
+    .collide = collide_exhaust,
+};
